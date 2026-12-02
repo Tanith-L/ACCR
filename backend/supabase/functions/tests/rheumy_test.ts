@@ -80,15 +80,14 @@ Deno.test("citationsFor returns only the passages the answer cites, in order", (
   assertEquals(cites[1].sourceId, "psa-dx-02");
 });
 
-Deno.test("five voices: three Azure, two Kokoro", () => {
-  assertEquals(Object.keys(VOICES), ["ava", "jenny", "emma", "heart", "bella"]);
-  assertEquals(Object.values(VOICES).map((v) => v.engine), ["azure", "azure", "azure", "kokoro", "kokoro"]);
+Deno.test("one voice: Ava through Azure", () => {
+  assertEquals(VOICES, { ava: "en-US-AvaMultilingualNeural" });
 });
 
 Deno.test("speechText and ssml prepare safe text for Azure", () => {
   assertEquals(speechText("PsA can affect **skin** [1] and nails [2]."), "P S A can affect skin and nails.");
-  const doc = ssml(`Tom & Jerry <say> "hi"`, "en-US-JennyNeural");
-  assertStringIncludes(doc, 'voice name="en-US-JennyNeural"');
+  const doc = ssml(`Tom & Jerry <say> "hi"`, "en-US-AvaMultilingualNeural");
+  assertStringIncludes(doc, 'voice name="en-US-AvaMultilingualNeural"');
   assertStringIncludes(doc, "Tom &amp; Jerry &lt;say&gt; &quot;hi&quot;");
 });
 

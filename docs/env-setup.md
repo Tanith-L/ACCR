@@ -46,7 +46,6 @@ The real settings files (`.env`, `.env.local`) are **never in git**, so each per
 | "Rheumy isn't set up in this build" | One of the two Supabase values is missing. Fill them in and **restart** `npx expo start` (changes are only read at start). |
 | "Not set up correctly" after asking | The key is wrong, or you used a different port. Use port 8081, or ask for your address to be added to `RHEUMY_ALLOWED_ORIGINS`. |
 | "Rheumy is busy right now" | The free AI plan allows about 3 questions a minute. Wait a minute. |
-| Heart or Bella "aren't available yet" | Expected: their voice service isn't hosted yet. Use Ava, Jenny or Emma. |
 
 ---
 
@@ -85,7 +84,6 @@ These keys live as **Supabase Edge Function secrets**. The local file is only us
    |---|---|
    | `GROQ_API_KEY` | <https://console.groq.com/keys> → Create API Key (shown once). Turn on Zero Data Retention at <https://console.groq.com/settings/data-controls>. |
    | `AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION` | Azure portal → our Speech resource → **Keys and Endpoint** → KEY 1 and Location/Region (`eastus`) |
-   | `KOKORO_TTS_URL`, `KOKORO_TTS_KEY` | Leave empty until the Kokoro voice service is hosted (see `services/kokoro-tts/README.md`) |
    | `RHEUMY_ALLOWED_ORIGINS` | Addresses allowed to call Rheumy, comma-separated, no trailing slash, e.g. `https://our-site.example,http://localhost:8081` |
 3. Test the Groq and Azure keys on their own:
    ```bash

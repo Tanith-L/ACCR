@@ -1,6 +1,6 @@
 // The Rheumy chat sheet: answers from the RheumNotes lessons and their source documents
 // (rheumy-chat Edge Function), citations that open the lesson, and answers read aloud
-// (rheumy-tts, Azure voices Ava, Jenny, Emma). Opened from the floating button on every
+// (rheumy-tts, Azure voice Ava, the same voice as the lesson videos). Opened from the floating button on every
 // screen (RheumyLauncher). Demo only: the content is not yet clinically reviewed, nothing
 // is saved, and people are asked not to type personal details. See docs/rheumy-chatbot.md.
 import { setAudioModeAsync, useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
@@ -24,7 +24,7 @@ import { Icon } from '@/components/Icon';
 import { Markdown } from '@/components/Markdown';
 import { colors, fonts, minTouch, radius, spacing, type } from '@/theme';
 
-import { rheumyConfig, speechParts, speechUrl, VOICES, type RheumyCitation } from './client';
+import { rheumyConfig, speechUrl, VOICE, type RheumyCitation } from './client';
 import { useRheumy, type RheumyMessage } from './RheumyContext';
 
 export const RHEUMY_AVATAR = require('../../assets/rheumy-avatar.jpg');
@@ -36,11 +36,6 @@ const SUGGESTIONS = [
   'How can I get ready for a doctor visit?',
   'What helps with sleep and tiredness?',
 ];
-
-/** Asks for an audio part ahead of time; the voice service keeps it, so it plays at once. */
-function prefetch(url: string | undefined) {
-  if (url) fetch(url).catch(() => {});
-}
 
 function Citations({ items, onOpenLesson }: { items: RheumyCitation[]; onOpenLesson: (lessonId: string) => void }) {
   if (!items.length) return null;
@@ -75,7 +70,7 @@ function Citations({ items, onOpenLesson }: { items: RheumyCitation[]; onOpenLes
 
 export function RheumyChat({ onClose, onOpenLesson }: { onClose: () => void; onOpenLesson: (lessonId: string) => void }) {
   const insets = useSafeAreaInsets();
-  const { messages, busy, voice, setVoice, send, clear } = useRheumy();
+  const { messages, busy, send, clear } = useRheumy();
   const [draft, setDraft] = useState('');
   const [speaking, setSpeaking] = useState<number | null>(null);
   const [audioError, setAudioError] = useState<string | null>(null);
@@ -83,33 +78,15 @@ export function RheumyChat({ onClose, onOpenLesson }: { onClose: () => void; onO
   const player = useAudioPlayer(null);
   const status = useAudioPlayerStatus(player);
   const speakingId = speaking; // the answer being read aloud
-  // The parts of that answer still to play (Heart and Bella read sentence by sentence).
-  const queue = useRef<{ urls: string[]; index: number; fetchedAhead: number } | null>(null);
 
   useEffect(() => {
     setAudioModeAsync({ playsInSilentMode: true }).catch(() => {});
   }, []);
 
-  // Once a part is playing, ask for the next one so it's ready in time (not sooner: the
-  // voice service makes one clip at a time, and the part being played comes first).
-  // When a part finishes, play the next.
+  // When the answer has been read to the end, show "Listen" again.
   useEffect(() => {
     const sub = player.addListener('playbackStatusUpdate', (s) => {
-      const q = queue.current;
-      if (!q) return;
-      if (s.playing && q.fetchedAhead < q.index + 1) {
-        q.fetchedAhead = q.index + 1;
-        prefetch(q.urls[q.index + 1]);
-      }
-      if (!s.didJustFinish) return;
-      if (q.index + 1 < q.urls.length) {
-        q.index += 1;
-        player.replace({ uri: q.urls[q.index] });
-        player.play();
-      } else {
-        queue.current = null;
-        setSpeaking(null);
-      }
+      if (s.didJustFinish) setSpeaking(null);
     });
     return () => sub.remove();
   }, [player]);
@@ -120,48 +97,20 @@ export function RheumyChat({ onClose, onOpenLesson }: { onClose: () => void; onO
     setDraft('');
   };
 
-  const listen = async (m: RheumyMessage) => {
+  const listen = (m: RheumyMessage) => {
     setAudioError(null);
     if (speakingId === m.id) {
       player.pause();
-      queue.current = null;
       setSpeaking(null);
       return;
     }
-    const bySentence = VOICES.find((v) => v.id === voice)?.sentenceBySentence ?? false;
-    const urls = (bySentence ? speechParts(m.text) : [m.text])
-      .map((t) => speechUrl(t, voice))
-      .filter((u): u is string => !!u);
-    if (!urls.length) return;
+    const url = speechUrl(m.text);
+    if (!url) return;
     setSpeaking(m.id);
-    if (bySentence) {
-      // Heart and Bella come from our own Kokoro service. Ask for the first sentence first, so a
-      // missing or failing service shows a message instead of an endless "Loading…". The service
-      // keeps the clip it just made, so playing it next costs nothing extra.
-      try {
-        const res = await fetch(urls[0]);
-        if (!res.ok) {
-          const body = await res.json().catch(() => ({}));
-          setAudioError(
-            body?.error === 'not_configured'
-              ? 'Heart and Bella aren’t available yet: their voice service isn’t set up. Try Ava, Jenny or Emma.'
-              : 'This voice can’t read aloud right now. Try another voice.',
-          );
-          setSpeaking(null);
-          return;
-        }
-      } catch {
-        setAudioError('This voice can’t be reached right now. Try another voice.');
-        setSpeaking(null);
-        return;
-      }
-    }
     try {
-      queue.current = { urls, index: 0, fetchedAhead: 0 };
-      player.replace({ uri: urls[0] });
+      player.replace({ uri: url });
       player.play();
     } catch {
-      queue.current = null;
       setAudioError('The answer can’t be read aloud right now.');
       setSpeaking(null);
     }
@@ -169,7 +118,6 @@ export function RheumyChat({ onClose, onOpenLesson }: { onClose: () => void; onO
 
   const clearChat = () => {
     player.pause();
-    queue.current = null;
     setSpeaking(null);
     clear();
   };
@@ -272,7 +220,7 @@ export function RheumyChat({ onClose, onOpenLesson }: { onClose: () => void; onO
                 <Pressable
                   onPress={() => listen(m)}
                   accessibilityRole="button"
-                  accessibilityLabel={speakingId === m.id ? 'Stop reading aloud' : `Read this answer aloud with ${voice}`}
+                  accessibilityLabel={speakingId === m.id ? 'Stop reading aloud' : `Read this answer aloud with ${VOICE.label}`}
                   style={({ pressed }) => [styles.listen, pressed && { opacity: 0.6 }]}
                 >
                   <Icon name={speakingId === m.id ? 'pause' : 'volume-2'} size={16} color={colors.primary} />
@@ -294,20 +242,6 @@ export function RheumyChat({ onClose, onOpenLesson }: { onClose: () => void; onO
       </ScrollView>
 
       <View style={[styles.composer, { paddingBottom: Math.max(insets.bottom, spacing.sm) }]}>
-        <View style={styles.voiceRow} accessibilityRole="radiogroup" accessibilityLabel="Voice for reading answers aloud">
-          <Text style={styles.voiceLabel}>Voice</Text>
-          {VOICES.map((v) => (
-            <Pressable
-              key={v.id}
-              onPress={() => setVoice(v.id)}
-              accessibilityRole="radio"
-              accessibilityState={{ checked: voice === v.id }}
-              style={[styles.voice, voice === v.id && styles.voiceOn]}
-            >
-              <Text style={[styles.voiceText, voice === v.id && { color: colors.primaryText }]}>{v.label}</Text>
-            </Pressable>
-          ))}
-        </View>
         <View style={styles.inputRow}>
           <TextInput
             value={draft}
@@ -397,11 +331,6 @@ const styles = StyleSheet.create({
     borderTopColor: colors.border,
     backgroundColor: colors.surface,
   },
-  voiceRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.xs },
-  voiceLabel: { ...type.caption, fontSize: 13, marginRight: spacing.xs },
-  voice: { paddingHorizontal: spacing.md, paddingVertical: 6, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.primary },
-  voiceOn: { backgroundColor: colors.primary },
-  voiceText: { ...type.caption, fontSize: 13, color: colors.primary, fontFamily: fonts.semibold },
   inputRow: { flexDirection: 'row', alignItems: 'flex-end', gap: spacing.sm },
   input: {
     flex: 1,
