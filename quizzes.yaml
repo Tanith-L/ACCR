@@ -1,494 +1,1088 @@
-- id: psa-overview-01-q1
-  lesson_id: psa-overview-01
-  question: PsA is strongly linked to which skin condition?
-  options:
-  - Eczema
-  - Psoriasis
-  - Hives
-  answer: 1
-  feedback: PsA is psoriatic arthritis, and the source says it is strongly linked to psoriasis.
-  source: Top Autoimmune Diseases p.2
-  status: draft
-- id: psa-overview-01-q2
-  lesson_id: psa-overview-01
-  question: Which body areas can PsA inflammation affect?
-  options:
-  - Only knees
-  - Joints, skin, nails, eyes, and gut
-  - Only skin
-  answer: 1
-  feedback: The clinical-manifestations poster includes joints, skin, nails, eyes, and the gut.
-  source: clinical manifestations of PSA poster p.1
-  status: draft
-- id: psa-overview-01-q3
-  lesson_id: psa-overview-01
-  question: What can untreated inflammation lead to, according to the poster?
-  options:
-  - Lasting damage
-  - Stronger nails
-  - No change
-  answer: 0
-  feedback: The poster says PsA inflammation may lead to lasting damage if left untreated.
-  source: clinical manifestations of PSA poster p.1
-  status: draft
-- id: psa-overview-02-q1
-  lesson_id: psa-overview-02
-  question: Which area appears on the PsA body map?
-  options:
-  - Spine
-  - Hair only
-  - Teeth only
-  answer: 0
-  feedback: The body map includes the spine along with many joints and other body areas.
-  source: PsA & AS Symptoms p.1
-  status: draft
-- id: psa-overview-02-q2
-  lesson_id: psa-overview-02
-  question: Which non-joint areas are shown in the PsA materials?
-  options:
-  - Eyes and gut
-  - Only ears
-  - Only lungs
-  answer: 0
-  feedback: The source posters include the eyes and gut among areas affected by inflammation.
-  source: PsA One-Pager Intro p.1
-  status: draft
-- id: psa-overview-02-q3
-  lesson_id: psa-overview-02
-  question: Why does the source use a whole-body map?
-  options:
-  - PsA can appear in many areas
-  - PsA affects one joint only
-  - To show medication doses
-  answer: 0
-  feedback: The map emphasizes that PsA manifestations can occur throughout the body.
-  source: PsA & AS Symptoms p.1
-  status: draft
+# Generated from fixed lessons. Edit/generate assisted-input/lesson-quizzes.json, then rebuild.
 - id: psa-dx-01-q1
   lesson_id: psa-dx-01
-  question: What must be present before CASPAR points are counted?
+  question: How does a diagnosis begin?
   options:
-  - Inflammatory articular disease
-  - A fever
-  - High blood pressure
+  - With your story and an exam.
+  - With a scan for every person.
+  - With a blood test alone.
   answer: 0
-  feedback: The CASPAR box starts with established inflammatory articular disease.
-  source: PsA One-Pager Intro p.1
-  status: draft
+  feedback: A diagnosis starts with your story and an exam.
+  source_id: src-lesson-psa-dx-01
+  source_page: 1
+  source_quote: A diagnosis starts with your story and an exam.
+  status: checked
+  source: Frozen lesson psa-dx-01 p.1
 - id: psa-dx-01-q2
   lesson_id: psa-dx-01
-  question: The CASPAR entry disease can involve which structures?
+  question: What can prove someone has PsA?
   options:
-  - Joint, spine, or enthesis
-  - Only skin
-  - Only the heart
-  answer: 0
-  feedback: The source lists joint, spine, or entheseal inflammatory disease.
-  source: PsA One-Pager Intro p.1
-  status: draft
+  - One blood test can prove it.
+  - No single test can prove it.
+  - One normal scan can prove it.
+  answer: 1
+  feedback: There is no single test that proves someone has PsA. The whole pattern
+    matters.
+  source_id: src-lesson-psa-dx-01
+  source_page: 1
+  source_quote: There is no single test that proves someone has PsA. The whole pattern
+    matters.
+  status: checked
+  source: Frozen lesson psa-dx-01 p.1
 - id: psa-dx-01-q3
   lesson_id: psa-dx-01
-  question: What is an enthesis?
+  question: Why might a doctor use blood tests?
   options:
-  - Where a tendon or ligament attaches to bone
-  - A blood vessel
-  - A skin scale
-  answer: 0
-  feedback: The source materials describe enthesitis at tendon or ligament attachment sites.
-  source: GRAPPA domains in PSA poster p.1
-  status: draft
+  - To replace the history and exam.
+  - To show how every joint moves.
+  - To help check for other causes.
+  answer: 2
+  feedback: Blood tests can help check for other causes of symptoms.
+  source_id: src-lesson-psa-dx-01
+  source_page: 2
+  source_quote: Blood tests can help check for other causes of symptoms.
+  status: checked
+  source: Frozen lesson psa-dx-01 p.2
 - id: psa-dx-02-q1
   lesson_id: psa-dx-02
-  question: How many CASPAR points are required in the source after the entry criterion?
+  question: What must be present before other CASPAR features are considered?
   options:
-  - At least 1
-  - At least 3
-  - At least 10
-  answer: 1
-  feedback: The one-pager says CASPAR is positive at 3 or more points after the entry requirement.
-  source: PsA One-Pager Intro p.1
-  status: draft
+  - Signs of inflammation.
+  - A heel spur alone.
+  - A family history alone.
+  answer: 0
+  feedback: Signs of inflammation come first. Other features are then considered.
+  source_id: src-lesson-psa-dx-02
+  source_page: 1
+  source_quote: First, there must be signs of inflammation. These may be in a joint,
+    the spine, or a tendon attachment. Other features are then considered.
+  status: checked
+  source: Frozen lesson psa-dx-02 p.1
 - id: psa-dx-02-q2
   lesson_id: psa-dx-02
-  question: Which CASPAR feature is worth 2 points when current?
+  question: How should you use the CASPAR framework?
   options:
-  - Current psoriasis
-  - Negative RF
-  - Dactylitis
-  answer: 0
-  feedback: Current skin or scalp psoriasis is shown as a 2-point feature.
-  source: PsA One-Pager Intro p.1
-  status: draft
+  - To diagnose yourself at home.
+  - To follow the discussion with your team.
+  - To choose a drug by your score.
+  answer: 1
+  feedback: Use it to follow the discussion with your team. A score is not a home
+    diagnosis.
+  source_id: src-lesson-psa-dx-02
+  source_page: 2
+  source_quote: The reference uses points, but a score is not a home diagnosis. A
+    doctor must assess the findings and check for other causes. Use the framework
+    to follow the discussion with your team.
+  status: checked
+  source: Frozen lesson psa-dx-02 p.2
 - id: psa-dx-02-q3
   lesson_id: psa-dx-02
-  question: Which is a 1-point CASPAR feature?
+  question: What does the lesson say about a heel spur alone?
   options:
-  - Negative rheumatoid factor
-  - Normal nails
-  - No joint symptoms
+  - It is enough to show the CASPAR X-ray finding.
+  - It removes the need to check other findings.
+  - It is not the specific X-ray finding used in CASPAR.
+  answer: 2
+  feedback: A heel spur alone is not the new-bone finding used in CASPAR.
+  source_id: src-lesson-psa-dx-02
+  source_page: 2
+  source_quote: CASPAR also looks for a specific pattern of new bone near a joint
+    on an X-ray. A heel spur alone is not that finding.
+  status: checked
+  source: Frozen lesson psa-dx-02 p.2
+- id: psa-overview-01-q1
+  lesson_id: psa-overview-01
+  question: How are psoriasis and PsA related?
+  options:
+  - They are linked but are not the same condition.
+  - They are two names for the same condition.
+  - They always begin at the same time.
   answer: 0
-  feedback: The source lists a negative rheumatoid factor as one CASPAR point.
-  source: PsA One-Pager Intro p.1
-  status: draft
+  feedback: Psoriasis and PsA are linked, but they are not the same condition.
+  source_id: src-lesson-psa-overview-01
+  source_page: 1
+  source_quote: Psoriasis and PsA are linked, but they are not the same condition.
+  status: checked
+  source: Frozen lesson psa-overview-01 p.1
+- id: psa-overview-01-q2
+  lesson_id: psa-overview-01
+  question: What do tendons join?
+  options:
+  - Bone to bone.
+  - Muscle to bone.
+  - Skin to skin.
+  answer: 1
+  feedback: Tendons join muscle to bone.
+  source_id: src-lesson-psa-overview-01
+  source_page: 1
+  source_quote: Tendons join muscle to bone. Ligaments join bone to bone.
+  status: checked
+  source: Frozen lesson psa-overview-01 p.1
+- id: psa-overview-01-q3
+  lesson_id: psa-overview-01
+  question: Does everyone with PsA have changes in all six areas?
+  options:
+  - Yes, all six areas change in everyone.
+  - Yes, skin and joints always change together.
+  - No, changes may be in some areas and not others.
+  answer: 2
+  feedback: Not everyone has changes in all six areas.
+  source_id: src-lesson-psa-overview-01
+  source_page: 2
+  source_quote: You may have changes in some areas and not others. Not everyone has
+    changes in all six areas.
+  status: checked
+  source: Frozen lesson psa-overview-01 p.2
+- id: psa-overview-02-q1
+  lesson_id: psa-overview-02
+  question: Which joints does peripheral arthritis affect?
+  options:
+  - Joints away from the spine, such as hands or knees.
+  - Only the joints that link the spine to the pelvis.
+  - Only the joints of the spine.
+  answer: 0
+  feedback: Peripheral arthritis affects joints away from the spine, such as those
+    in the hands or knees.
+  source_id: src-lesson-psa-overview-02
+  source_page: 1
+  source_quote: Peripheral arthritis affects joints away from the spine, such as those
+    in the hands or knees.
+  status: checked
+  source: Frozen lesson psa-overview-02 p.1
+- id: psa-overview-02-q2
+  lesson_id: psa-overview-02
+  question: What does dactylitis mean?
+  options:
+  - A nail lifting from its bed.
+  - Swelling of a whole finger or toe.
+  - A patch of scaly skin.
+  answer: 1
+  feedback: Dactylitis means swelling of a whole finger or toe.
+  source_id: src-lesson-psa-overview-02
+  source_page: 2
+  source_quote: Dactylitis means swelling of a whole finger or toe.
+  status: checked
+  source: Frozen lesson psa-overview-02 p.2
+- id: psa-overview-02-q3
+  lesson_id: psa-overview-02
+  question: How can the six PsA domains help?
+  options:
+  - They name the right drug for each person.
+  - They replace a discussion with the care team.
+  - They can guide treatment discussions.
+  answer: 2
+  feedback: These six domains can help guide treatment discussions. They do not name
+    a drug that is right for you.
+  source_id: src-lesson-psa-overview-02
+  source_page: 2
+  source_quote: These six domains can help guide treatment discussions. They do not
+    name a drug that is right for you.
+  status: checked
+  source: Frozen lesson psa-overview-02 p.2
 - id: psa-symptoms-01-q1
   lesson_id: psa-symptoms-01
-  question: Which is one of the six GRAPPA domains?
+  question: What skin change can psoriasis cause?
   options:
-  - Dactylitis
-  - Migraine
-  - Dental disease
+  - Raised patches with scales.
+  - Swelling of a whole finger.
+  - Stiffness inside a joint.
   answer: 0
-  feedback: Dactylitis is one of the six core domains shown in the source.
-  source: GRAPPA domains in PSA poster p.1
-  status: draft
+  feedback: Psoriasis can cause raised skin patches with scales.
+  source_id: src-lesson-psa-symptoms-01
+  source_page: 1
+  source_quote: Psoriasis can cause raised skin patches with scales.
+  status: checked
+  source: Frozen lesson psa-symptoms-01 p.1
 - id: psa-symptoms-01-q2
   lesson_id: psa-symptoms-01
-  question: What is dactylitis?
+  question: What can a skin patch alone tell you about joint disease?
   options:
-  - Whole-finger or whole-toe swelling
-  - A skin bruise
-  - Dry mouth
-  answer: 0
-  feedback: The source describes dactylitis as uniform swelling of an entire digit.
-  source: GRAPPA domains in PSA poster p.1
-  status: draft
+  - It proves that a person has joint disease.
+  - It cannot show whether a person has joint disease.
+  - It proves that all joints are healthy.
+  answer: 1
+  feedback: A skin patch alone cannot show whether a person has joint disease.
+  source_id: src-lesson-psa-symptoms-01
+  source_page: 1
+  source_quote: A skin patch alone cannot show whether a person has joint disease.
+  status: checked
+  source: Frozen lesson psa-symptoms-01 p.1
 - id: psa-symptoms-01-q3
   lesson_id: psa-symptoms-01
-  question: Where does enthesitis occur?
+  question: What changes should you tell your care team about?
   options:
-  - Where tendons or ligaments attach to bone
-  - Inside a tooth
-  - Only on the scalp
-  answer: 0
-  feedback: Enthesitis is inflammation at tendon or ligament attachment sites.
-  source: GRAPPA domains in PSA poster p.1
-  status: draft
+  - Only patches that look just like the photo.
+  - Only skin and joint changes that start together.
+  - New or changing patches and any joint symptoms.
+  answer: 2
+  feedback: Tell your care team about new or changing patches and any joint symptoms.
+    Skin and joint changes do not always happen at the same time.
+  source_id: src-lesson-psa-symptoms-01
+  source_page: 2
+  source_quote: Tell your care team about new or changing patches and any joint symptoms.
+    Skin and joint changes do not always happen at the same time.
+  status: checked
+  source: Frozen lesson psa-symptoms-01 p.2
 - id: psa-symptoms-02-q1
   lesson_id: psa-symptoms-02
-  question: Which eye condition is listed in the poster?
+  question: What does the eye picture show?
   options:
-  - Anterior uveitis
-  - Cataract only
-  - Near-sightedness
+  - Normal parts of the eye.
+  - Proof that your eye is inflamed.
+  - The cause of your own eye pain.
   answer: 0
-  feedback: The clinical-manifestations poster lists anterior uveitis.
-  source: clinical manifestations of PSA poster p.1
-  status: draft
+  feedback: The picture shows normal parts, so you cannot use it to judge whether
+    an eye is inflamed.
+  source_id: src-lesson-psa-symptoms-02
+  source_page: 1
+  source_quote: The picture shows normal parts, so you cannot use it to judge whether
+    an eye is inflamed.
+  status: checked
+  source: Frozen lesson psa-symptoms-02 p.1
 - id: psa-symptoms-02-q2
   lesson_id: psa-symptoms-02
-  question: Which gut symptoms are listed?
+  question: When does possible acute eye inflammation need an eye assessment?
   options:
-  - Pain, bloating, or bowel-habit changes
-  - Only thirst
-  - Only cough
-  answer: 0
-  feedback: The poster lists pain, bloating, or changes in bowel habits.
-  source: clinical manifestations of PSA poster p.1
-  status: draft
+  - At the next routine visit.
+  - The same day.
+  - Only after an app reply.
+  answer: 1
+  feedback: Possible acute eye inflammation needs a same-day eye assessment.
+  source_id: src-lesson-psa-symptoms-02
+  source_page: 2
+  source_quote: Possible acute eye inflammation needs a same-day eye assessment.
+  status: checked
+  source: Frozen lesson psa-symptoms-02 p.2
 - id: psa-symptoms-02-q3
   lesson_id: psa-symptoms-02
-  question: Which foot area is commonly linked to enthesitis in the source?
+  question: What does the lesson say to do for a loss of vision?
   options:
-  - Achilles tendon
-  - Toenail color only
-  - Heel skin only
-  answer: 0
-  feedback: The poster highlights the Achilles tendon and plantar fascia.
-  source: clinical manifestations of PSA poster p.1
-  status: draft
+  - Wait for the next routine visit.
+  - Wait for a reply in the app.
+  - Seek emergency care.
+  answer: 2
+  feedback: Seek emergency care for a loss of vision. Do not wait for your next routine
+    visit or a reply in the app.
+  source_id: src-lesson-psa-symptoms-02
+  source_page: 2
+  source_quote: Seek emergency care for a loss of vision. Do not wait for your next
+    routine visit or a reply in the app.
+  status: checked
+  source: Frozen lesson psa-symptoms-02 p.2
 - id: psa-symptoms-03-q1
   lesson_id: psa-symptoms-03
-  question: What does comorbidity mean in this lesson?
+  question: How does a flare differ from lasting joint damage?
   options:
-  - Another condition present with PsA
-  - A medication dose
-  - A joint count
+  - A flare describes activity now; damage may persist.
+  - A flare always means lasting joint damage.
+  - A flare is a fixed stage everyone must pass through.
   answer: 0
-  feedback: A comorbidity is another health condition that occurs along with PsA.
-  source: poster of the comorbidities seen in PSA p.1
-  status: draft
+  feedback: A flare describes activity now. Damage refers to changes that may persist.
+  source_id: src-lesson-psa-symptoms-03
+  source_page: 1
+  source_quote: A flare and lasting joint damage are different. A flare describes
+    activity now; damage refers to changes that may persist.
+  status: checked
+  source: Frozen lesson psa-symptoms-03 p.1
 - id: psa-symptoms-03-q2
   lesson_id: psa-symptoms-03
-  question: Which condition has the highest percentage on the poster?
+  question: What does comorbidity mean?
   options:
-  - Hypertension
-  - Thyroid disease
-  - Gastrointestinal disease
-  answer: 0
-  feedback: Hypertension is shown at 34%, the highest percentage on the poster.
-  source: poster of the comorbidities seen in PSA p.1
-  status: draft
+  - Lasting damage to a joint.
+  - Another health condition alongside PsA.
+  - A stage of PsA everyone reaches.
+  answer: 1
+  feedback: A comorbidity means another health condition alongside PsA. This is not
+    the same as joint damage.
+  source_id: src-lesson-psa-symptoms-03
+  source_page: 2
+  source_quote: A comorbidity means another health condition alongside PsA. This is
+    not the same as joint damage.
+  status: checked
+  source: Frozen lesson psa-symptoms-03 p.2
 - id: psa-symptoms-03-q3
   lesson_id: psa-symptoms-03
-  question: Which mood condition appears on the poster?
+  question: What can a number on a general poster tell you about your own risk?
   options:
-  - Depression
-  - Insomnia
-  - Panic disorder
+  - It gives your exact personal risk.
+  - It proves you will get another condition.
+  - It does not tell you your own risk.
+  answer: 2
+  feedback: A higher risk does not mean you will get another condition. A number on
+    a general poster does not tell you your own risk.
+  source_id: src-lesson-psa-symptoms-03
+  source_page: 2
+  source_quote: A higher risk does not mean you will get another condition. A number
+    on a general poster does not tell you your own risk.
+  status: checked
+  source: Frozen lesson psa-symptoms-03 p.2
+- id: psa-symptoms-04-q1
+  lesson_id: psa-symptoms-04
+  question: What does a bowel change prove?
+  options:
+  - It does not prove IBD or that PsA is the cause.
+  - It proves that a person has IBD.
+  - It proves that PsA caused the change.
   answer: 0
-  feedback: Depression is listed at 12% on the provided poster.
-  source: poster of the comorbidities seen in PSA p.1
-  status: draft
+  feedback: A bowel change does not prove that you have IBD or that PsA is the cause.
+  source_id: src-lesson-psa-symptoms-04
+  source_page: 1
+  source_quote: A bowel change does not prove that you have IBD or that PsA is the
+    cause.
+  status: checked
+  source: Frozen lesson psa-symptoms-04 p.1
+- id: psa-symptoms-04-q2
+  lesson_id: psa-symptoms-04
+  question: What can the gut picture help you do?
+  options:
+  - Find the cause of a bowel change.
+  - Locate parts such as the stomach and intestine.
+  - Judge whether the gut is inflamed.
+  answer: 1
+  feedback: The picture helps you locate normal parts. It cannot show the cause of
+    a bowel change.
+  source_id: src-lesson-psa-symptoms-04
+  source_page: 1
+  source_quote: Use the picture to locate the stomach and the small and large intestine.
+    It shows normal body parts. It cannot show what is causing a change in your bowel
+    habits.
+  status: checked
+  source: Frozen lesson psa-symptoms-04 p.1
+- id: psa-symptoms-04-q3
+  lesson_id: psa-symptoms-04
+  question: What should you record about gut symptoms that keep happening?
+  options:
+  - Only the medical name you think fits.
+  - Only a label copied from the picture.
+  - What changed, when it started, and its effect on your day.
+  answer: 2
+  feedback: Note what changed, when it started, and how it affects your day.
+  source_id: src-lesson-psa-symptoms-04
+  source_page: 2
+  source_quote: Tell your care team about gut symptoms that keep happening. Note what
+    changed, when it started, and how it affects your day.
+  status: checked
+  source: Frozen lesson psa-symptoms-04 p.2
+- id: psa-symptoms-05-q1
+  lesson_id: psa-symptoms-05
+  question: What does the body map show about a sore shoulder?
+  options:
+  - A place to discuss, not a diagnosis.
+  - Proof that PsA caused the pain.
+  - The one cause of all shoulder pain.
+  answer: 0
+  feedback: A sore shoulder can have more than one cause. The body map shows a place
+    to discuss, not a diagnosis.
+  source_id: src-lesson-psa-symptoms-05
+  source_page: 1
+  source_quote: A sore shoulder can have more than one cause. The body map shows a
+    place to discuss, not a diagnosis.
+  status: checked
+  source: Frozen lesson psa-symptoms-05 p.1
+- id: psa-symptoms-05-q2
+  lesson_id: psa-symptoms-05
+  question: What helps hold the shoulder steady as you lift your arm?
+  options:
+  - Only the shallow socket.
+  - The rotator cuff muscles and tendons.
+  - Only the skin over the shoulder.
+  answer: 1
+  feedback: The rotator cuff helps hold the shoulder steady as you lift your arm.
+  source_id: src-lesson-psa-symptoms-05
+  source_page: 1
+  source_quote: A group of muscles and tendons called the rotator cuff helps hold
+    it steady as you lift your arm.
+  status: checked
+  source: Frozen lesson psa-symptoms-05 p.1
+- id: psa-symptoms-05-q3
+  lesson_id: psa-symptoms-05
+  question: Which example can help explain shoulder pain to your team?
+  options:
+  - The map has a shoulder label.
+  - The picture looks like a normal shoulder.
+  - Reaching a shelf has become harder.
+  answer: 2
+  feedback: Describe a task that has become harder, such as reaching a shelf.
+  source_id: src-lesson-psa-symptoms-05
+  source_page: 2
+  source_quote: Describe a task that has become harder, such as reaching a shelf.
+  status: checked
+  source: Frozen lesson psa-symptoms-05 p.2
+- id: psa-symptoms-06-q1
+  lesson_id: psa-symptoms-06
+  question: What does swelling of a whole finger mean in this lesson?
+  options:
+  - It is called dactylitis.
+  - It is the same as one swollen joint.
+  - It is a change only in the nail.
+  answer: 0
+  feedback: Swelling of a whole finger is called dactylitis. It is different from
+    swelling around just one joint.
+  source_id: src-lesson-psa-symptoms-06
+  source_page: 1
+  source_quote: Swelling of a whole finger is called dactylitis. It is different from
+    swelling around just one joint.
+  status: checked
+  source: Frozen lesson psa-symptoms-06 p.1
+- id: psa-symptoms-06-q2
+  lesson_id: psa-symptoms-06
+  question: Which nail changes may occur with nail psoriasis?
+  options:
+  - Only pain inside a finger joint.
+  - Small pits, yellow spots, or lifting from the nail bed.
+  - Only swelling of a whole finger.
+  answer: 1
+  feedback: Nail psoriasis may cause small pits, yellow spots, or a nail lifting from
+    its bed.
+  source_id: src-lesson-psa-symptoms-06
+  source_page: 2
+  source_quote: Nail psoriasis may cause small pits, yellow spots, or a nail lifting
+    from its bed.
+  status: checked
+  source: Frozen lesson psa-symptoms-06 p.2
+- id: psa-symptoms-06-q3
+  lesson_id: psa-symptoms-06
+  question: What should you clarify when telling your team about hand changes?
+  options:
+  - Only whether the photo matches your hand.
+  - Only whether nail and joint symptoms began together.
+  - Whether the change is in a nail, a joint, or the whole finger.
+  answer: 2
+  feedback: Say whether the change is in a nail, a joint, or the whole finger.
+  source_id: src-lesson-psa-symptoms-06
+  source_page: 2
+  source_quote: Tell your team whether the change is in a nail, a joint, or the whole
+    finger. Mention any trouble with daily tasks.
+  status: checked
+  source: Frozen lesson psa-symptoms-06 p.2
+- id: psa-symptoms-07-q1
+  lesson_id: psa-symptoms-07
+  question: Where is the Achilles tendon attached at the heel?
+  options:
+  - At the back of the heel.
+  - At the bottom of the heel.
+  - At the front of a toe.
+  answer: 0
+  feedback: The Achilles tendon joins the back of the heel.
+  source_id: src-lesson-psa-symptoms-07
+  source_page: 1
+  source_quote: The Achilles tendon joins the back of the heel. The plantar fascia
+    attaches at the bottom of the heel.
+  status: checked
+  source: Frozen lesson psa-symptoms-07 p.1
+- id: psa-symptoms-07-q2
+  lesson_id: psa-symptoms-07
+  question: Where does the plantar fascia attach at the heel?
+  options:
+  - At the back of the heel.
+  - At the bottom of the heel.
+  - Above the ankle joint.
+  answer: 1
+  feedback: The plantar fascia attaches at the bottom of the heel.
+  source_id: src-lesson-psa-symptoms-07
+  source_page: 1
+  source_quote: The plantar fascia attaches at the bottom of the heel.
+  status: checked
+  source: Frozen lesson psa-symptoms-07 p.1
+- id: psa-symptoms-07-q3
+  lesson_id: psa-symptoms-07
+  question: What can a symptom picture tell you about the cause of heel pain?
+  options:
+  - It proves that PsA is the cause.
+  - It replaces an exam of the sore area.
+  - It cannot tell you the cause on its own.
+  answer: 2
+  feedback: Heel pain can have several causes. A symptom picture cannot tell you the
+    cause on its own.
+  source_id: src-lesson-psa-symptoms-07
+  source_page: 2
+  source_quote: Heel pain can have several causes. A symptom picture cannot tell you
+    the cause on its own.
+  status: checked
+  source: Frozen lesson psa-symptoms-07 p.2
+- id: psa-symptoms-08-q1
+  lesson_id: psa-symptoms-08
+  question: What do the SI joints link?
+  options:
+  - The lower spine to the pelvis.
+  - The shoulder blade to the arm.
+  - The thigh bone to the knee.
+  answer: 0
+  feedback: The SI joints link the lower spine to the pelvis.
+  source_id: src-lesson-psa-symptoms-08
+  source_page: 1
+  source_quote: It may also affect the sacroiliac, or SI, joints. These joints link
+    the lower spine to the pelvis.
+  status: checked
+  source: Frozen lesson psa-symptoms-08 p.1
+- id: psa-symptoms-08-q2
+  lesson_id: psa-symptoms-08
+  question: What can the spine picture show?
+  options:
+  - The cause of your own back pain.
+  - Normal regions of the spine.
+  - Proof that PsA caused your pain.
+  answer: 1
+  feedback: The picture shows normal spine regions; it cannot show the cause of your
+    pain.
+  source_id: src-lesson-psa-symptoms-08
+  source_page: 1
+  source_quote: The picture shows normal spine regions; it cannot show the cause of
+    your pain.
+  status: checked
+  source: Frozen lesson psa-symptoms-08 p.1
+- id: psa-symptoms-08-q3
+  lesson_id: psa-symptoms-08
+  question: What should you tell your team about a sore or stiff back?
+  options:
+  - Only the name of the spine region on the map.
+  - Only whether you think PsA caused the pain.
+  - Where it hurts, when it happens, and its effect on sleep or movement.
+  answer: 2
+  feedback: Describe the location, timing, and effect on sleep or movement.
+  source_id: src-lesson-psa-symptoms-08
+  source_page: 2
+  source_quote: Tell your care team where your back feels sore or stiff. Note when
+    it happens and how it affects sleep or movement.
+  status: checked
+  source: Frozen lesson psa-symptoms-08 p.2
+- id: psa-symptoms-09-q1
+  lesson_id: psa-symptoms-09
+  question: What are pain near an elbow and a skin patch on the elbow?
+  options:
+  - Different types of change.
+  - Always the same type of change.
+  - Proof of the same cause.
+  answer: 0
+  feedback: Pain near an elbow and a skin patch on the elbow are different types of
+    change.
+  source_id: src-lesson-psa-symptoms-09
+  source_page: 1
+  source_quote: Pain near an elbow and a skin patch on the elbow are different types
+    of change.
+  status: checked
+  source: Frozen lesson psa-symptoms-09 p.1
+- id: psa-symptoms-09-q2
+  lesson_id: psa-symptoms-09
+  question: What action does the elbow hinge help you do?
+  options:
+  - Bend your knee.
+  - Bend your arm.
+  - Lift a toe.
+  answer: 1
+  feedback: The elbow acts as a hinge when you bend your arm.
+  source_id: src-lesson-psa-symptoms-09
+  source_page: 1
+  source_quote: The elbow acts as a hinge when you bend your arm.
+  status: checked
+  source: Frozen lesson psa-symptoms-09 p.1
+- id: psa-symptoms-09-q3
+  lesson_id: psa-symptoms-09
+  question: How can you describe an elbow problem without knowing its medical name?
+  options:
+  - Wait until you can name the tissue involved.
+  - Send only the medical name you think is right.
+  - Say where it hurts, when it began, and what is hard to do.
+  answer: 2
+  feedback: You do not have to know the medical name. Describe where it hurts, when
+    it started, and what you find hard to do.
+  source_id: src-lesson-psa-symptoms-09
+  source_page: 2
+  source_quote: You do not have to know the medical name. Describe where it hurts,
+    when it started, and what you find hard to do.
+  status: checked
+  source: Frozen lesson psa-symptoms-09 p.2
+- id: psa-symptoms-10-q1
+  lesson_id: psa-symptoms-10
+  question: Which daily task may become harder with hip pain or stiffness?
+  options:
+  - Getting up from a chair.
+  - Turning a page with a finger.
+  - Buttoning a shirt with one hand.
+  answer: 0
+  feedback: Getting up from a chair is one example given in the lesson.
+  source_id: src-lesson-psa-symptoms-10
+  source_page: 1
+  source_quote: You may notice that steps, walking, or getting up from a chair are
+    harder.
+  status: checked
+  source: Frozen lesson psa-symptoms-10 p.1
+- id: psa-symptoms-10-q2
+  lesson_id: psa-symptoms-10
+  question: What type of joint is the hip?
+  options:
+  - A hinge joint.
+  - A ball-and-socket joint.
+  - A joint between spine bones.
+  answer: 1
+  feedback: The hip is a ball-and-socket joint.
+  source_id: src-lesson-psa-symptoms-10
+  source_page: 1
+  source_quote: The hip is a ball-and-socket joint.
+  status: checked
+  source: Frozen lesson psa-symptoms-10 p.1
+- id: psa-symptoms-10-q3
+  lesson_id: psa-symptoms-10
+  question: What change in movement should you mention to your team?
+  options:
+  - Only a task that still feels easy.
+  - Only the label on the hip map.
+  - A new limp or a task you can no longer do as before.
+  answer: 2
+  feedback: Mention a new limp or trouble doing a task you could do before.
+  source_id: src-lesson-psa-symptoms-10
+  source_page: 2
+  source_quote: Mention a new limp or trouble doing a task you could do before.
+  status: checked
+  source: Frozen lesson psa-symptoms-10 p.2
+- id: psa-symptoms-11-q1
+  lesson_id: psa-symptoms-11
+  question: What is needed to understand why a knee is swollen?
+  options:
+  - An exam.
+  - A picture of normal knee parts alone.
+  - A label on the body map alone.
+  answer: 0
+  feedback: A swollen knee needs an exam; a picture of normal parts cannot show why
+    it is swollen.
+  source_id: src-lesson-psa-symptoms-11
+  source_page: 1
+  source_quote: A swollen knee needs an exam; a picture of normal parts cannot show
+    why it is swollen.
+  status: checked
+  source: Frozen lesson psa-symptoms-11 p.1
+- id: psa-symptoms-11-q2
+  lesson_id: psa-symptoms-11
+  question: Which changes does the knee card describe?
+  options:
+  - Small pits in a nail.
+  - Swelling, warmth, and stiffness.
+  - Scaly patches on the skin.
+  answer: 1
+  feedback: The knee card describes swelling, warmth, and stiffness.
+  source_id: src-lesson-psa-symptoms-11
+  source_page: 1
+  source_quote: The knees card describes swelling, warmth, and stiffness from inflammation.
+  status: checked
+  source: Frozen lesson psa-symptoms-11 p.1
+- id: psa-symptoms-11-q3
+  lesson_id: psa-symptoms-11
+  question: What should you tell your team about a new knee problem?
+  options:
+  - Only which picture looks closest to your knee.
+  - Only whether you can name the cause.
+  - When it began and whether one or both knees are affected.
+  answer: 2
+  feedback: Tell your care team when the knee problem began and whether one or both
+    knees are affected.
+  source_id: src-lesson-psa-symptoms-11
+  source_page: 2
+  source_quote: Tell your care team when the knee problem began and whether one or
+    both knees are affected.
+  status: checked
+  source: Frozen lesson psa-symptoms-11 p.2
+- id: psa-symptoms-12-q1
+  lesson_id: psa-symptoms-12
+  question: What movement does the main ankle joint allow?
+  options:
+  - Moving the foot up and down.
+  - Bending the knee.
+  - Bending the hip.
+  answer: 0
+  feedback: The main ankle joint moves the foot up and down.
+  source_id: src-lesson-psa-symptoms-12
+  source_page: 1
+  source_quote: The main ankle joint moves the foot up and down.
+  status: checked
+  source: Frozen lesson psa-symptoms-12 p.1
+- id: psa-symptoms-12-q2
+  lesson_id: psa-symptoms-12
+  question: What can pain or swelling in the ankle or middle of the foot make harder?
+  options:
+  - Gripping a cup.
+  - Walking.
+  - Reaching a shelf.
+  answer: 1
+  feedback: Pain or swelling in these areas can make walking harder.
+  source_id: src-lesson-psa-symptoms-12
+  source_page: 1
+  source_quote: The ankles card describes inflammation in the ankle and middle of
+    the foot. Pain or swelling here can make walking harder.
+  status: checked
+  source: Frozen lesson psa-symptoms-12 p.1
+- id: psa-symptoms-12-q3
+  lesson_id: psa-symptoms-12
+  question: How does describing the location of foot pain help?
+  options:
+  - It proves the cause by itself.
+  - It removes the need to discuss when pain began.
+  - It helps guide an exam.
+  answer: 2
+  feedback: The location helps guide an exam. It does not show the cause by itself.
+  source_id: src-lesson-psa-symptoms-12
+  source_page: 2
+  source_quote: The location helps guide an exam. It does not show the cause by itself.
+  status: checked
+  source: Frozen lesson psa-symptoms-12 p.2
 - id: psa-treatment-01-q1
   lesson_id: psa-treatment-01
-  question: Why does the one-pager assess every GRAPPA domain?
+  question: Where do treatment discussions start?
   options:
-  - Domains can change treatment choices
-  - To count calories
-  - To measure height
+  - With what is active and what matters to you.
+  - With one drug for everyone.
+  - With only the most visible skin patch.
   answer: 0
-  feedback: The source says each active domain can influence therapy selection.
-  source: PsA One-Pager Intro p.1
-  status: draft
+  feedback: Treatment discussions start with what is active and what matters to you.
+  source_id: src-lesson-psa-treatment-01
+  source_page: 1
+  source_quote: Treatment discussions start with what is active and what matters to
+    you.
+  status: checked
+  source: Frozen lesson psa-treatment-01 p.1
 - id: psa-treatment-01-q2
   lesson_id: psa-treatment-01
-  question: Which domain does the source say csDMARDs do not treat?
+  question: Which can be a treatment goal?
   options:
-  - Axial spine disease
-  - Nail disease only
-  - Skin psoriasis only
-  answer: 0
-  feedback: The one-pager states that conventional synthetic DMARDs do not treat the spine.
-  source: PsA One-Pager Intro p.1
-  status: draft
+  - Choosing a plan from one symptom alone.
+  - Making daily tasks easier.
+  - Using the same plan for every person.
+  answer: 1
+  feedback: Goals may include easing symptoms, protecting joints, and making daily
+    tasks easier.
+  source_id: src-lesson-psa-treatment-01
+  source_page: 2
+  source_quote: Goals may include easing symptoms, protecting joints, and making daily
+    tasks easier.
+  status: checked
+  source: Frozen lesson psa-treatment-01 p.2
 - id: psa-treatment-01-q3
   lesson_id: psa-treatment-01
-  question: Which pathways are linked with skin psoriasis in the source?
+  question: What is a useful question about your treatment plan?
   options:
-  - IL-17 and IL-23
-  - Insulin only
-  - Calcium only
-  answer: 0
-  feedback: The one-pager says skin burden can steer treatment toward IL-17 and IL-23 pathways.
-  source: PsA One-Pager Intro p.1
-  status: draft
+  - Can one symptom alone choose my whole plan?
+  - Will every medicine cover every concern equally?
+  - Which parts of my disease does it address, and how will progress be checked?
+  answer: 2
+  feedback: Ask what the plan addresses and how progress will be checked.
+  source_id: src-lesson-psa-treatment-01
+  source_page: 2
+  source_quote: Ask which parts of your disease the plan addresses and how progress
+    will be checked.
+  status: checked
+  source: Frozen lesson psa-treatment-01 p.2
 - id: psa-treatment-02-q1
   lesson_id: psa-treatment-02
-  question: What does DMARD stand for?
+  question: What do the treatment group names tell you?
   options:
-  - Disease-modifying antirheumatic drug
-  - Daily movement and rest dose
-  - Diagnostic marker and radiology data
+  - They describe groups, not a ranking from good to bad.
+  - They rank drugs from best to worst.
+  - They show that all drugs have the same job.
   answer: 0
-  feedback: DMARD means disease-modifying antirheumatic drug.
-  source: Management Guidelines of Arthritis and Autoimmune Diseases p.9
-  status: draft
+  feedback: These are names for groups. They do not rank drugs from good to bad.
+  source_id: src-lesson-psa-treatment-02
+  source_page: 1
+  source_quote: These are names for groups. They do not rank drugs from good to bad.
+  status: checked
+  source: Frozen lesson psa-treatment-02 p.1
 - id: psa-treatment-02-q2
   lesson_id: psa-treatment-02
-  question: How does the source describe biologic therapies?
+  question: What does the way a drug enters the body tell you about how well it will
+    work for you?
   options:
-  - Engineered proteins aimed at specific targets
-  - Vitamins only
-  - Exercise plans
-  answer: 0
-  feedback: The chapter describes biologics as engineered proteins that intercept specific messengers or cell targets.
-  source: Management Guidelines of Arthritis and Autoimmune Diseases p.12
-  status: draft
+  - A shot always works better than a pill.
+  - It does not tell you how well it will work.
+  - A pill always works better than a shot.
+  answer: 1
+  feedback: How a drug enters the body does not tell you how well it will work for
+    you.
+  source_id: src-lesson-psa-treatment-02
+  source_page: 1
+  source_quote: How a drug enters the body does not tell you how well it will work
+    for you.
+  status: checked
+  source: Frozen lesson psa-treatment-02 p.1
 - id: psa-treatment-02-q3
   lesson_id: psa-treatment-02
-  question: Where do JAK and TYK2 medicines act in the source framework?
+  question: What should you ask the prescribing team about your drug?
   options:
-  - Inside-cell signaling pathways
-  - Only the skin surface
-  - Inside bones only
-  answer: 0
-  feedback: The chapter describes JAK and TYK2 as targeted intracellular signaling approaches.
-  source: Management Guidelines of Arthritis and Autoimmune Diseases pp.15-16
-  status: draft
+  - Whether you can choose a dose from this lesson.
+  - Whether feeling better removes the need for follow-up.
+  - What it is for and which checks go with it.
+  answer: 2
+  feedback: Ask the prescribing team what your drug is for. Ask which checks go with
+    it, too.
+  source_id: src-lesson-psa-treatment-02
+  source_page: 2
+  source_quote: Ask the prescribing team what your drug is for. Ask which checks go
+    with it, too.
+  status: checked
+  source: Frozen lesson psa-treatment-02 p.2
 - id: psa-treatment-03-q1
   lesson_id: psa-treatment-03
-  question: What does MDA stand for in the PsA source?
+  question: What is minimal disease activity, or MDA, used for?
   options:
-  - Minimal disease activity
-  - Maximum drug amount
-  - Medical diagnosis alone
+  - Tracking care with several measures together.
+  - Naming a stage of disease.
+  - Judging care from one skin patch alone.
   answer: 0
-  feedback: The source uses MDA for minimal disease activity.
-  source: mindmap p.1
-  status: draft
+  feedback: MDA uses several measures to help track care. It is not a stage of disease.
+  source_id: src-lesson-psa-treatment-03
+  source_page: 1
+  source_quote: Minimal disease activity, or MDA, uses several measures together.
+    It helps track care. It is not a stage of disease.
+  status: checked
+  source: Frozen lesson psa-treatment-03 p.1
 - id: psa-treatment-03-q2
   lesson_id: psa-treatment-03
-  question: How many MDA criteria does the mind map say should be met?
+  question: What can a short flare record include?
   options:
-  - 5 of 7
-  - 1 of 7
-  - 7 of 20
-  answer: 0
-  feedback: The handwritten PsA mind map notes meeting 5 of 7 criteria.
-  source: mindmap p.1
-  status: draft
+  - Only the name of a drug.
+  - What changed, when it began, and its effect on daily tasks.
+  - Only a score you give yourself.
+  answer: 1
+  feedback: A short record can note what changed, when it began, and how it affects
+    daily tasks.
+  source_id: src-lesson-psa-treatment-03
+  source_page: 2
+  source_quote: A short record can note what changed, when it began, and how it affects
+    daily tasks.
+  status: checked
+  source: Frozen lesson psa-treatment-03 p.2
 - id: psa-treatment-03-q3
   lesson_id: psa-treatment-03
-  question: Which item is part of the MDA framework shown?
+  question: What should you discuss when making a flare plan?
   options:
-  - Tender-joint count
-  - Hair color
-  - Blood type
-  answer: 0
-  feedback: The mind map includes tender-joint count among the seven MDA areas.
-  source: mindmap p.1
-  status: draft
+  - Only the date of your next routine visit.
+  - Only which body-map card looks similar.
+  - When to call, which contact route to use, and help outside office hours.
+  answer: 2
+  feedback: Ask which changes need a call, which contact route to use, and what to
+    do outside office hours.
+  source_id: src-lesson-psa-treatment-03
+  source_page: 2
+  source_quote: Ask which changes need a call, which contact route to use, and what
+    to do outside office hours.
+  status: checked
+  source: Frozen lesson psa-treatment-03 p.2
 - id: psa-education-01-q1
   lesson_id: psa-education-01
-  question: Which four pillars are named in the source?
+  question: What are the four pillars in plain words?
   options:
-  - Nutrition, movement, mind, sleep
-  - Weather, work, travel, money
-  - Skin, hair, teeth, hearing
+  - Food, movement, coping, and rest.
+  - Food, scans, blood tests, and drugs.
+  - Skin, nails, joints, and spine.
   answer: 0
-  feedback: The Four Pillars chapter centers on nourishment, movement, the mind, and sleep.
-  source: The Four Pillars of Arthritis pp.1-3
-  status: draft
+  feedback: In plain words, these mean food, movement, coping, and rest.
+  source_id: src-lesson-psa-education-01
+  source_page: 1
+  source_quote: In plain words, these mean food, movement, coping, and rest.
+  status: checked
+  source: Frozen lesson psa-education-01 p.1
 - id: psa-education-01-q2
   lesson_id: psa-education-01
-  question: How does the source describe the four pillars?
+  question: What role do the four pillars have?
   options:
-  - Connected parts of one system
-  - Unrelated medical tests
-  - A drug-ranking system
-  answer: 0
-  feedback: The source presents the pillars as reinforcing one another.
-  source: The Four Pillars of Arthritis p.2
-  status: draft
+  - They replace medical treatment.
+  - They guide daily habits and do not replace medical treatment.
+  - They test how well disease is controlled.
+  answer: 1
+  feedback: They do not replace medical treatment. This framework is a guide to daily
+    habits. It is not a test of how well your disease is controlled.
+  source_id: src-lesson-psa-education-01
+  source_page: 1
+  source_quote: They do not replace medical treatment. This framework is a guide to
+    daily habits. It is not a test of how well your disease is controlled.
+  status: checked
+  source: Frozen lesson psa-education-01 p.1
 - id: psa-education-01-q3
   lesson_id: psa-education-01
-  question: Does the four-pillar framework replace PsA treatment?
+  question: How can you make a daily-care plan easier to manage?
   options:
-  - 'No'
-  - Yes, always
-  answer: 0
-  feedback: The project and source materials use the pillars as education, not as a replacement for medical care.
-  source: The Four Pillars of Arthritis pp.1-3
-  status: draft
+  - Change every daily habit at once.
+  - Use the same plan regardless of your needs.
+  - Start with one small step you choose with your team.
+  answer: 2
+  feedback: Start with one small step you choose with your team.
+  source_id: src-lesson-psa-education-01
+  source_page: 2
+  source_quote: Start with one small step you choose with your team.
+  status: checked
+  source: Frozen lesson psa-education-01 p.2
 - id: psa-education-02-q1
   lesson_id: psa-education-02
-  question: Which activity is discussed in the movement section?
+  question: Who can help adapt an activity plan when pain or reduced movement gets
+    in the way?
   options:
-  - Tai Chi
-  - Skydiving
-  - Motor racing
+  - A physical therapist.
+  - A dietitian making a food plan.
+  - An eye examiner checking sight.
   answer: 0
-  feedback: The source discusses Tai Chi among movement approaches studied in arthritis.
-  source: The Four Pillars of Arthritis pp.17-24
-  status: draft
+  feedback: A physical therapist can help adapt a plan when pain or reduced movement
+    gets in the way.
+  source_id: src-lesson-psa-education-02
+  source_page: 1
+  source_quote: A physical therapist can help adapt a plan when pain or reduced movement
+    gets in the way.
+  status: checked
+  source: Frozen lesson psa-education-02 p.1
 - id: psa-education-02-q2
   lesson_id: psa-education-02
-  question: What is the third pillar called in the chapter?
+  question: How can you pace a large task?
   options:
-  - Mastery
-  - Medication
-  - Measurement
-  answer: 0
-  feedback: The chapter calls the third pillar Mastery and focuses on the mind.
-  source: The Four Pillars of Arthritis p.25
-  status: draft
+  - Do it all on a good day, even if recovery takes days.
+  - Break it into short parts with rest between them.
+  - Wait until you can finish it without a break.
+  answer: 1
+  feedback: Break a large task into short parts, with rest between them.
+  source_id: src-lesson-psa-education-02
+  source_page: 1
+  source_quote: Break a large task into short parts, with rest between them.
+  status: checked
+  source: Frozen lesson psa-education-02 p.1
 - id: psa-education-02-q3
   lesson_id: psa-education-02
-  question: Which practice appears in the mind section?
+  question: How does the lesson describe asking for support?
   options:
-  - Mindfulness
-  - Smoking
-  - Fasting only
-  answer: 0
-  feedback: The source discusses mindfulness and other reflective practices in the mastery section.
-  source: The Four Pillars of Arthritis pp.25-28
-  status: draft
+  - It shows you have failed to cope.
+  - It replaces medical care.
+  - It is part of care, not a sign of failure.
+  answer: 2
+  feedback: Asking for support is part of care, not a sign of failure.
+  source_id: src-lesson-psa-education-02
+  source_page: 2
+  source_quote: Asking for support is part of care, not a sign of failure.
+  status: checked
+  source: Frozen lesson psa-education-02 p.2
 - id: psa-education-03-q1
   lesson_id: psa-education-03
-  question: Which is the first pillar?
+  question: What can a dietitian help with?
   options:
-  - Nourishment
-  - Sleep
-  - Imaging
+  - Food choices that fit your health, budget, and preferences.
+  - Replacing all prescribed PsA care with food.
+  - Finding one food that switches off PsA.
   answer: 0
-  feedback: The chapter begins its four-pillar discussion with nourishment.
-  source: The Four Pillars of Arthritis p.3
-  status: draft
+  feedback: A dietitian can help with choices that fit your health, budget, and preferences.
+  source_id: src-lesson-psa-education-03
+  source_page: 1
+  source_quote: A dietitian can help with choices that fit your health, budget, and
+    preferences.
+  status: checked
+  source: Frozen lesson psa-education-03 p.1
 - id: psa-education-03-q2
   lesson_id: psa-education-03
-  question: Which is the fourth pillar?
+  question: What should you do about ongoing sleep problems?
   options:
-  - Sleep
-  - Blood testing
-  - X-rays
-  answer: 0
-  feedback: The chapter identifies sleep as the fourth pillar.
-  source: The Four Pillars of Arthritis p.29
-  status: draft
+  - Change your medicine on your own.
+  - Bring them to the care team.
+  - Treat sleep habits as the only care you need.
+  answer: 1
+  feedback: Bring ongoing sleep problems to the care team.
+  source_id: src-lesson-psa-education-03
+  source_page: 2
+  source_quote: Bring ongoing sleep problems to the care team.
+  status: checked
+  source: Frozen lesson psa-education-03 p.2
 - id: psa-education-03-q3
   lesson_id: psa-education-03
-  question: What does the source say about single supplements?
+  question: What can a short sleep record include?
   options:
-  - They are not disease-modifying drugs
-  - They cure PsA
-  - They replace all food
-  answer: 0
-  feedback: The chapter states that individual micronutrients or supplements are not disease-modifying drugs.
-  source: The Four Pillars of Arthritis p.10
-  status: draft
+  - Only which food you ate that week.
+  - Only your next appointment date.
+  - Bedtime, wake time, night waking, pain, and how you feel the next day.
+  answer: 2
+  feedback: Note sleep times, night waking, pain, and how you feel the next day.
+  source_id: src-lesson-psa-education-03
+  source_page: 2
+  source_quote: Keep a short sleep record to share at a visit. Note bedtime, wake
+    time, waking in the night, pain, and how you feel the next day.
+  status: checked
+  source: Frozen lesson psa-education-03 p.2
 - id: psa-contact-01-q1
   lesson_id: psa-contact-01
-  question: What does the PsA symptoms poster tell patients to do?
+  question: What makes a useful message to the care team?
   options:
-  - Talk to a healthcare provider about symptoms
-  - Ignore new symptoms
-  - Change medicine without asking
+  - Where the problem is, when it began, and what changed.
+  - Only the medical name you think fits.
+  - Only the name of the body-map card.
   answer: 0
-  feedback: The poster says to talk to a healthcare provider if symptoms appear in the highlighted areas.
-  source: PsA & AS Symptoms p.1
-  status: draft
+  feedback: A useful message says where the problem is, when it began, and what has
+    changed.
+  source_id: src-lesson-psa-contact-01
+  source_page: 1
+  source_quote: A useful message says where the problem is, when it began, and what
+    has changed.
+  status: checked
+  source: Frozen lesson psa-contact-01 p.1
 - id: psa-contact-01-q2
   lesson_id: psa-contact-01
-  question: Which area is highlighted for reporting?
+  question: What can a body map tell you about urgency?
   options:
-  - Eyes
-  - Hair
-  - Teeth
-  answer: 0
-  feedback: The source body map includes the eyes among areas where symptoms may appear.
-  source: PsA & AS Symptoms p.1
-  status: draft
+  - It gives the urgency of every symptom.
+  - It cannot tell you how urgent a symptom is.
+  - It shows that every symptom can wait.
+  answer: 1
+  feedback: A body map cannot tell you how urgent a symptom is.
+  source_id: src-lesson-psa-contact-01
+  source_page: 2
+  source_quote: A body map cannot tell you how urgent a symptom is.
+  status: checked
+  source: Frozen lesson psa-contact-01 p.2
 - id: psa-contact-01-q3
   lesson_id: psa-contact-01
-  question: Which hand finding is described in the source?
+  question: What should you ask your clinic about getting help?
   options:
-  - Whole-finger swelling
-  - Blue fingernails only
-  - No hand symptoms
-  answer: 0
-  feedback: The materials describe dactylitis, or swelling of an entire finger or toe.
-  source: clinical manifestations of PSA poster p.1
-  status: draft
+  - Only the date of the next visit.
+  - Only the name of your current lesson.
+  - Response times and how to get help when it is closed.
+  answer: 2
+  feedback: Ask about expected response times and how to get help when it is closed.
+  source_id: src-lesson-psa-contact-01
+  source_page: 2
+  source_quote: Ask about expected response times and how to get help when it is closed.
+  status: checked
+  source: Frozen lesson psa-contact-01 p.2
 - id: psa-contact-02-q1
   lesson_id: psa-contact-02
-  question: Which eye symptoms are listed for anterior uveitis?
+  question: When does possible acute eye inflammation need assessment?
   options:
-  - Redness, pain, and light sensitivity
-  - Only dry skin
-  - Only sneezing
+  - The same day.
+  - Only at the next routine visit.
+  - Only if an app message is answered first.
   answer: 0
-  feedback: The clinical-manifestations poster lists redness, pain, and sensitivity to light.
-  source: clinical manifestations of PSA poster p.1
-  status: draft
+  feedback: Possible acute eye inflammation calls for a same-day eye assessment.
+  source_id: src-lesson-psa-contact-02
+  source_page: 1
+  source_quote: Guidance for possible acute eye inflammation calls for a same-day
+    eye assessment.
+  status: checked
+  source: Frozen lesson psa-contact-02 p.1
 - id: psa-contact-02-q2
   lesson_id: psa-contact-02
-  question: Which specialty does the one-pager mention for uveitis?
+  question: What does the lesson say to do for a loss of vision?
   options:
-  - Ophthalmology
-  - Dentistry
-  - Dermatology only
-  answer: 0
-  feedback: The one-pager says uveitis should be coordinated with ophthalmology.
-  source: PsA One-Pager Intro p.1
-  status: draft
+  - Wait for a routine clinic reply.
+  - Seek emergency care.
+  - Use the app to find the cause first.
+  answer: 1
+  feedback: Seek emergency care for a loss of vision.
+  source_id: src-lesson-psa-contact-02
+  source_page: 1
+  source_quote: Seek emergency care for a loss of vision.
+  status: checked
+  source: Frozen lesson psa-contact-02 p.1
 - id: psa-contact-02-q3
   lesson_id: psa-contact-02
-  question: Which gut changes are listed in the source?
+  question: What should you tell the team about ongoing gut symptoms?
   options:
-  - Pain, bloating, or bowel-habit changes
-  - Only headache
-  - Only ankle swelling
-  answer: 0
-  feedback: The source lists pain, bloating, or changes in bowel habits.
-  source: clinical manifestations of PSA poster p.1
-  status: draft
+  - Only whether you think you have IBD.
+  - Only whether the picture matches your symptoms.
+  - What changed and when.
+  answer: 2
+  feedback: Describe what changed and when. The team can decide whether another assessment
+    is needed.
+  source_id: src-lesson-psa-contact-02
+  source_page: 2
+  source_quote: Describe what changed and when. Your team can decide whether another
+    assessment is needed.
+  status: checked
+  source: Frozen lesson psa-contact-02 p.2

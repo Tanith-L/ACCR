@@ -1,0 +1,2099 @@
+{
+  "format_version": 1,
+  "prompt_version": "psa-quiz-from-frozen-lesson-v1",
+  "questions_per_lesson": 3,
+  "generated_at": "2026-12-05T20:34:23.298278+00:00",
+  "clinical_review": "pending",
+  "lessons": [
+    {
+      "lesson_id": "psa-dx-01",
+      "lesson_sha256": "e9446f71c0daecb7a5a8f52e761f8e9e90c344e9f47500db242adfa8bbdb3368",
+      "questions": [
+        {
+          "question": "How does a diagnosis begin?",
+          "options": [
+            "With your story and an exam.",
+            "With a scan for every person.",
+            "With a blood test alone."
+          ],
+          "answer": 0,
+          "feedback": "A diagnosis starts with your story and an exam.",
+          "lesson_page": 1,
+          "lesson_quote": "A diagnosis starts with your story and an exam."
+        },
+        {
+          "question": "What can prove someone has PsA?",
+          "options": [
+            "One blood test can prove it.",
+            "No single test can prove it.",
+            "One normal scan can prove it."
+          ],
+          "answer": 1,
+          "feedback": "There is no single test that proves someone has PsA. The whole pattern matters.",
+          "lesson_page": 1,
+          "lesson_quote": "There is no single test that proves someone has PsA. The whole pattern matters."
+        },
+        {
+          "question": "Why might a doctor use blood tests?",
+          "options": [
+            "To replace the history and exam.",
+            "To show how every joint moves.",
+            "To help check for other causes."
+          ],
+          "answer": 2,
+          "feedback": "Blood tests can help check for other causes of symptoms.",
+          "lesson_page": 2,
+          "lesson_quote": "Blood tests can help check for other causes of symptoms."
+        }
+      ],
+      "questions_sha256": "44886e753cd83351544f6e97c9afbc00103afc981bc2cc3d9739208ecd3fe665",
+      "assessment": null,
+      "readability": [
+        {
+          "unit": "psa-dx-01-q1",
+          "words": 31,
+          "sentences": 5,
+          "fk_grade": 4.338,
+          "smog": 7.554,
+          "smog_short_sample": true
+        },
+        {
+          "unit": "psa-dx-01-q2",
+          "words": 38,
+          "sentences": 6,
+          "fk_grade": 0.854,
+          "smog": 3.129,
+          "smog_short_sample": true
+        },
+        {
+          "unit": "psa-dx-01-q3",
+          "words": 35,
+          "sentences": 5,
+          "fk_grade": 2.986,
+          "smog": 6.742,
+          "smog_short_sample": true
+        }
+      ],
+      "generation": {
+        "mode": "assisted",
+        "author": "Codex interactive assistant; based only on supplied lesson text",
+        "review": "local structural checks; independent alignment and clinical review pending"
+      },
+      "status": "checked",
+      "review": {
+        "method": "assistant",
+        "status": "checked",
+        "reviewer": "Codex (in-conversation content review)",
+        "basis": "Reviewed against the supplied lesson text in the conversation; user explicitly accepted this review and waived a separate API assessment.",
+        "scope": "lesson/quiz content alignment; not independent API verification or clinical approval",
+        "lesson_sha256": "e9446f71c0daecb7a5a8f52e761f8e9e90c344e9f47500db242adfa8bbdb3368",
+        "questions_sha256": "44886e753cd83351544f6e97c9afbc00103afc981bc2cc3d9739208ecd3fe665",
+        "assessment_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "reviewed_at": "2026-12-05T20:56:54.765842+00:00"
+      }
+    },
+    {
+      "lesson_id": "psa-dx-02",
+      "lesson_sha256": "34e994c9828f8437f11c05c68c1d0f57ef9d2c5bc718f60b869a49239bbba68a",
+      "questions": [
+        {
+          "question": "What must be present before other CASPAR features are considered?",
+          "options": [
+            "Signs of inflammation.",
+            "A heel spur alone.",
+            "A family history alone."
+          ],
+          "answer": 0,
+          "feedback": "Signs of inflammation come first. Other features are then considered.",
+          "lesson_page": 1,
+          "lesson_quote": "First, there must be signs of inflammation. These may be in a joint, the spine, or a tendon attachment. Other features are then considered."
+        },
+        {
+          "question": "How should you use the CASPAR framework?",
+          "options": [
+            "To diagnose yourself at home.",
+            "To follow the discussion with your team.",
+            "To choose a drug by your score."
+          ],
+          "answer": 1,
+          "feedback": "Use it to follow the discussion with your team. A score is not a home diagnosis.",
+          "lesson_page": 2,
+          "lesson_quote": "The reference uses points, but a score is not a home diagnosis. A doctor must assess the findings and check for other causes. Use the framework to follow the discussion with your team."
+        },
+        {
+          "question": "What does the lesson say about a heel spur alone?",
+          "options": [
+            "It is enough to show the CASPAR X-ray finding.",
+            "It removes the need to check other findings.",
+            "It is not the specific X-ray finding used in CASPAR."
+          ],
+          "answer": 2,
+          "feedback": "A heel spur alone is not the new-bone finding used in CASPAR.",
+          "lesson_page": 2,
+          "lesson_quote": "CASPAR also looks for a specific pattern of new bone near a joint on an X-ray. A heel spur alone is not that finding."
+        }
+      ],
+      "questions_sha256": "95260212224f2cbb78bdfc26f5c46a6b47ba1cdd62e27e64341a5c4db0550c62",
+      "assessment": null,
+      "readability": [
+        {
+          "unit": "psa-dx-02-q1",
+          "words": 31,
+          "sentences": 6,
+          "fk_grade": 6.98,
+          "smog": 8.842,
+          "smog_short_sample": true
+        },
+        {
+          "unit": "psa-dx-02-q2",
+          "words": 42,
+          "sentences": 6,
+          "fk_grade": 2.873,
+          "smog": 7.794,
+          "smog_short_sample": true
+        },
+        {
+          "unit": "psa-dx-02-q3",
+          "words": 49,
+          "sentences": 5,
+          "fk_grade": 4.126,
+          "smog": 5.684,
+          "smog_short_sample": true
+        }
+      ],
+      "generation": {
+        "mode": "assisted",
+        "author": "Codex interactive assistant; based only on supplied lesson text",
+        "review": "local structural checks; independent alignment and clinical review pending"
+      },
+      "status": "checked",
+      "review": {
+        "method": "assistant",
+        "status": "checked",
+        "reviewer": "Codex (in-conversation content review)",
+        "basis": "Reviewed against the supplied lesson text in the conversation; user explicitly accepted this review and waived a separate API assessment.",
+        "scope": "lesson/quiz content alignment; not independent API verification or clinical approval",
+        "lesson_sha256": "34e994c9828f8437f11c05c68c1d0f57ef9d2c5bc718f60b869a49239bbba68a",
+        "questions_sha256": "95260212224f2cbb78bdfc26f5c46a6b47ba1cdd62e27e64341a5c4db0550c62",
+        "assessment_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "reviewed_at": "2026-12-05T20:56:54.765890+00:00"
+      }
+    },
+    {
+      "lesson_id": "psa-overview-01",
+      "lesson_sha256": "b60003d8441194d92e01af6e51b80358c3d7d43ce27ee54cf4615c985fbe1676",
+      "questions": [
+        {
+          "question": "How are psoriasis and PsA related?",
+          "options": [
+            "They are linked but are not the same condition.",
+            "They are two names for the same condition.",
+            "They always begin at the same time."
+          ],
+          "answer": 0,
+          "feedback": "Psoriasis and PsA are linked, but they are not the same condition.",
+          "lesson_page": 1,
+          "lesson_quote": "Psoriasis and PsA are linked, but they are not the same condition."
+        },
+        {
+          "question": "What do tendons join?",
+          "options": [
+            "Bone to bone.",
+            "Muscle to bone.",
+            "Skin to skin."
+          ],
+          "answer": 1,
+          "feedback": "Tendons join muscle to bone.",
+          "lesson_page": 1,
+          "lesson_quote": "Tendons join muscle to bone. Ligaments join bone to bone."
+        },
+        {
+          "question": "Does everyone with PsA have changes in all six areas?",
+          "options": [
+            "Yes, all six areas change in everyone.",
+            "Yes, skin and joints always change together.",
+            "No, changes may be in some areas and not others."
+          ],
+          "answer": 2,
+          "feedback": "Not everyone has changes in all six areas.",
+          "lesson_page": 2,
+          "lesson_quote": "You may have changes in some areas and not others. Not everyone has changes in all six areas."
+        }
+      ],
+      "questions_sha256": "2a245d075f696ca67b461260512f7cc8520933e612c8f253a34a23d07bc804e4",
+      "assessment": null,
+      "readability": [
+        {
+          "unit": "psa-overview-01-q1",
+          "words": 42,
+          "sentences": 5,
+          "fk_grade": 3.981,
+          "smog": 9.387,
+          "smog_short_sample": true
+        },
+        {
+          "unit": "psa-overview-01-q2",
+          "words": 18,
+          "sentences": 5,
+          "fk_grade": 0.236,
+          "smog": 3.129,
+          "smog_short_sample": true
+        },
+        {
+          "unit": "psa-overview-01-q3",
+          "words": 42,
+          "sentences": 5,
+          "fk_grade": 5.386,
+          "smog": 10.355,
+          "smog_short_sample": true
+        }
+      ],
+      "generation": {
+        "mode": "assisted",
+        "author": "Codex interactive assistant; based only on supplied lesson text",
+        "review": "local structural checks; independent alignment and clinical review pending"
+      },
+      "status": "checked",
+      "review": {
+        "method": "assistant",
+        "status": "checked",
+        "reviewer": "Codex (in-conversation content review)",
+        "basis": "Reviewed against the supplied lesson text in the conversation; user explicitly accepted this review and waived a separate API assessment.",
+        "scope": "lesson/quiz content alignment; not independent API verification or clinical approval",
+        "lesson_sha256": "b60003d8441194d92e01af6e51b80358c3d7d43ce27ee54cf4615c985fbe1676",
+        "questions_sha256": "2a245d075f696ca67b461260512f7cc8520933e612c8f253a34a23d07bc804e4",
+        "assessment_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "reviewed_at": "2026-12-05T20:56:54.765955+00:00"
+      }
+    },
+    {
+      "lesson_id": "psa-overview-02",
+      "lesson_sha256": "fffcb957137596dc805ae225b1dbb31d3648f7faef250d04f0e0bb277a8c67e0",
+      "questions": [
+        {
+          "question": "Which joints does peripheral arthritis affect?",
+          "options": [
+            "Joints away from the spine, such as hands or knees.",
+            "Only the joints that link the spine to the pelvis.",
+            "Only the joints of the spine."
+          ],
+          "answer": 0,
+          "feedback": "Peripheral arthritis affects joints away from the spine, such as those in the hands or knees.",
+          "lesson_page": 1,
+          "lesson_quote": "Peripheral arthritis affects joints away from the spine, such as those in the hands or knees."
+        },
+        {
+          "question": "What does dactylitis mean?",
+          "options": [
+            "A nail lifting from its bed.",
+            "Swelling of a whole finger or toe.",
+            "A patch of scaly skin."
+          ],
+          "answer": 1,
+          "feedback": "Dactylitis means swelling of a whole finger or toe.",
+          "lesson_page": 2,
+          "lesson_quote": "Dactylitis means swelling of a whole finger or toe."
+        },
+        {
+          "question": "How can the six PsA domains help?",
+          "options": [
+            "They name the right drug for each person.",
+            "They replace a discussion with the care team.",
+            "They can guide treatment discussions."
+          ],
+          "answer": 2,
+          "feedback": "These six domains can help guide treatment discussions. They do not name a drug that is right for you.",
+          "lesson_page": 2,
+          "lesson_quote": "These six domains can help guide treatment discussions. They do not name a drug that is right for you."
+        }
+      ],
+      "questions_sha256": "b957a48d9566eb88b569b67a8720e921cb315f129ea5c2b6438f6ced1f9b30f3",
+      "assessment": null,
+      "readability": [
+        {
+          "unit": "psa-overview-02-q1",
+          "words": 48,
+          "sentences": 5,
+          "fk_grade": 4.133,
+          "smog": 8.239,
+          "smog_short_sample": true
+        },
+        {
+          "unit": "psa-overview-02-q2",
+          "words": 31,
+          "sentences": 5,
+          "fk_grade": 1.293,
+          "smog": 3.129,
+          "smog_short_sample": true
+        },
+        {
+          "unit": "psa-overview-02-q3",
+          "words": 47,
+          "sentences": 6,
+          "fk_grade": 2.278,
+          "smog": 7.169,
+          "smog_short_sample": true
+        }
+      ],
+      "generation": {
+        "mode": "assisted",
+        "author": "Codex interactive assistant; based only on supplied lesson text",
+        "review": "local structural checks; independent alignment and clinical review pending"
+      },
+      "status": "checked",
+      "review": {
+        "method": "assistant",
+        "status": "checked",
+        "reviewer": "Codex (in-conversation content review)",
+        "basis": "Reviewed against the supplied lesson text in the conversation; user explicitly accepted this review and waived a separate API assessment.",
+        "scope": "lesson/quiz content alignment; not independent API verification or clinical approval",
+        "lesson_sha256": "fffcb957137596dc805ae225b1dbb31d3648f7faef250d04f0e0bb277a8c67e0",
+        "questions_sha256": "b957a48d9566eb88b569b67a8720e921cb315f129ea5c2b6438f6ced1f9b30f3",
+        "assessment_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "reviewed_at": "2026-12-05T20:56:54.765988+00:00"
+      }
+    },
+    {
+      "lesson_id": "psa-symptoms-01",
+      "lesson_sha256": "121ea7ddeb0709d9754cccdc7daaf4e7ceed19ae1a91ef584af647e715e2a642",
+      "questions": [
+        {
+          "question": "What skin change can psoriasis cause?",
+          "options": [
+            "Raised patches with scales.",
+            "Swelling of a whole finger.",
+            "Stiffness inside a joint."
+          ],
+          "answer": 0,
+          "feedback": "Psoriasis can cause raised skin patches with scales.",
+          "lesson_page": 1,
+          "lesson_quote": "Psoriasis can cause raised skin patches with scales."
+        },
+        {
+          "question": "What can a skin patch alone tell you about joint disease?",
+          "options": [
+            "It proves that a person has joint disease.",
+            "It cannot show whether a person has joint disease.",
+            "It proves that all joints are healthy."
+          ],
+          "answer": 1,
+          "feedback": "A skin patch alone cannot show whether a person has joint disease.",
+          "lesson_page": 1,
+          "lesson_quote": "A skin patch alone cannot show whether a person has joint disease."
+        },
+        {
+          "question": "What changes should you tell your care team about?",
+          "options": [
+            "Only patches that look just like the photo.",
+            "Only skin and joint changes that start together.",
+            "New or changing patches and any joint symptoms."
+          ],
+          "answer": 2,
+          "feedback": "Tell your care team about new or changing patches and any joint symptoms. Skin and joint changes do not always happen at the same time.",
+          "lesson_page": 2,
+          "lesson_quote": "Tell your care team about new or changing patches and any joint symptoms. Skin and joint changes do not always happen at the same time."
+        }
+      ],
+      "questions_sha256": "af99afd010c554d0687f05e53bec874c59f1e001640176466be872abfeff9508",
+      "assessment": null,
+      "readability": [
+        {
+          "unit": "psa-symptoms-01-q1",
+          "words": 27,
+          "sentences": 5,
+          "fk_grade": 3.56,
+          "smog": 6.742,
+          "smog_short_sample": true
+        },
+        {
+          "unit": "psa-symptoms-01-q2",
+          "words": 47,
+          "sentences": 5,
+          "fk_grade": 3.642,
+          "smog": 3.129,
+          "smog_short_sample": true
+        },
+        {
+          "unit": "psa-symptoms-01-q3",
+          "words": 58,
+          "sentences": 6,
+          "fk_grade": 4.252,
+          "smog": 5.461,
+          "smog_short_sample": true
+        }
+      ],
+      "generation": {
+        "mode": "assisted",
+        "author": "Codex interactive assistant; based only on supplied lesson text",
+        "review": "local structural checks; independent alignment and clinical review pending"
+      },
+      "status": "checked",
+      "review": {
+        "method": "assistant",
+        "status": "checked",
+        "reviewer": "Codex (in-conversation content review)",
+        "basis": "Reviewed against the supplied lesson text in the conversation; user explicitly accepted this review and waived a separate API assessment.",
+        "scope": "lesson/quiz content alignment; not independent API verification or clinical approval",
+        "lesson_sha256": "121ea7ddeb0709d9754cccdc7daaf4e7ceed19ae1a91ef584af647e715e2a642",
+        "questions_sha256": "af99afd010c554d0687f05e53bec874c59f1e001640176466be872abfeff9508",
+        "assessment_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "reviewed_at": "2026-12-05T20:56:54.766019+00:00"
+      }
+    },
+    {
+      "lesson_id": "psa-symptoms-02",
+      "lesson_sha256": "b02e6753bee221526cc096fe21df163fb4a2411cf291a917186eb845964d4890",
+      "questions": [
+        {
+          "question": "What does the eye picture show?",
+          "options": [
+            "Normal parts of the eye.",
+            "Proof that your eye is inflamed.",
+            "The cause of your own eye pain."
+          ],
+          "answer": 0,
+          "feedback": "The picture shows normal parts, so you cannot use it to judge whether an eye is inflamed.",
+          "lesson_page": 1,
+          "lesson_quote": "The picture shows normal parts, so you cannot use it to judge whether an eye is inflamed."
+        },
+        {
+          "question": "When does possible acute eye inflammation need an eye assessment?",
+          "options": [
+            "At the next routine visit.",
+            "The same day.",
+            "Only after an app reply."
+          ],
+          "answer": 1,
+          "feedback": "Possible acute eye inflammation needs a same-day eye assessment.",
+          "lesson_page": 2,
+          "lesson_quote": "Possible acute eye inflammation needs a same-day eye assessment."
+        },
+        {
+          "question": "What does the lesson say to do for a loss of vision?",
+          "options": [
+            "Wait for the next routine visit.",
+            "Wait for a reply in the app.",
+            "Seek emergency care."
+          ],
+          "answer": 2,
+          "feedback": "Seek emergency care for a loss of vision. Do not wait for your next routine visit or a reply in the app.",
+          "lesson_page": 2,
+          "lesson_quote": "Seek emergency care for a loss of vision. Do not wait for your next routine visit or a reply in the app."
+        }
+      ],
+      "questions_sha256": "0c7f0b42b1765f438ba35f3b5ba9a479999fd6ca3972cdb8da188814badd240c",
+      "assessment": null,
+      "readability": [
+        {
+          "unit": "psa-symptoms-02-q1",
+          "words": 41,
+          "sentences": 5,
+          "fk_grade": 1.71,
+          "smog": 3.129,
+          "smog_short_sample": true
+        },
+        {
+          "unit": "psa-symptoms-02-q2",
+          "words": 32,
+          "sentences": 5,
+          "fk_grade": 6.819,
+          "smog": 9.387,
+          "smog_short_sample": true
+        },
+        {
+          "unit": "psa-symptoms-02-q3",
+          "words": 50,
+          "sentences": 6,
+          "fk_grade": 3.0,
+          "smog": 6.427,
+          "smog_short_sample": true
+        }
+      ],
+      "generation": {
+        "mode": "assisted",
+        "author": "Codex interactive assistant; based only on supplied lesson text",
+        "review": "local structural checks; independent alignment and clinical review pending"
+      },
+      "status": "checked",
+      "review": {
+        "method": "assistant",
+        "status": "checked",
+        "reviewer": "Codex (in-conversation content review)",
+        "basis": "Reviewed against the supplied lesson text in the conversation; user explicitly accepted this review and waived a separate API assessment.",
+        "scope": "lesson/quiz content alignment; not independent API verification or clinical approval",
+        "lesson_sha256": "b02e6753bee221526cc096fe21df163fb4a2411cf291a917186eb845964d4890",
+        "questions_sha256": "0c7f0b42b1765f438ba35f3b5ba9a479999fd6ca3972cdb8da188814badd240c",
+        "assessment_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "reviewed_at": "2026-12-05T20:56:54.766047+00:00"
+      }
+    },
+    {
+      "lesson_id": "psa-symptoms-03",
+      "lesson_sha256": "af83e6fe21d1d8f241c1ea3afd4354fb9666ab6b761f99f1127991fea5ce3b25",
+      "questions": [
+        {
+          "question": "How does a flare differ from lasting joint damage?",
+          "options": [
+            "A flare describes activity now; damage may persist.",
+            "A flare always means lasting joint damage.",
+            "A flare is a fixed stage everyone must pass through."
+          ],
+          "answer": 0,
+          "feedback": "A flare describes activity now. Damage refers to changes that may persist.",
+          "lesson_page": 1,
+          "lesson_quote": "A flare and lasting joint damage are different. A flare describes activity now; damage refers to changes that may persist."
+        },
+        {
+          "question": "What does comorbidity mean?",
+          "options": [
+            "Lasting damage to a joint.",
+            "Another health condition alongside PsA.",
+            "A stage of PsA everyone reaches."
+          ],
+          "answer": 1,
+          "feedback": "A comorbidity means another health condition alongside PsA. This is not the same as joint damage.",
+          "lesson_page": 2,
+          "lesson_quote": "A comorbidity means another health condition alongside PsA. This is not the same as joint damage."
+        },
+        {
+          "question": "What can a number on a general poster tell you about your own risk?",
+          "options": [
+            "It gives your exact personal risk.",
+            "It proves you will get another condition.",
+            "It does not tell you your own risk."
+          ],
+          "answer": 2,
+          "feedback": "A higher risk does not mean you will get another condition. A number on a general poster does not tell you your own risk.",
+          "lesson_page": 2,
+          "lesson_quote": "A higher risk does not mean you will get another condition. A number on a general poster does not tell you your own risk."
+        }
+      ],
+      "questions_sha256": "9f8d51013511999f01add9c78dba96ac626c8fe6f35e3fb968e3143dbe554f23",
+      "assessment": null,
+      "readability": [
+        {
+          "unit": "psa-symptoms-03-q1",
+          "words": 46,
+          "sentences": 6,
+          "fk_grade": 4.843,
+          "smog": 7.169,
+          "smog_short_sample": true
+        },
+        {
+          "unit": "psa-symptoms-03-q2",
+          "words": 36,
+          "sentences": 6,
+          "fk_grade": 7.072,
+          "smog": 10.126,
+          "smog_short_sample": true
+        },
+        {
+          "unit": "psa-symptoms-03-q3",
+          "words": 59,
+          "sentences": 6,
+          "fk_grade": 4.245,
+          "smog": 9.3,
+          "smog_short_sample": true
+        }
+      ],
+      "generation": {
+        "mode": "assisted",
+        "author": "Codex interactive assistant; based only on supplied lesson text",
+        "review": "local structural checks; independent alignment and clinical review pending"
+      },
+      "status": "checked",
+      "review": {
+        "method": "assistant",
+        "status": "checked",
+        "reviewer": "Codex (in-conversation content review)",
+        "basis": "Reviewed against the supplied lesson text in the conversation; user explicitly accepted this review and waived a separate API assessment.",
+        "scope": "lesson/quiz content alignment; not independent API verification or clinical approval",
+        "lesson_sha256": "af83e6fe21d1d8f241c1ea3afd4354fb9666ab6b761f99f1127991fea5ce3b25",
+        "questions_sha256": "9f8d51013511999f01add9c78dba96ac626c8fe6f35e3fb968e3143dbe554f23",
+        "assessment_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "reviewed_at": "2026-12-05T20:56:54.766074+00:00"
+      }
+    },
+    {
+      "lesson_id": "psa-symptoms-04",
+      "lesson_sha256": "f1a4ac7f40279e75a96c383a9f8c88ce88826803dc3c673eacff520e23fb0b70",
+      "questions": [
+        {
+          "question": "What does a bowel change prove?",
+          "options": [
+            "It does not prove IBD or that PsA is the cause.",
+            "It proves that a person has IBD.",
+            "It proves that PsA caused the change."
+          ],
+          "answer": 0,
+          "feedback": "A bowel change does not prove that you have IBD or that PsA is the cause.",
+          "lesson_page": 1,
+          "lesson_quote": "A bowel change does not prove that you have IBD or that PsA is the cause."
+        },
+        {
+          "question": "What can the gut picture help you do?",
+          "options": [
+            "Find the cause of a bowel change.",
+            "Locate parts such as the stomach and intestine.",
+            "Judge whether the gut is inflamed."
+          ],
+          "answer": 1,
+          "feedback": "The picture helps you locate normal parts. It cannot show the cause of a bowel change.",
+          "lesson_page": 1,
+          "lesson_quote": "Use the picture to locate the stomach and the small and large intestine. It shows normal body parts. It cannot show what is causing a change in your bowel habits."
+        },
+        {
+          "question": "What should you record about gut symptoms that keep happening?",
+          "options": [
+            "Only the medical name you think fits.",
+            "Only a label copied from the picture.",
+            "What changed, when it started, and its effect on your day."
+          ],
+          "answer": 2,
+          "feedback": "Note what changed, when it started, and how it affects your day.",
+          "lesson_page": 2,
+          "lesson_quote": "Tell your care team about gut symptoms that keep happening. Note what changed, when it started, and how it affects your day."
+        }
+      ],
+      "questions_sha256": "1020279ced1fcd48f2f473d243486f85222435010a37895d041e9bab4040b447",
+      "assessment": null,
+      "readability": [
+        {
+          "unit": "psa-symptoms-04-q1",
+          "words": 47,
+          "sentences": 5,
+          "fk_grade": 0.629,
+          "smog": 3.129,
+          "smog_short_sample": true
+        },
+        {
+          "unit": "psa-symptoms-04-q2",
+          "words": 45,
+          "sentences": 6,
+          "fk_grade": 2.544,
+          "smog": 5.461,
+          "smog_short_sample": true
+        },
+        {
+          "unit": "psa-symptoms-04-q3",
+          "words": 47,
+          "sentences": 5,
+          "fk_grade": 3.893,
+          "smog": 6.742,
+          "smog_short_sample": true
+        }
+      ],
+      "generation": {
+        "mode": "assisted",
+        "author": "Codex interactive assistant; based only on supplied lesson text",
+        "review": "local structural checks; independent alignment and clinical review pending"
+      },
+      "status": "checked",
+      "review": {
+        "method": "assistant",
+        "status": "checked",
+        "reviewer": "Codex (in-conversation content review)",
+        "basis": "Reviewed against the supplied lesson text in the conversation; user explicitly accepted this review and waived a separate API assessment.",
+        "scope": "lesson/quiz content alignment; not independent API verification or clinical approval",
+        "lesson_sha256": "f1a4ac7f40279e75a96c383a9f8c88ce88826803dc3c673eacff520e23fb0b70",
+        "questions_sha256": "1020279ced1fcd48f2f473d243486f85222435010a37895d041e9bab4040b447",
+        "assessment_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "reviewed_at": "2026-12-05T20:56:54.766102+00:00"
+      }
+    },
+    {
+      "lesson_id": "psa-symptoms-05",
+      "lesson_sha256": "279f32f53e233b74c2b2c44c0a7c61f18dc9436089b21f7ec8f2bef96281ac0a",
+      "questions": [
+        {
+          "question": "What does the body map show about a sore shoulder?",
+          "options": [
+            "A place to discuss, not a diagnosis.",
+            "Proof that PsA caused the pain.",
+            "The one cause of all shoulder pain."
+          ],
+          "answer": 0,
+          "feedback": "A sore shoulder can have more than one cause. The body map shows a place to discuss, not a diagnosis.",
+          "lesson_page": 1,
+          "lesson_quote": "A sore shoulder can have more than one cause. The body map shows a place to discuss, not a diagnosis."
+        },
+        {
+          "question": "What helps hold the shoulder steady as you lift your arm?",
+          "options": [
+            "Only the shallow socket.",
+            "The rotator cuff muscles and tendons.",
+            "Only the skin over the shoulder."
+          ],
+          "answer": 1,
+          "feedback": "The rotator cuff helps hold the shoulder steady as you lift your arm.",
+          "lesson_page": 1,
+          "lesson_quote": "A group of muscles and tendons called the rotator cuff helps hold it steady as you lift your arm."
+        },
+        {
+          "question": "Which example can help explain shoulder pain to your team?",
+          "options": [
+            "The map has a shoulder label.",
+            "The picture looks like a normal shoulder.",
+            "Reaching a shelf has become harder."
+          ],
+          "answer": 2,
+          "feedback": "Describe a task that has become harder, such as reaching a shelf.",
+          "lesson_page": 2,
+          "lesson_quote": "Describe a task that has become harder, such as reaching a shelf."
+        }
+      ],
+      "questions_sha256": "1ff83ffcf64192d7ceeaa4ca273b31e3495224f06ffaf42a8cdb2b303aac06ce",
+      "assessment": null,
+      "readability": [
+        {
+          "unit": "psa-symptoms-05-q1",
+          "words": 50,
+          "sentences": 6,
+          "fk_grade": 2.764,
+          "smog": 6.427,
+          "smog_short_sample": true
+        },
+        {
+          "unit": "psa-symptoms-05-q2",
+          "words": 40,
+          "sentences": 5,
+          "fk_grade": 4.05,
+          "smog": 6.742,
+          "smog_short_sample": true
+        },
+        {
+          "unit": "psa-symptoms-05-q3",
+          "words": 41,
+          "sentences": 5,
+          "fk_grade": 4.013,
+          "smog": 5.684,
+          "smog_short_sample": true
+        }
+      ],
+      "generation": {
+        "mode": "assisted",
+        "author": "Codex interactive assistant; based only on supplied lesson text",
+        "review": "local structural checks; independent alignment and clinical review pending"
+      },
+      "status": "checked",
+      "review": {
+        "method": "assistant",
+        "status": "checked",
+        "reviewer": "Codex (in-conversation content review)",
+        "basis": "Reviewed against the supplied lesson text in the conversation; user explicitly accepted this review and waived a separate API assessment.",
+        "scope": "lesson/quiz content alignment; not independent API verification or clinical approval",
+        "lesson_sha256": "279f32f53e233b74c2b2c44c0a7c61f18dc9436089b21f7ec8f2bef96281ac0a",
+        "questions_sha256": "1ff83ffcf64192d7ceeaa4ca273b31e3495224f06ffaf42a8cdb2b303aac06ce",
+        "assessment_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "reviewed_at": "2026-12-05T20:56:54.766130+00:00"
+      }
+    },
+    {
+      "lesson_id": "psa-symptoms-06",
+      "lesson_sha256": "93a04aa95c4510c71eb5bde2a7862ce613285981101aa7f446e6c56fd2bac1da",
+      "questions": [
+        {
+          "question": "What does swelling of a whole finger mean in this lesson?",
+          "options": [
+            "It is called dactylitis.",
+            "It is the same as one swollen joint.",
+            "It is a change only in the nail."
+          ],
+          "answer": 0,
+          "feedback": "Swelling of a whole finger is called dactylitis. It is different from swelling around just one joint.",
+          "lesson_page": 1,
+          "lesson_quote": "Swelling of a whole finger is called dactylitis. It is different from swelling around just one joint."
+        },
+        {
+          "question": "Which nail changes may occur with nail psoriasis?",
+          "options": [
+            "Only pain inside a finger joint.",
+            "Small pits, yellow spots, or lifting from the nail bed.",
+            "Only swelling of a whole finger."
+          ],
+          "answer": 1,
+          "feedback": "Nail psoriasis may cause small pits, yellow spots, or a nail lifting from its bed.",
+          "lesson_page": 2,
+          "lesson_quote": "Nail psoriasis may cause small pits, yellow spots, or a nail lifting from its bed."
+        },
+        {
+          "question": "What should you clarify when telling your team about hand changes?",
+          "options": [
+            "Only whether the photo matches your hand.",
+            "Only whether nail and joint symptoms began together.",
+            "Whether the change is in a nail, a joint, or the whole finger."
+          ],
+          "answer": 2,
+          "feedback": "Say whether the change is in a nail, a joint, or the whole finger.",
+          "lesson_page": 2,
+          "lesson_quote": "Tell your team whether the change is in a nail, a joint, or the whole finger. Mention any trouble with daily tasks."
+        }
+      ],
+      "questions_sha256": "77ad31acf5e11fadc52776f07fea5d49b233636172221970588ca926096fd30d",
+      "assessment": null,
+      "readability": [
+        {
+          "unit": "psa-symptoms-06-q1",
+          "words": 48,
+          "sentences": 6,
+          "fk_grade": 2.526,
+          "smog": 5.461,
+          "smog_short_sample": true
+        },
+        {
+          "unit": "psa-symptoms-06-q2",
+          "words": 45,
+          "sentences": 5,
+          "fk_grade": 4.44,
+          "smog": 6.742,
+          "smog_short_sample": true
+        },
+        {
+          "unit": "psa-symptoms-06-q3",
+          "words": 53,
+          "sentences": 5,
+          "fk_grade": 4.574,
+          "smog": 6.742,
+          "smog_short_sample": true
+        }
+      ],
+      "generation": {
+        "mode": "assisted",
+        "author": "Codex interactive assistant; based only on supplied lesson text",
+        "review": "local structural checks; independent alignment and clinical review pending"
+      },
+      "status": "checked",
+      "review": {
+        "method": "assistant",
+        "status": "checked",
+        "reviewer": "Codex (in-conversation content review)",
+        "basis": "Reviewed against the supplied lesson text in the conversation; user explicitly accepted this review and waived a separate API assessment.",
+        "scope": "lesson/quiz content alignment; not independent API verification or clinical approval",
+        "lesson_sha256": "93a04aa95c4510c71eb5bde2a7862ce613285981101aa7f446e6c56fd2bac1da",
+        "questions_sha256": "77ad31acf5e11fadc52776f07fea5d49b233636172221970588ca926096fd30d",
+        "assessment_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "reviewed_at": "2026-12-05T20:56:54.766158+00:00"
+      }
+    },
+    {
+      "lesson_id": "psa-symptoms-07",
+      "lesson_sha256": "88971b52221f0fe65779431e6202ccd102cef43334395212828e86cf3ff4b9f0",
+      "questions": [
+        {
+          "question": "Where is the Achilles tendon attached at the heel?",
+          "options": [
+            "At the back of the heel.",
+            "At the bottom of the heel.",
+            "At the front of a toe."
+          ],
+          "answer": 0,
+          "feedback": "The Achilles tendon joins the back of the heel.",
+          "lesson_page": 1,
+          "lesson_quote": "The Achilles tendon joins the back of the heel. The plantar fascia attaches at the bottom of the heel."
+        },
+        {
+          "question": "Where does the plantar fascia attach at the heel?",
+          "options": [
+            "At the back of the heel.",
+            "At the bottom of the heel.",
+            "Above the ankle joint."
+          ],
+          "answer": 1,
+          "feedback": "The plantar fascia attaches at the bottom of the heel.",
+          "lesson_page": 1,
+          "lesson_quote": "The plantar fascia attaches at the bottom of the heel."
+        },
+        {
+          "question": "What can a symptom picture tell you about the cause of heel pain?",
+          "options": [
+            "It proves that PsA is the cause.",
+            "It replaces an exam of the sore area.",
+            "It cannot tell you the cause on its own."
+          ],
+          "answer": 2,
+          "feedback": "Heel pain can have several causes. A symptom picture cannot tell you the cause on its own.",
+          "lesson_page": 2,
+          "lesson_quote": "Heel pain can have several causes. A symptom picture cannot tell you the cause on its own."
+        }
+      ],
+      "questions_sha256": "3dbc7344642e88106439fb7b5bb0ee6c5fdf7aa92b392a4c766fb8db0d1d71ee",
+      "assessment": null,
+      "readability": [
+        {
+          "unit": "psa-symptoms-07-q1",
+          "words": 36,
+          "sentences": 5,
+          "fk_grade": 1.64,
+          "smog": 6.742,
+          "smog_short_sample": true
+        },
+        {
+          "unit": "psa-symptoms-07-q2",
+          "words": 35,
+          "sentences": 5,
+          "fk_grade": 2.649,
+          "smog": 5.684,
+          "smog_short_sample": true
+        },
+        {
+          "unit": "psa-symptoms-07-q3",
+          "words": 54,
+          "sentences": 6,
+          "fk_grade": 2.779,
+          "smog": 6.427,
+          "smog_short_sample": true
+        }
+      ],
+      "generation": {
+        "mode": "assisted",
+        "author": "Codex interactive assistant; based only on supplied lesson text",
+        "review": "local structural checks; independent alignment and clinical review pending"
+      },
+      "status": "checked",
+      "review": {
+        "method": "assistant",
+        "status": "checked",
+        "reviewer": "Codex (in-conversation content review)",
+        "basis": "Reviewed against the supplied lesson text in the conversation; user explicitly accepted this review and waived a separate API assessment.",
+        "scope": "lesson/quiz content alignment; not independent API verification or clinical approval",
+        "lesson_sha256": "88971b52221f0fe65779431e6202ccd102cef43334395212828e86cf3ff4b9f0",
+        "questions_sha256": "3dbc7344642e88106439fb7b5bb0ee6c5fdf7aa92b392a4c766fb8db0d1d71ee",
+        "assessment_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "reviewed_at": "2026-12-05T20:56:54.766184+00:00"
+      }
+    },
+    {
+      "lesson_id": "psa-symptoms-08",
+      "lesson_sha256": "b31d9e63f387724cef96e8c4685d499c5e5fc760aaf9432826bf73e5546bd088",
+      "questions": [
+        {
+          "question": "What do the SI joints link?",
+          "options": [
+            "The lower spine to the pelvis.",
+            "The shoulder blade to the arm.",
+            "The thigh bone to the knee."
+          ],
+          "answer": 0,
+          "feedback": "The SI joints link the lower spine to the pelvis.",
+          "lesson_page": 1,
+          "lesson_quote": "It may also affect the sacroiliac, or SI, joints. These joints link the lower spine to the pelvis."
+        },
+        {
+          "question": "What can the spine picture show?",
+          "options": [
+            "The cause of your own back pain.",
+            "Normal regions of the spine.",
+            "Proof that PsA caused your pain."
+          ],
+          "answer": 1,
+          "feedback": "The picture shows normal spine regions; it cannot show the cause of your pain.",
+          "lesson_page": 1,
+          "lesson_quote": "The picture shows normal spine regions; it cannot show the cause of your pain."
+        },
+        {
+          "question": "What should you tell your team about a sore or stiff back?",
+          "options": [
+            "Only the name of the spine region on the map.",
+            "Only whether you think PsA caused the pain.",
+            "Where it hurts, when it happens, and its effect on sleep or movement."
+          ],
+          "answer": 2,
+          "feedback": "Describe the location, timing, and effect on sleep or movement.",
+          "lesson_page": 2,
+          "lesson_quote": "Tell your care team where your back feels sore or stiff. Note when it happens and how it affects sleep or movement."
+        }
+      ],
+      "questions_sha256": "88ac5446397729374982774401a82061717a932182ca9d9121e1a4e5e4b73c1d",
+      "assessment": null,
+      "readability": [
+        {
+          "unit": "psa-symptoms-08-q1",
+          "words": 34,
+          "sentences": 5,
+          "fk_grade": 0.597,
+          "smog": 3.129,
+          "smog_short_sample": true
+        },
+        {
+          "unit": "psa-symptoms-08-q2",
+          "words": 38,
+          "sentences": 5,
+          "fk_grade": 1.348,
+          "smog": 3.129,
+          "smog_short_sample": true
+        },
+        {
+          "unit": "psa-symptoms-08-q3",
+          "words": 53,
+          "sentences": 5,
+          "fk_grade": 3.461,
+          "smog": 5.684,
+          "smog_short_sample": true
+        }
+      ],
+      "generation": {
+        "mode": "assisted",
+        "author": "Codex interactive assistant; based only on supplied lesson text",
+        "review": "local structural checks; independent alignment and clinical review pending"
+      },
+      "status": "checked",
+      "review": {
+        "method": "assistant",
+        "status": "checked",
+        "reviewer": "Codex (in-conversation content review)",
+        "basis": "Reviewed against the supplied lesson text in the conversation; user explicitly accepted this review and waived a separate API assessment.",
+        "scope": "lesson/quiz content alignment; not independent API verification or clinical approval",
+        "lesson_sha256": "b31d9e63f387724cef96e8c4685d499c5e5fc760aaf9432826bf73e5546bd088",
+        "questions_sha256": "88ac5446397729374982774401a82061717a932182ca9d9121e1a4e5e4b73c1d",
+        "assessment_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "reviewed_at": "2026-12-05T20:56:54.766212+00:00"
+      }
+    },
+    {
+      "lesson_id": "psa-symptoms-09",
+      "lesson_sha256": "de6ce56c59b42b6eb5da6e5ddaf01b30f1ebce93e16297582dcddf6fc0ab5ef6",
+      "questions": [
+        {
+          "question": "What are pain near an elbow and a skin patch on the elbow?",
+          "options": [
+            "Different types of change.",
+            "Always the same type of change.",
+            "Proof of the same cause."
+          ],
+          "answer": 0,
+          "feedback": "Pain near an elbow and a skin patch on the elbow are different types of change.",
+          "lesson_page": 1,
+          "lesson_quote": "Pain near an elbow and a skin patch on the elbow are different types of change."
+        },
+        {
+          "question": "What action does the elbow hinge help you do?",
+          "options": [
+            "Bend your knee.",
+            "Bend your arm.",
+            "Lift a toe."
+          ],
+          "answer": 1,
+          "feedback": "The elbow acts as a hinge when you bend your arm.",
+          "lesson_page": 1,
+          "lesson_quote": "The elbow acts as a hinge when you bend your arm."
+        },
+        {
+          "question": "How can you describe an elbow problem without knowing its medical name?",
+          "options": [
+            "Wait until you can name the tissue involved.",
+            "Send only the medical name you think is right.",
+            "Say where it hurts, when it began, and what is hard to do."
+          ],
+          "answer": 2,
+          "feedback": "You do not have to know the medical name. Describe where it hurts, when it started, and what you find hard to do.",
+          "lesson_page": 2,
+          "lesson_quote": "You do not have to know the medical name. Describe where it hurts, when it started, and what you find hard to do."
+        }
+      ],
+      "questions_sha256": "b8ed9f72be9e10d6aedbc006c018209186ea26b63c0a7b38dd77b513bf5eb611",
+      "assessment": null,
+      "readability": [
+        {
+          "unit": "psa-symptoms-09-q1",
+          "words": 44,
+          "sentences": 5,
+          "fk_grade": 2.056,
+          "smog": 6.742,
+          "smog_short_sample": true
+        },
+        {
+          "unit": "psa-symptoms-09-q2",
+          "words": 29,
+          "sentences": 5,
+          "fk_grade": -0.307,
+          "smog": 3.129,
+          "smog_short_sample": true
+        },
+        {
+          "unit": "psa-symptoms-09-q3",
+          "words": 65,
+          "sentences": 6,
+          "fk_grade": 3.703,
+          "smog": 7.169,
+          "smog_short_sample": true
+        }
+      ],
+      "generation": {
+        "mode": "assisted",
+        "author": "Codex interactive assistant; based only on supplied lesson text",
+        "review": "local structural checks; independent alignment and clinical review pending"
+      },
+      "status": "checked",
+      "review": {
+        "method": "assistant",
+        "status": "checked",
+        "reviewer": "Codex (in-conversation content review)",
+        "basis": "Reviewed against the supplied lesson text in the conversation; user explicitly accepted this review and waived a separate API assessment.",
+        "scope": "lesson/quiz content alignment; not independent API verification or clinical approval",
+        "lesson_sha256": "de6ce56c59b42b6eb5da6e5ddaf01b30f1ebce93e16297582dcddf6fc0ab5ef6",
+        "questions_sha256": "b8ed9f72be9e10d6aedbc006c018209186ea26b63c0a7b38dd77b513bf5eb611",
+        "assessment_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "reviewed_at": "2026-12-05T20:56:54.766241+00:00"
+      }
+    },
+    {
+      "lesson_id": "psa-symptoms-10",
+      "lesson_sha256": "439c1681515c151a65c83a606995d0780d9e8caa7b9c9b638e459d4f4e74889a",
+      "questions": [
+        {
+          "question": "Which daily task may become harder with hip pain or stiffness?",
+          "options": [
+            "Getting up from a chair.",
+            "Turning a page with a finger.",
+            "Buttoning a shirt with one hand."
+          ],
+          "answer": 0,
+          "feedback": "Getting up from a chair is one example given in the lesson.",
+          "lesson_page": 1,
+          "lesson_quote": "You may notice that steps, walking, or getting up from a chair are harder."
+        },
+        {
+          "question": "What type of joint is the hip?",
+          "options": [
+            "A hinge joint.",
+            "A ball-and-socket joint.",
+            "A joint between spine bones."
+          ],
+          "answer": 1,
+          "feedback": "The hip is a ball-and-socket joint.",
+          "lesson_page": 1,
+          "lesson_quote": "The hip is a ball-and-socket joint."
+        },
+        {
+          "question": "What change in movement should you mention to your team?",
+          "options": [
+            "Only a task that still feels easy.",
+            "Only the label on the hip map.",
+            "A new limp or a task you can no longer do as before."
+          ],
+          "answer": 2,
+          "feedback": "Mention a new limp or trouble doing a task you could do before.",
+          "lesson_page": 2,
+          "lesson_quote": "Mention a new limp or trouble doing a task you could do before."
+        }
+      ],
+      "questions_sha256": "b590c25db653e5cd3007cddd06cb98c8546c61c30ab19db6f21741d95ee8eaed",
+      "assessment": null,
+      "readability": [
+        {
+          "unit": "psa-symptoms-10-q1",
+          "words": 40,
+          "sentences": 5,
+          "fk_grade": 3.46,
+          "smog": 6.742,
+          "smog_short_sample": true
+        },
+        {
+          "unit": "psa-symptoms-10-q2",
+          "words": 24,
+          "sentences": 5,
+          "fk_grade": 1.524,
+          "smog": 6.742,
+          "smog_short_sample": true
+        },
+        {
+          "unit": "psa-symptoms-10-q3",
+          "words": 50,
+          "sentences": 5,
+          "fk_grade": 2.942,
+          "smog": 3.129,
+          "smog_short_sample": true
+        }
+      ],
+      "generation": {
+        "mode": "assisted",
+        "author": "Codex interactive assistant; based only on supplied lesson text",
+        "review": "local structural checks; independent alignment and clinical review pending"
+      },
+      "status": "checked",
+      "review": {
+        "method": "assistant",
+        "status": "checked",
+        "reviewer": "Codex (in-conversation content review)",
+        "basis": "Reviewed against the supplied lesson text in the conversation; user explicitly accepted this review and waived a separate API assessment.",
+        "scope": "lesson/quiz content alignment; not independent API verification or clinical approval",
+        "lesson_sha256": "439c1681515c151a65c83a606995d0780d9e8caa7b9c9b638e459d4f4e74889a",
+        "questions_sha256": "b590c25db653e5cd3007cddd06cb98c8546c61c30ab19db6f21741d95ee8eaed",
+        "assessment_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "reviewed_at": "2026-12-05T20:56:54.766270+00:00"
+      }
+    },
+    {
+      "lesson_id": "psa-symptoms-11",
+      "lesson_sha256": "8f63886c3f2a38d6093dd857ac8e58148b9e5bb38f14c8a1a5c47523a9c038c8",
+      "questions": [
+        {
+          "question": "What is needed to understand why a knee is swollen?",
+          "options": [
+            "An exam.",
+            "A picture of normal knee parts alone.",
+            "A label on the body map alone."
+          ],
+          "answer": 0,
+          "feedback": "A swollen knee needs an exam; a picture of normal parts cannot show why it is swollen.",
+          "lesson_page": 1,
+          "lesson_quote": "A swollen knee needs an exam; a picture of normal parts cannot show why it is swollen."
+        },
+        {
+          "question": "Which changes does the knee card describe?",
+          "options": [
+            "Small pits in a nail.",
+            "Swelling, warmth, and stiffness.",
+            "Scaly patches on the skin."
+          ],
+          "answer": 1,
+          "feedback": "The knee card describes swelling, warmth, and stiffness.",
+          "lesson_page": 1,
+          "lesson_quote": "The knees card describes swelling, warmth, and stiffness from inflammation."
+        },
+        {
+          "question": "What should you tell your team about a new knee problem?",
+          "options": [
+            "Only which picture looks closest to your knee.",
+            "Only whether you can name the cause.",
+            "When it began and whether one or both knees are affected."
+          ],
+          "answer": 2,
+          "feedback": "Tell your care team when the knee problem began and whether one or both knees are affected.",
+          "lesson_page": 2,
+          "lesson_quote": "Tell your care team when the knee problem began and whether one or both knees are affected."
+        }
+      ],
+      "questions_sha256": "2bfcd7a862ea390a4a508e3fa6f61fff5b3de2577ccb216a0585f1c698e8d863",
+      "assessment": null,
+      "readability": [
+        {
+          "unit": "psa-symptoms-11-q1",
+          "words": 43,
+          "sentences": 4,
+          "fk_grade": 5.068,
+          "smog": 5.985,
+          "smog_short_sample": true
+        },
+        {
+          "unit": "psa-symptoms-11-q2",
+          "words": 29,
+          "sentences": 5,
+          "fk_grade": 1.727,
+          "smog": 3.129,
+          "smog_short_sample": true
+        },
+        {
+          "unit": "psa-symptoms-11-q3",
+          "words": 54,
+          "sentences": 5,
+          "fk_grade": 3.918,
+          "smog": 6.742,
+          "smog_short_sample": true
+        }
+      ],
+      "generation": {
+        "mode": "assisted",
+        "author": "Codex interactive assistant; based only on supplied lesson text",
+        "review": "local structural checks; independent alignment and clinical review pending"
+      },
+      "status": "checked",
+      "review": {
+        "method": "assistant",
+        "status": "checked",
+        "reviewer": "Codex (in-conversation content review)",
+        "basis": "Reviewed against the supplied lesson text in the conversation; user explicitly accepted this review and waived a separate API assessment.",
+        "scope": "lesson/quiz content alignment; not independent API verification or clinical approval",
+        "lesson_sha256": "8f63886c3f2a38d6093dd857ac8e58148b9e5bb38f14c8a1a5c47523a9c038c8",
+        "questions_sha256": "2bfcd7a862ea390a4a508e3fa6f61fff5b3de2577ccb216a0585f1c698e8d863",
+        "assessment_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "reviewed_at": "2026-12-05T20:56:54.766299+00:00"
+      }
+    },
+    {
+      "lesson_id": "psa-symptoms-12",
+      "lesson_sha256": "f7870d8e7f8794fe5cc8ad0ca143657f6bf5dacabf6d2bb69713cbac9426693f",
+      "questions": [
+        {
+          "question": "What movement does the main ankle joint allow?",
+          "options": [
+            "Moving the foot up and down.",
+            "Bending the knee.",
+            "Bending the hip."
+          ],
+          "answer": 0,
+          "feedback": "The main ankle joint moves the foot up and down.",
+          "lesson_page": 1,
+          "lesson_quote": "The main ankle joint moves the foot up and down."
+        },
+        {
+          "question": "What can pain or swelling in the ankle or middle of the foot make harder?",
+          "options": [
+            "Gripping a cup.",
+            "Walking.",
+            "Reaching a shelf."
+          ],
+          "answer": 1,
+          "feedback": "Pain or swelling in these areas can make walking harder.",
+          "lesson_page": 1,
+          "lesson_quote": "The ankles card describes inflammation in the ankle and middle of the foot. Pain or swelling here can make walking harder."
+        },
+        {
+          "question": "How does describing the location of foot pain help?",
+          "options": [
+            "It proves the cause by itself.",
+            "It removes the need to discuss when pain began.",
+            "It helps guide an exam."
+          ],
+          "answer": 2,
+          "feedback": "The location helps guide an exam. It does not show the cause by itself.",
+          "lesson_page": 2,
+          "lesson_quote": "The location helps guide an exam. It does not show the cause by itself."
+        }
+      ],
+      "questions_sha256": "47d9f4be865edd67fb65b06b4ec5b2c755b20186e516fc03fa822b470f55387b",
+      "assessment": null,
+      "readability": [
+        {
+          "unit": "psa-symptoms-12-q1",
+          "words": 30,
+          "sentences": 5,
+          "fk_grade": 1.303,
+          "smog": 3.129,
+          "smog_short_sample": true
+        },
+        {
+          "unit": "psa-symptoms-12-q2",
+          "words": 32,
+          "sentences": 4,
+          "fk_grade": 3.755,
+          "smog": 5.985,
+          "smog_short_sample": true
+        },
+        {
+          "unit": "psa-symptoms-12-q3",
+          "words": 43,
+          "sentences": 6,
+          "fk_grade": 2.572,
+          "smog": 7.169,
+          "smog_short_sample": true
+        }
+      ],
+      "generation": {
+        "mode": "assisted",
+        "author": "Codex interactive assistant; based only on supplied lesson text",
+        "review": "local structural checks; independent alignment and clinical review pending"
+      },
+      "status": "checked",
+      "review": {
+        "method": "assistant",
+        "status": "checked",
+        "reviewer": "Codex (in-conversation content review)",
+        "basis": "Reviewed against the supplied lesson text in the conversation; user explicitly accepted this review and waived a separate API assessment.",
+        "scope": "lesson/quiz content alignment; not independent API verification or clinical approval",
+        "lesson_sha256": "f7870d8e7f8794fe5cc8ad0ca143657f6bf5dacabf6d2bb69713cbac9426693f",
+        "questions_sha256": "47d9f4be865edd67fb65b06b4ec5b2c755b20186e516fc03fa822b470f55387b",
+        "assessment_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "reviewed_at": "2026-12-05T20:56:54.766327+00:00"
+      }
+    },
+    {
+      "lesson_id": "psa-treatment-01",
+      "lesson_sha256": "b15ab3ba98451cd513e391160fef8ed17cdbc471c90eb38cf0c8d8412fca4437",
+      "questions": [
+        {
+          "question": "Where do treatment discussions start?",
+          "options": [
+            "With what is active and what matters to you.",
+            "With one drug for everyone.",
+            "With only the most visible skin patch."
+          ],
+          "answer": 0,
+          "feedback": "Treatment discussions start with what is active and what matters to you.",
+          "lesson_page": 1,
+          "lesson_quote": "Treatment discussions start with what is active and what matters to you."
+        },
+        {
+          "question": "Which can be a treatment goal?",
+          "options": [
+            "Choosing a plan from one symptom alone.",
+            "Making daily tasks easier.",
+            "Using the same plan for every person."
+          ],
+          "answer": 1,
+          "feedback": "Goals may include easing symptoms, protecting joints, and making daily tasks easier.",
+          "lesson_page": 2,
+          "lesson_quote": "Goals may include easing symptoms, protecting joints, and making daily tasks easier."
+        },
+        {
+          "question": "What is a useful question about your treatment plan?",
+          "options": [
+            "Can one symptom alone choose my whole plan?",
+            "Will every medicine cover every concern equally?",
+            "Which parts of my disease does it address, and how will progress be checked?"
+          ],
+          "answer": 2,
+          "feedback": "Ask what the plan addresses and how progress will be checked.",
+          "lesson_page": 2,
+          "lesson_quote": "Ask which parts of your disease the plan addresses and how progress will be checked."
+        }
+      ],
+      "questions_sha256": "4c8eb6569004376dbb4ff2cb89e33464731d62789c91767fef6af88cfd08682d",
+      "assessment": null,
+      "readability": [
+        {
+          "unit": "psa-treatment-01-q1",
+          "words": 38,
+          "sentences": 5,
+          "fk_grade": 3.832,
+          "smog": 8.239,
+          "smog_short_sample": true
+        },
+        {
+          "unit": "psa-treatment-01-q2",
+          "words": 36,
+          "sentences": 5,
+          "fk_grade": 5.901,
+          "smog": 8.239,
+          "smog_short_sample": true
+        },
+        {
+          "unit": "psa-treatment-01-q3",
+          "words": 49,
+          "sentences": 5,
+          "fk_grade": 5.33,
+          "smog": 8.842,
+          "smog_short_sample": true
+        }
+      ],
+      "generation": {
+        "mode": "assisted",
+        "author": "Codex interactive assistant; based only on supplied lesson text",
+        "review": "local structural checks; independent alignment and clinical review pending"
+      },
+      "status": "checked",
+      "review": {
+        "method": "assistant",
+        "status": "checked",
+        "reviewer": "Codex (in-conversation content review)",
+        "basis": "Reviewed against the supplied lesson text in the conversation; user explicitly accepted this review and waived a separate API assessment.",
+        "scope": "lesson/quiz content alignment; not independent API verification or clinical approval",
+        "lesson_sha256": "b15ab3ba98451cd513e391160fef8ed17cdbc471c90eb38cf0c8d8412fca4437",
+        "questions_sha256": "4c8eb6569004376dbb4ff2cb89e33464731d62789c91767fef6af88cfd08682d",
+        "assessment_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "reviewed_at": "2026-12-05T20:56:54.766356+00:00"
+      }
+    },
+    {
+      "lesson_id": "psa-treatment-02",
+      "lesson_sha256": "1a975d36e9f04005840a08b2201d81c9ce0d3d5e03575ce85b2c1e5d82dc86b3",
+      "questions": [
+        {
+          "question": "What do the treatment group names tell you?",
+          "options": [
+            "They describe groups, not a ranking from good to bad.",
+            "They rank drugs from best to worst.",
+            "They show that all drugs have the same job."
+          ],
+          "answer": 0,
+          "feedback": "These are names for groups. They do not rank drugs from good to bad.",
+          "lesson_page": 1,
+          "lesson_quote": "These are names for groups. They do not rank drugs from good to bad."
+        },
+        {
+          "question": "What does the way a drug enters the body tell you about how well it will work for you?",
+          "options": [
+            "A shot always works better than a pill.",
+            "It does not tell you how well it will work.",
+            "A pill always works better than a shot."
+          ],
+          "answer": 1,
+          "feedback": "How a drug enters the body does not tell you how well it will work for you.",
+          "lesson_page": 1,
+          "lesson_quote": "How a drug enters the body does not tell you how well it will work for you."
+        },
+        {
+          "question": "What should you ask the prescribing team about your drug?",
+          "options": [
+            "Whether you can choose a dose from this lesson.",
+            "Whether feeling better removes the need for follow-up.",
+            "What it is for and which checks go with it."
+          ],
+          "answer": 2,
+          "feedback": "Ask the prescribing team what your drug is for. Ask which checks go with it, too.",
+          "lesson_page": 2,
+          "lesson_quote": "Ask the prescribing team what your drug is for. Ask which checks go with it, too."
+        }
+      ],
+      "questions_sha256": "272730fb3c9e6764d41b6e29acc47d04e0ec57471a0dfe68d88bca112c23eba5",
+      "assessment": null,
+      "readability": [
+        {
+          "unit": "psa-treatment-02-q1",
+          "words": 48,
+          "sentences": 6,
+          "fk_grade": 0.068,
+          "smog": 3.129,
+          "smog_short_sample": true
+        },
+        {
+          "unit": "psa-treatment-02-q2",
+          "words": 62,
+          "sentences": 5,
+          "fk_grade": 2.759,
+          "smog": 3.129,
+          "smog_short_sample": true
+        },
+        {
+          "unit": "psa-treatment-02-q3",
+          "words": 53,
+          "sentences": 6,
+          "fk_grade": 2.549,
+          "smog": 7.169,
+          "smog_short_sample": true
+        }
+      ],
+      "generation": {
+        "mode": "assisted",
+        "author": "Codex interactive assistant; based only on supplied lesson text",
+        "review": "local structural checks; independent alignment and clinical review pending"
+      },
+      "status": "checked",
+      "review": {
+        "method": "assistant",
+        "status": "checked",
+        "reviewer": "Codex (in-conversation content review)",
+        "basis": "Reviewed against the supplied lesson text in the conversation; user explicitly accepted this review and waived a separate API assessment.",
+        "scope": "lesson/quiz content alignment; not independent API verification or clinical approval",
+        "lesson_sha256": "1a975d36e9f04005840a08b2201d81c9ce0d3d5e03575ce85b2c1e5d82dc86b3",
+        "questions_sha256": "272730fb3c9e6764d41b6e29acc47d04e0ec57471a0dfe68d88bca112c23eba5",
+        "assessment_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "reviewed_at": "2026-12-05T20:56:54.766382+00:00"
+      }
+    },
+    {
+      "lesson_id": "psa-treatment-03",
+      "lesson_sha256": "53237c7c7cc2567ee66e096089e8d2b06888a97009ec47f05255d1de62da307e",
+      "questions": [
+        {
+          "question": "What is minimal disease activity, or MDA, used for?",
+          "options": [
+            "Tracking care with several measures together.",
+            "Naming a stage of disease.",
+            "Judging care from one skin patch alone."
+          ],
+          "answer": 0,
+          "feedback": "MDA uses several measures to help track care. It is not a stage of disease.",
+          "lesson_page": 1,
+          "lesson_quote": "Minimal disease activity, or MDA, uses several measures together. It helps track care. It is not a stage of disease."
+        },
+        {
+          "question": "What can a short flare record include?",
+          "options": [
+            "Only the name of a drug.",
+            "What changed, when it began, and its effect on daily tasks.",
+            "Only a score you give yourself."
+          ],
+          "answer": 1,
+          "feedback": "A short record can note what changed, when it began, and how it affects daily tasks.",
+          "lesson_page": 2,
+          "lesson_quote": "A short record can note what changed, when it began, and how it affects daily tasks."
+        },
+        {
+          "question": "What should you discuss when making a flare plan?",
+          "options": [
+            "Only the date of your next routine visit.",
+            "Only which body-map card looks similar.",
+            "When to call, which contact route to use, and help outside office hours."
+          ],
+          "answer": 2,
+          "feedback": "Ask which changes need a call, which contact route to use, and what to do outside office hours.",
+          "lesson_page": 2,
+          "lesson_quote": "Ask which changes need a call, which contact route to use, and what to do outside office hours."
+        }
+      ],
+      "questions_sha256": "224b867f82b22b0a9877ab619ac35a20ca739bf1af2908d8e4700eccbcf18b91",
+      "assessment": null,
+      "readability": [
+        {
+          "unit": "psa-treatment-03-q1",
+          "words": 42,
+          "sentences": 6,
+          "fk_grade": 4.278,
+          "smog": 7.169,
+          "smog_short_sample": true
+        },
+        {
+          "unit": "psa-treatment-03-q2",
+          "words": 46,
+          "sentences": 5,
+          "fk_grade": 2.876,
+          "smog": 3.129,
+          "smog_short_sample": true
+        },
+        {
+          "unit": "psa-treatment-03-q3",
+          "words": 54,
+          "sentences": 5,
+          "fk_grade": 4.137,
+          "smog": 5.684,
+          "smog_short_sample": true
+        }
+      ],
+      "generation": {
+        "mode": "assisted",
+        "author": "Codex interactive assistant; based only on supplied lesson text",
+        "review": "local structural checks; independent alignment and clinical review pending"
+      },
+      "status": "checked",
+      "review": {
+        "method": "assistant",
+        "status": "checked",
+        "reviewer": "Codex (in-conversation content review)",
+        "basis": "Reviewed against the supplied lesson text in the conversation; user explicitly accepted this review and waived a separate API assessment.",
+        "scope": "lesson/quiz content alignment; not independent API verification or clinical approval",
+        "lesson_sha256": "53237c7c7cc2567ee66e096089e8d2b06888a97009ec47f05255d1de62da307e",
+        "questions_sha256": "224b867f82b22b0a9877ab619ac35a20ca739bf1af2908d8e4700eccbcf18b91",
+        "assessment_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "reviewed_at": "2026-12-05T20:56:54.766418+00:00"
+      }
+    },
+    {
+      "lesson_id": "psa-education-01",
+      "lesson_sha256": "fe6864e6dc3f3ff07705710f03da21ed560196233ed490b9c3102973dbbd040f",
+      "questions": [
+        {
+          "question": "What are the four pillars in plain words?",
+          "options": [
+            "Food, movement, coping, and rest.",
+            "Food, scans, blood tests, and drugs.",
+            "Skin, nails, joints, and spine."
+          ],
+          "answer": 0,
+          "feedback": "In plain words, these mean food, movement, coping, and rest.",
+          "lesson_page": 1,
+          "lesson_quote": "In plain words, these mean food, movement, coping, and rest."
+        },
+        {
+          "question": "What role do the four pillars have?",
+          "options": [
+            "They replace medical treatment.",
+            "They guide daily habits and do not replace medical treatment.",
+            "They test how well disease is controlled."
+          ],
+          "answer": 1,
+          "feedback": "They do not replace medical treatment. This framework is a guide to daily habits. It is not a test of how well your disease is controlled.",
+          "lesson_page": 1,
+          "lesson_quote": "They do not replace medical treatment. This framework is a guide to daily habits. It is not a test of how well your disease is controlled."
+        },
+        {
+          "question": "How can you make a daily-care plan easier to manage?",
+          "options": [
+            "Change every daily habit at once.",
+            "Use the same plan regardless of your needs.",
+            "Start with one small step you choose with your team."
+          ],
+          "answer": 2,
+          "feedback": "Start with one small step you choose with your team.",
+          "lesson_page": 2,
+          "lesson_quote": "Start with one small step you choose with your team."
+        }
+      ],
+      "questions_sha256": "8f8f66ac9bffb325abc1c83eb01364680195938755a37feb23ad0813369cd7c9",
+      "assessment": null,
+      "readability": [
+        {
+          "unit": "psa-education-01-q1",
+          "words": 34,
+          "sentences": 5,
+          "fk_grade": 0.597,
+          "smog": 3.129,
+          "smog_short_sample": true
+        },
+        {
+          "unit": "psa-education-01-q2",
+          "words": 54,
+          "sentences": 7,
+          "fk_grade": 4.026,
+          "smog": 6.869,
+          "smog_short_sample": true
+        },
+        {
+          "unit": "psa-education-01-q3",
+          "words": 44,
+          "sentences": 5,
+          "fk_grade": 2.592,
+          "smog": 8.239,
+          "smog_short_sample": true
+        }
+      ],
+      "generation": {
+        "mode": "assisted",
+        "author": "Codex interactive assistant; based only on supplied lesson text",
+        "review": "local structural checks; independent alignment and clinical review pending"
+      },
+      "status": "checked",
+      "review": {
+        "method": "assistant",
+        "status": "checked",
+        "reviewer": "Codex (in-conversation content review)",
+        "basis": "Reviewed against the supplied lesson text in the conversation; user explicitly accepted this review and waived a separate API assessment.",
+        "scope": "lesson/quiz content alignment; not independent API verification or clinical approval",
+        "lesson_sha256": "fe6864e6dc3f3ff07705710f03da21ed560196233ed490b9c3102973dbbd040f",
+        "questions_sha256": "8f8f66ac9bffb325abc1c83eb01364680195938755a37feb23ad0813369cd7c9",
+        "assessment_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "reviewed_at": "2026-12-05T20:56:54.766447+00:00"
+      }
+    },
+    {
+      "lesson_id": "psa-education-02",
+      "lesson_sha256": "b8f7a4fb97ab2771d40bcd57e7b53bbdb172e3e60db477ed55a57701b69e36f0",
+      "questions": [
+        {
+          "question": "Who can help adapt an activity plan when pain or reduced movement gets in the way?",
+          "options": [
+            "A physical therapist.",
+            "A dietitian making a food plan.",
+            "An eye examiner checking sight."
+          ],
+          "answer": 0,
+          "feedback": "A physical therapist can help adapt a plan when pain or reduced movement gets in the way.",
+          "lesson_page": 1,
+          "lesson_quote": "A physical therapist can help adapt a plan when pain or reduced movement gets in the way."
+        },
+        {
+          "question": "How can you pace a large task?",
+          "options": [
+            "Do it all on a good day, even if recovery takes days.",
+            "Break it into short parts with rest between them.",
+            "Wait until you can finish it without a break."
+          ],
+          "answer": 1,
+          "feedback": "Break a large task into short parts, with rest between them.",
+          "lesson_page": 1,
+          "lesson_quote": "Break a large task into short parts, with rest between them."
+        },
+        {
+          "question": "How does the lesson describe asking for support?",
+          "options": [
+            "It shows you have failed to cope.",
+            "It replaces medical care.",
+            "It is part of care, not a sign of failure."
+          ],
+          "answer": 2,
+          "feedback": "Asking for support is part of care, not a sign of failure.",
+          "lesson_page": 2,
+          "lesson_quote": "Asking for support is part of care, not a sign of failure."
+        }
+      ],
+      "questions_sha256": "6fbf0226cf0c4020458a263abdb13ceafa55bc1c090abba0588b827e448bf7a7",
+      "assessment": null,
+      "readability": [
+        {
+          "unit": "psa-education-02-q1",
+          "words": 47,
+          "sentences": 5,
+          "fk_grade": 6.153,
+          "smog": 9.889,
+          "smog_short_sample": true
+        },
+        {
+          "unit": "psa-education-02-q2",
+          "words": 48,
+          "sentences": 5,
+          "fk_grade": 2.412,
+          "smog": 5.684,
+          "smog_short_sample": true
+        },
+        {
+          "unit": "psa-education-02-q3",
+          "words": 41,
+          "sentences": 5,
+          "fk_grade": 2.862,
+          "smog": 6.742,
+          "smog_short_sample": true
+        }
+      ],
+      "generation": {
+        "mode": "assisted",
+        "author": "Codex interactive assistant; based only on supplied lesson text",
+        "review": "local structural checks; independent alignment and clinical review pending"
+      },
+      "status": "checked",
+      "review": {
+        "method": "assistant",
+        "status": "checked",
+        "reviewer": "Codex (in-conversation content review)",
+        "basis": "Reviewed against the supplied lesson text in the conversation; user explicitly accepted this review and waived a separate API assessment.",
+        "scope": "lesson/quiz content alignment; not independent API verification or clinical approval",
+        "lesson_sha256": "b8f7a4fb97ab2771d40bcd57e7b53bbdb172e3e60db477ed55a57701b69e36f0",
+        "questions_sha256": "6fbf0226cf0c4020458a263abdb13ceafa55bc1c090abba0588b827e448bf7a7",
+        "assessment_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "reviewed_at": "2026-12-05T20:56:54.766473+00:00"
+      }
+    },
+    {
+      "lesson_id": "psa-education-03",
+      "lesson_sha256": "0096ffee20f805bc1c1eb740e51b725c9106813dce250ecd12811051a2252835",
+      "questions": [
+        {
+          "question": "What can a dietitian help with?",
+          "options": [
+            "Food choices that fit your health, budget, and preferences.",
+            "Replacing all prescribed PsA care with food.",
+            "Finding one food that switches off PsA."
+          ],
+          "answer": 0,
+          "feedback": "A dietitian can help with choices that fit your health, budget, and preferences.",
+          "lesson_page": 1,
+          "lesson_quote": "A dietitian can help with choices that fit your health, budget, and preferences."
+        },
+        {
+          "question": "What should you do about ongoing sleep problems?",
+          "options": [
+            "Change your medicine on your own.",
+            "Bring them to the care team.",
+            "Treat sleep habits as the only care you need."
+          ],
+          "answer": 1,
+          "feedback": "Bring ongoing sleep problems to the care team.",
+          "lesson_page": 2,
+          "lesson_quote": "Bring ongoing sleep problems to the care team."
+        },
+        {
+          "question": "What can a short sleep record include?",
+          "options": [
+            "Only which food you ate that week.",
+            "Only your next appointment date.",
+            "Bedtime, wake time, night waking, pain, and how you feel the next day."
+          ],
+          "answer": 2,
+          "feedback": "Note sleep times, night waking, pain, and how you feel the next day.",
+          "lesson_page": 2,
+          "lesson_quote": "Keep a short sleep record to share at a visit. Note bedtime, wake time, waking in the night, pain, and how you feel the next day."
+        }
+      ],
+      "questions_sha256": "374673ea130f271f5f660ba85f2d76956adfdf75ee2644ce16f63f585ca88ab4",
+      "assessment": null,
+      "readability": [
+        {
+          "unit": "psa-education-03-q1",
+          "words": 42,
+          "sentences": 5,
+          "fk_grade": 5.386,
+          "smog": 8.842,
+          "smog_short_sample": true
+        },
+        {
+          "unit": "psa-education-03-q2",
+          "words": 37,
+          "sentences": 5,
+          "fk_grade": 2.604,
+          "smog": 7.554,
+          "smog_short_sample": true
+        },
+        {
+          "unit": "psa-education-03-q3",
+          "words": 45,
+          "sentences": 5,
+          "fk_grade": 2.08,
+          "smog": 5.684,
+          "smog_short_sample": true
+        }
+      ],
+      "generation": {
+        "mode": "assisted",
+        "author": "Codex interactive assistant; based only on supplied lesson text",
+        "review": "local structural checks; independent alignment and clinical review pending"
+      },
+      "status": "checked",
+      "review": {
+        "method": "assistant",
+        "status": "checked",
+        "reviewer": "Codex (in-conversation content review)",
+        "basis": "Reviewed against the supplied lesson text in the conversation; user explicitly accepted this review and waived a separate API assessment.",
+        "scope": "lesson/quiz content alignment; not independent API verification or clinical approval",
+        "lesson_sha256": "0096ffee20f805bc1c1eb740e51b725c9106813dce250ecd12811051a2252835",
+        "questions_sha256": "374673ea130f271f5f660ba85f2d76956adfdf75ee2644ce16f63f585ca88ab4",
+        "assessment_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "reviewed_at": "2026-12-05T20:56:54.766499+00:00"
+      }
+    },
+    {
+      "lesson_id": "psa-contact-01",
+      "lesson_sha256": "a85d5bed10729d5ff257e2cc4a5b9a0a0120cca9462d061f55928e40b5c1ff9b",
+      "questions": [
+        {
+          "question": "What makes a useful message to the care team?",
+          "options": [
+            "Where the problem is, when it began, and what changed.",
+            "Only the medical name you think fits.",
+            "Only the name of the body-map card."
+          ],
+          "answer": 0,
+          "feedback": "A useful message says where the problem is, when it began, and what has changed.",
+          "lesson_page": 1,
+          "lesson_quote": "A useful message says where the problem is, when it began, and what has changed."
+        },
+        {
+          "question": "What can a body map tell you about urgency?",
+          "options": [
+            "It gives the urgency of every symptom.",
+            "It cannot tell you how urgent a symptom is.",
+            "It shows that every symptom can wait."
+          ],
+          "answer": 1,
+          "feedback": "A body map cannot tell you how urgent a symptom is.",
+          "lesson_page": 2,
+          "lesson_quote": "A body map cannot tell you how urgent a symptom is."
+        },
+        {
+          "question": "What should you ask your clinic about getting help?",
+          "options": [
+            "Only the date of the next visit.",
+            "Only the name of your current lesson.",
+            "Response times and how to get help when it is closed."
+          ],
+          "answer": 2,
+          "feedback": "Ask about expected response times and how to get help when it is closed.",
+          "lesson_page": 2,
+          "lesson_quote": "Ask about expected response times and how to get help when it is closed."
+        }
+      ],
+      "questions_sha256": "759ac140cac2670bff09d745a22f05a39b37e56c748d92822a1e9c356ccdefe2",
+      "assessment": null,
+      "readability": [
+        {
+          "unit": "psa-contact-01-q1",
+          "words": 48,
+          "sentences": 5,
+          "fk_grade": 2.904,
+          "smog": 5.684,
+          "smog_short_sample": true
+        },
+        {
+          "unit": "psa-contact-01-q2",
+          "words": 43,
+          "sentences": 5,
+          "fk_grade": 4.778,
+          "smog": 8.239,
+          "smog_short_sample": true
+        },
+        {
+          "unit": "psa-contact-01-q3",
+          "words": 48,
+          "sentences": 5,
+          "fk_grade": 3.15,
+          "smog": 5.684,
+          "smog_short_sample": true
+        }
+      ],
+      "generation": {
+        "mode": "assisted",
+        "author": "Codex interactive assistant; based only on supplied lesson text",
+        "review": "local structural checks; independent alignment and clinical review pending"
+      },
+      "status": "checked",
+      "review": {
+        "method": "assistant",
+        "status": "checked",
+        "reviewer": "Codex (in-conversation content review)",
+        "basis": "Reviewed against the supplied lesson text in the conversation; user explicitly accepted this review and waived a separate API assessment.",
+        "scope": "lesson/quiz content alignment; not independent API verification or clinical approval",
+        "lesson_sha256": "a85d5bed10729d5ff257e2cc4a5b9a0a0120cca9462d061f55928e40b5c1ff9b",
+        "questions_sha256": "759ac140cac2670bff09d745a22f05a39b37e56c748d92822a1e9c356ccdefe2",
+        "assessment_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "reviewed_at": "2026-12-05T20:56:54.766524+00:00"
+      }
+    },
+    {
+      "lesson_id": "psa-contact-02",
+      "lesson_sha256": "bb6059563bada6b3a294f25182ede645bd20b5d0e8200da96900232837977ab2",
+      "questions": [
+        {
+          "question": "When does possible acute eye inflammation need assessment?",
+          "options": [
+            "The same day.",
+            "Only at the next routine visit.",
+            "Only if an app message is answered first."
+          ],
+          "answer": 0,
+          "feedback": "Possible acute eye inflammation calls for a same-day eye assessment.",
+          "lesson_page": 1,
+          "lesson_quote": "Guidance for possible acute eye inflammation calls for a same-day eye assessment."
+        },
+        {
+          "question": "What does the lesson say to do for a loss of vision?",
+          "options": [
+            "Wait for a routine clinic reply.",
+            "Seek emergency care.",
+            "Use the app to find the cause first."
+          ],
+          "answer": 1,
+          "feedback": "Seek emergency care for a loss of vision.",
+          "lesson_page": 1,
+          "lesson_quote": "Seek emergency care for a loss of vision."
+        },
+        {
+          "question": "What should you tell the team about ongoing gut symptoms?",
+          "options": [
+            "Only whether you think you have IBD.",
+            "Only whether the picture matches your symptoms.",
+            "What changed and when."
+          ],
+          "answer": 2,
+          "feedback": "Describe what changed and when. The team can decide whether another assessment is needed.",
+          "lesson_page": 2,
+          "lesson_quote": "Describe what changed and when. Your team can decide whether another assessment is needed."
+        }
+      ],
+      "questions_sha256": "73aeb94ede0142d9ad4d990b2312e97999f6595796b07cc6cbc6cf54512fd0d3",
+      "assessment": null,
+      "readability": [
+        {
+          "unit": "psa-contact-02-q1",
+          "words": 35,
+          "sentences": 5,
+          "fk_grade": 6.694,
+          "smog": 9.387,
+          "smog_short_sample": true
+        },
+        {
+          "unit": "psa-contact-02-q2",
+          "words": 37,
+          "sentences": 5,
+          "fk_grade": 2.923,
+          "smog": 6.742,
+          "smog_short_sample": true
+        },
+        {
+          "unit": "psa-contact-02-q3",
+          "words": 42,
+          "sentences": 6,
+          "fk_grade": 4.278,
+          "smog": 7.169,
+          "smog_short_sample": true
+        }
+      ],
+      "generation": {
+        "mode": "assisted",
+        "author": "Codex interactive assistant; based only on supplied lesson text",
+        "review": "local structural checks; independent alignment and clinical review pending"
+      },
+      "status": "checked",
+      "review": {
+        "method": "assistant",
+        "status": "checked",
+        "reviewer": "Codex (in-conversation content review)",
+        "basis": "Reviewed against the supplied lesson text in the conversation; user explicitly accepted this review and waived a separate API assessment.",
+        "scope": "lesson/quiz content alignment; not independent API verification or clinical approval",
+        "lesson_sha256": "bb6059563bada6b3a294f25182ede645bd20b5d0e8200da96900232837977ab2",
+        "questions_sha256": "73aeb94ede0142d9ad4d990b2312e97999f6595796b07cc6cbc6cf54512fd0d3",
+        "assessment_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "reviewed_at": "2026-12-05T20:56:54.766550+00:00"
+      }
+    }
+  ],
+  "review_status": "checked",
+  "reviewed_at": "2026-12-05T20:56:54.766553+00:00"
+}

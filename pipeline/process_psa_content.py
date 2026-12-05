@@ -1,4 +1,4 @@
-"""Generate source-grounded draft lessons and a reviewable Week 9 export."""
+"""Generate quizzes from fixed lessons by default; --manifest explicitly opts into legacy lesson drafting."""
 from __future__ import annotations
 
 import argparse
@@ -172,6 +172,11 @@ def run(args):
 
 
 def main():
+    # Existing lesson content is immutable in the default workflow. Keep source-based
+    # lesson authoring available only behind its explicit legacy --manifest flag.
+    if not any(arg == "--manifest" or arg.startswith("--manifest=") for arg in sys.argv[1:]):
+        from pipeline.generate_lesson_quizzes import main as quiz_main
+        return quiz_main()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, required=True, help="Source-grounded generation plan; the retired sample is no longer bundled.")
     parser.add_argument("--out", type=Path, help="Output directory; defaults to .venv/psa-runs/<chapter-number>-<chapter-name>.")

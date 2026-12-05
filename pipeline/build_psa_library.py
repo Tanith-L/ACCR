@@ -24,6 +24,7 @@ from convert_repo_content import validate_export
 from import_content import media_errors
 from pipeline.library_preview import render_preview
 from pipeline.source_correspondence import validate_correspondence, review_documents, lesson_source_rows
+from pipeline.lesson_quizzes import QUIZZES, export_quizzes, quiz_review_document
 
 INPUT = ROOT / "data/psa/assisted-input/all-topics.json"
 MAPS = ROOT / "data/psa/assisted-input/image-maps.json"
@@ -119,6 +120,10 @@ def build():
             "topics": topics, "lessons": lessons, "quizzes": [], "media": media}
     if course_map:
         data["course_map"] = course_map
+    if not QUIZZES.is_file():
+        raise ValueError("Generate lesson-based quizzes first: python pipeline/process_psa_content.py")
+    quiz_sources, data["quizzes"], _ = export_quizzes(lessons, read(QUIZZES))
+    data["sources"].extend(quiz_sources)
     errors = validate_export(data, read(ROOT / "schema/content.schema.json")) + media_errors(data, OUT)
     if errors:
         raise ValueError("\n".join(errors))
@@ -140,7 +145,7 @@ def documents(data, authored, scores):
     docs = {}
     map_counts = {t["id"]: len(t["image_map"]["hotspots"]) for t in data["topics"] if "image_map" in t}
     lines = ["# Complete PsA lesson drafts", "", f"Six topics, {len(data['lessons'])} lessons. Home and five topics use text navigation; Symptoms has {sum(map_counts.values())} image links to separate lessons.", "",
-             "All lessons are drafts. Clinical approval and per-claim source-quote verification are pending.",
+             "Lessons are checked for schema, readability and source traceability. Clinical approval and per-claim source-quote verification are pending.",
              "Bibliographic references and source locators below support editorial review; no independent judge or clinical approval is claimed.",
              "",
              "| Topic | Lesson | Text |", "|---|---|---|"]
@@ -169,11 +174,14 @@ def documents(data, authored, scores):
               "- `image-coverage.md`: every lesson's image, page, caption and source; all 24 lessons have an illustration.",
               "- `image-selection.md`: navigation and lesson-image choices. `source-review.md` / `source-review.html`: every original file and its lesson-level use, location and limits.",
               "- `overview.html`: full course preview (course overview -> topic -> lesson); `hotspot-preview.html` redirects here. Local visual preview with real lesson navigation and a hotspot debug toggle.",
-              "- `evaluation.md`: measured checks and remaining review.", "",
+              "- `evaluation.md`: measured checks and remaining review.",
+              "- `quizzes.md`: three lesson-based questions per lesson, with review status, answers and exact lesson quotes.",
+              "- `quiz-sources/`: frozen HTML lesson text used as quiz evidence; not independent clinical sources.", "",
               "From the repository root:", "", "```powershell",
               ".venv/content-pipeline/Scripts/python.exe -X utf8 pipeline/build_psa_library.py",
               ".venv/content-pipeline/Scripts/python.exe -X utf8 pipeline/build_psa_library.py --validate", "```", "",
-              "Canonical drafts: ../assisted-input/all-topics.json. Hotspots: ../assisted-input/image-maps.json.",
+              "Canonical drafts: ../assisted-input/all-topics.json. Hotspots: ../assisted-input/image-maps.json. Quizzes: ../assisted-input/lesson-quizzes.json.",
+              "Generate quizzes only with `python pipeline/process_psa_content.py`; lesson files are read-only. Rebuild rejects quizzes whose lesson text has changed.",
               "Supplied source PDFs remain unchanged in ../originals/. The current home uses topic data only; removed historical navigation assets are not required for rebuilding.",
               "No database migrations, imports, or publication are run by this builder. Source originals and extracted text are now eligible for Git tracking.", "",
               "The existing importer media limit is under 500 KiB; all JPGs meet it. Replacing or cropping an image requires rechecking its hotspots.",
@@ -204,8 +212,9 @@ def documents(data, authored, scores):
               "| Original-to-lesson correspondence | Every original has a disposition; every lesson source has a locator, page, contribution and limits; image uses match media references |",
               "| Exported provenance | Every lesson has a claims record with kind=provenance, resolved references and complete source_usage |",
               "| Per-claim support / citation accuracy | Not assessed; provenance records do not supply source quotes or verified assertions |",
-              "| Clinical review | Pending; all lessons remain draft |",
-              "| Quizzes | Not generated in this text-and-map task |", "",
+              "| Clinical review | Pending; lesson checked status records source traceability, not clinical approval |",
+              f"| Quizzes | {len(data['quizzes'])} questions from frozen lesson text; {sum(q['status'] == 'checked' for q in data['quizzes'])} checked, {sum(q['status'] == 'draft' for q in data['quizzes'])} draft |",
+              "| Quiz alignment | Lesson hashes, exact page quotes, answer indices, distinct options and reading grade checked; clinical review pending |", "",
               "| Lesson | Maximum FK grade (pages and takeaways) |", "|---|---|"]
     for lesson in data["lessons"]:
         report.append(f"| {lesson['id']} | {lesson['checks']['fk_grade']:.2f} |")
@@ -217,6 +226,15 @@ def documents(data, authored, scores):
     for m in data["media"]:
         report.append(f"Image `{m['id']}` SHA-256: `{sha((OUT / m['file']).read_bytes())}`")
     docs["evaluation.md"] = "\n".join(report) + "\n"
+    quiz_pack = read(QUIZZES)
+    modes = sorted({r["generation"]["mode"] for r in quiz_pack["lessons"]})
+    docs["evaluation.md"] += "\nQuiz generation modes: " + ", ".join(modes) + ". "
+    reviewed = sum(r.get("status") == "checked" for r in quiz_pack["lessons"])
+    methods = sorted({r.get("review", {}).get("method", "unreviewed") for r in quiz_pack["lessons"]})
+    docs["evaluation.md"] += f"Content review recorded for {reviewed}/{len(quiz_pack['lessons'])} lesson quiz sets; methods: {', '.join(methods)}. "
+    docs["evaluation.md"] += "Review records are bound to the lesson and question hashes. Assistant review is an in-conversation review, not an independent API assessment or clinical approval.\n"
+    docs.update(export_quizzes(data["lessons"], read(QUIZZES))[2])
+    docs["quizzes.md"] = quiz_review_document(data)
     # Run metadata changes on rebuild; preview content is the stable patient data.
     preview_data = {k: v for k, v in data.items() if k != "run"}
     docs.update(review_documents(ROOT, authored, registry))
@@ -234,6 +252,9 @@ def main():
         data, authored, scores = build()
         docs = documents(data, authored, scores)
         export = OUT / "psa-content.json"
+        quiz_yaml = "# Generated from fixed lessons. Edit/generate assisted-input/lesson-quizzes.json, then rebuild.\n"
+        quiz_yaml += yaml.safe_dump([{**q, "source": f"Frozen lesson {q['lesson_id']} p.{q['source_page']}"}
+                                     for q in data["quizzes"]], sort_keys=False, allow_unicode=True)
         if args.validate:
             saved = read(export)
             if {k: v for k, v in data.items() if k != "run"} != {k: v for k, v in saved.items() if k != "run"}:
@@ -243,6 +264,8 @@ def main():
             for name, text in docs.items():
                 if (OUT / name).read_text(encoding="utf-8") != text:
                     raise ValueError(f"Generated document differs: {name}")
+            if (ROOT / "quizzes.yaml").read_text(encoding="utf-8") != quiz_yaml:
+                raise ValueError("quizzes.yaml differs from the lesson-based quizzes; rebuild")
         else:
             OUT.mkdir(parents=True, exist_ok=True)
             export.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -250,9 +273,10 @@ def main():
                 path = OUT / name
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text(text, encoding="utf-8")
+            (ROOT / "quizzes.yaml").write_text(quiz_yaml, encoding="utf-8")
         maps = ([data["course_map"]] if "course_map" in data else []) + [t["image_map"] for t in data["topics"] if "image_map" in t]
-        print(f"PASS: {len(data['topics'])} topics, {len(data['lessons'])} draft lessons, {len(maps)} image maps, "
-              f"{sum(len(m['hotspots']) for m in maps)} valid hotspots; original hashes and media checked")
+        print(f"PASS: {len(data['topics'])} topics, {len(data['lessons'])} lessons, {len(maps)} image maps, "
+              f"{sum(len(m['hotspots']) for m in maps)} valid hotspots; {len(data['quizzes'])} quizzes ({sum(q['status'] == 'checked' for q in data['quizzes'])} checked); original hashes and media checked")
         print("Clinical review and per-claim support assessment are pending; no publication performed")
         return 0
     except Exception as error:

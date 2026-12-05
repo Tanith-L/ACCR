@@ -79,9 +79,18 @@ describe('preview mode (data/psa pipeline exports)', () => {
     expect(lesson?.sortOrder).toBe(1);
   });
 
-  it('returns an empty quiz for the text-only draft library', async () => {
-    const quiz = await service.getQuiz('psa-symptoms-01');
-    expect(quiz).toEqual([]);
+  it('serves three lesson-based quizzes for every current lesson', async () => {
+    for (const exported of EXPORTS.flatMap((e) => e.lessons)) {
+      const quizzes = await service.getQuiz(exported.id);
+      expect(quizzes).toHaveLength(3);
+      expect(quizzes.map((q) => q.id)).toEqual([1, 2, 3].map((n) => `${exported.id}-q${n}`));
+      for (const q of quizzes) {
+        expect(q.answer).toBeGreaterThanOrEqual(0);
+        expect(q.answer).toBeLessThan(q.options.length);
+        expect(q.feedback?.length ?? 0).toBeGreaterThan(0);
+      }
+    }
+    expect(await service.getQuiz('nope')).toEqual([]);
   });
 
   it('answers unknown ids with empty results', async () => {
@@ -172,7 +181,7 @@ describe('body map, mind map and course helpers', () => {
     const course = await getCourse(service);
     const lessons = await Promise.all(course.flatMap((c) => c.path.lessonIds).map((id) => service.getLesson(id)));
     const paths = lessons.flatMap((l) => l?.images.map((i) => i.path) ?? []);
-    expect(paths).toHaveLength(5);
+    expect(lessons.every((lesson) => lesson !== null && lesson.images.length > 0)).toBe(true);
     expect(Object.keys(LOCAL_MEDIA)).toEqual(expect.arrayContaining(paths));
     expect(Object.keys(LOCAL_MEDIA)).toContain('psa-symptoms-body-map.jpg');
   });
@@ -268,7 +277,8 @@ describe('body map, mind map and course helpers', () => {
   });
 
   it('knows whether a topic has a quiz', async () => {
-    expect(await hasQuiz(service, ['psa-symptoms-01'])).toBe(false);
+    expect(await hasQuiz(service, ['psa-symptoms-01'])).toBe(true);
+    expect(await hasQuiz(service, ['nope'])).toBe(false);
     expect(await hasQuiz(createApiService(createMockTransport()), ['psa-dx-01', 'psa-dx-02'])).toBe(true);
   });
 });

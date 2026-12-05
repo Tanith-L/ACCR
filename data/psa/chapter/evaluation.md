@@ -11,8 +11,9 @@
 | Original-to-lesson correspondence | Every original has a disposition; every lesson source has a locator, page, contribution and limits; image uses match media references |
 | Exported provenance | Every lesson has a claims record with kind=provenance, resolved references and complete source_usage |
 | Per-claim support / citation accuracy | Not assessed; provenance records do not supply source quotes or verified assertions |
-| Clinical review | Pending; all lessons remain draft |
-| Quizzes | Not generated in this text-and-map task |
+| Clinical review | Pending; lesson checked status records source traceability, not clinical approval |
+| Quizzes | 72 questions from frozen lesson text; 72 checked, 0 draft |
+| Quiz alignment | Lesson hashes, exact page quotes, answer indices, distinct options and reading grade checked; clinical review pending |
 
 | Lesson | Maximum FK grade (pages and takeaways) |
 |---|---|
@@ -78,3 +79,5 @@ Image `psa-diagram-flare-record` SHA-256: `67bea9a8689b90b2f6252824e0a9e2831b14b
 Image `psa-diagram-four-pillars` SHA-256: `07fe737e4db60d028d26fcc88951d9bbda1f534ca2fcfdfba2b877c4a625c0d2`
 Image `psa-diagram-shared-treatment-goals` SHA-256: `6f095acb16b5603aa592bde39f30fe532a023b7b0d7ab857a4d820908f6807fe`
 Image `psa-diagram-eye-gut-reporting` SHA-256: `bb0ad574562e6bd4663a28140db7b1d5dc5c362282c278a5152a2f29ad93f5bb`
+
+Quiz generation modes: assisted. Content review recorded for 24/24 lesson quiz sets; methods: assistant. Review records are bound to the lesson and question hashes. Assistant review is an in-conversation review, not an independent API assessment or clinical approval.
