@@ -76,6 +76,16 @@ function showLesson(id){
   }
  }
  article.append(el('h3','Key takeaways'));const ul=el('ul');for(const s of lesson.key_takeaways)ul.append(el('li',s));article.append(ul);
+ const quizzes=(data.quizzes||[]).filter(q=>q.lesson_id===id);
+ if(quizzes.length){
+  const section=el('section');section.append(el('h3','Check your understanding (optional)'));
+  for(const q of quizzes){
+   const box=el('fieldset'),result=el('p');box.append(el('legend',q.question));result.setAttribute('aria-live','polite');
+   q.options.forEach((option,index)=>{const button=el('button',option);button.type='button';button.style.margin='4px';button.onclick=()=>{result.textContent=(index===q.answer?'Correct. ':'Try again. ')+q.feedback};box.append(button)});
+   box.append(result);section.append(box);
+  }
+  article.append(section);
+ }
  const rows=data.editorial_sources?.[id]||[];
  if(rows.length){const notes=el('details');notes.className='source-notes';notes.append(el('summary','Source notes for editorial review'));const list=el('ul');for(const r of rows){const item=el('li'),a=el('a',r.title);a.href=r.href;a.target='_blank';a.rel='noopener';item.append(a,el('p',`Pages ${r.pages}; ${r.kind}. ${r.locator}. ${r.contribution}`),el('p','Limits: '+r.limits));list.append(item)}notes.append(list);article.append(notes)}
  const topic=data.topics.find(t=>t.id===lesson.topic_id),ids=topic.subtopics.flatMap(s=>s.lesson_ids),next=ids[ids.indexOf(id)+1];article.append(next?link('lesson',next,'Next lesson'):link('topic',lesson.topic_id,'Back to topic'));main.append(article);

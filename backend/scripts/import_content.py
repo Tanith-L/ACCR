@@ -122,10 +122,21 @@ def content_hash(lesson: dict, quizzes: list[dict]) -> str:
     return hashlib.sha256(blob.encode("utf-8")).hexdigest()
 
 
-def evidence_hash(lesson: dict, status: str) -> str:
+def effective_quiz_status(quiz: dict, lesson_status: str) -> str:
+    """Lesson-snapshot quiz alignment is independent of the lesson's clinical gate."""
+    lesson_based = quiz["source_id"] == f"src-lesson-{quiz['lesson_id']}"
+    return quiz["status"] if lesson_status == "checked" or lesson_based else "draft"
+
+
+def evidence_hash(lesson: dict, status: str, quizzes: list[dict] | None = None) -> str:
     """SHA-256 of what is not patient-facing: claims, checks and the imported status.
     Only used to spot evidence changes on a draft/checked version."""
     payload = {"claims": lesson["claims"], "checks": lesson["checks"], "status": status}
+    if quizzes:
+        payload["quiz_evidence"] = sorted([
+            {"id": q["id"], "status": effective_quiz_status(q, status),
+             "source_id": q["source_id"], "source_page": q["source_page"], "source_quote": q["source_quote"]}
+            for q in quizzes], key=lambda q: q["id"])
     blob = json.dumps(payload, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
     return hashlib.sha256(blob.encode("utf-8")).hexdigest()
 
@@ -159,7 +170,7 @@ def plan_lessons(data: dict, existing: dict[str, dict]) -> list[dict]:
     for lesson in data["lessons"]:
         status, failures = effective_status(lesson)
         h = content_hash(lesson, quizzes.get(lesson["id"], []))
-        e = evidence_hash(lesson, status)
+        e = evidence_hash(lesson, status, quizzes.get(lesson["id"], []))
         latest = existing.get(lesson["id"])
         action, version = decide(latest, h, e)
         plan.append({
@@ -421,8 +432,9 @@ def write_import(conn, data: dict, plan: list[dict], file_name: str) -> dict:
                 conn.execute("insert into lesson_media (lesson_id, lesson_version, media_id, page) "
                              "values (%s,%s,%s,%s)", (lesson["id"], p["version"], img["media_id"], img["page"]))
             for q in quizzes.get(lesson["id"], []):
-                # A quiz item can only be 'checked' while its lesson is.
-                q_status = q["status"] if p["status"] == "checked" else "draft"
+                # Lesson-based quizzes may pass alignment review while their parent
+                # still awaits clinical review. Publication remains a separate gate.
+                q_status = effective_quiz_status(q, p["status"])
                 conn.execute(
                     "insert into quiz_items (id, lesson_id, lesson_version, question, options, answer, "
                     "feedback, source_id, source_page, source_quote, status) "

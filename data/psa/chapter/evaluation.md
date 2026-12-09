@@ -11,8 +11,9 @@
 | Original-to-lesson correspondence | Every original has a disposition; every lesson source has a locator, page, contribution and limits; image uses match media references |
 | Exported provenance | Every lesson has a claims record with kind=provenance, resolved references and complete source_usage |
 | Per-claim support / citation accuracy | Not assessed; provenance records do not supply source quotes or verified assertions |
-| Clinical review | Pending; all lessons remain draft |
-| Quizzes | Not generated in this text-and-map task |
+| Clinical review | Pending; lesson checked status records source traceability, not clinical approval |
+| Quizzes | 72 questions from frozen lesson text; 63 checked, 9 draft |
+| Quiz alignment | Lesson hashes, exact page quotes, answer indices, distinct options and reading grade checked; clinical review pending |
 
 | Lesson | Maximum FK grade (pages and takeaways) |
 |---|---|
@@ -81,3 +82,5 @@ Image `psa-skin-psoriasis` SHA-256: `62268b5cdd634545e3abb60df12ad9cbefb596c781b
 Image `psa-nail-psoriasis` SHA-256: `afbb7f3172ec8740b8dd1e005095d16de686e4e7761f8e4a21a51c7a9f6353e2`
 Image `psa-achilles-enthesitis` SHA-256: `0b0e5b633dece1f8156abdf173e46378d4f5e3716be32b0ce9022757bbc98790`
 Image `psa-plantar-fasciitis` SHA-256: `29fad40d627a800b023eb85e074d0576703e84ec6cade5ba17b54ecfacd33651`
+
+Quiz generation modes: assisted. Content review recorded for 21/24 lesson quiz sets; methods: assistant, unreviewed. Review records are bound to the lesson and question hashes. Assistant review is an in-conversation review, not an independent API assessment or clinical approval.

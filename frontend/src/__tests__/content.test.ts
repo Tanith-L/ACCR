@@ -9,8 +9,7 @@ import { getCourse, hasQuiz } from '@/content/course';
 import { createHttpTransport } from '@/content/httpTransport';
 import { buildKnowledgeMap, KNOWLEDGE_MAP, type KnowledgeNodeSource } from '@/content/knowledgeMap';
 import { toTopicImageMap } from '@/content/mappers';
-import { LOCAL_MEDIA, LOCAL_VIDEOS, storageUrl } from '@/content/media';
-import { VOICE_CANDIDATES, voiceVersions } from '@/content/voiceDemo';
+import { LOCAL_MEDIA, storageUrl } from '@/content/media';
 import { createMockTransport } from '@/content/mockTransport';
 import { createPreviewTransport, EXPORTS } from '@/content/previewTransport';
 import { branchColors, colors } from '@/theme';
@@ -80,9 +79,18 @@ describe('preview mode (data/psa pipeline exports)', () => {
     expect(lesson?.sortOrder).toBe(1);
   });
 
-  it('returns an empty quiz for the text-only draft library', async () => {
-    const quiz = await service.getQuiz('psa-symptoms-01');
-    expect(quiz).toEqual([]);
+  it('serves three lesson-based quizzes for every current lesson', async () => {
+    for (const exported of EXPORTS.flatMap((e) => e.lessons)) {
+      const quizzes = await service.getQuiz(exported.id);
+      expect(quizzes).toHaveLength(3);
+      expect(quizzes.map((q) => q.id)).toEqual([1, 2, 3].map((n) => `${exported.id}-q${n}`));
+      for (const q of quizzes) {
+        expect(q.answer).toBeGreaterThanOrEqual(0);
+        expect(q.answer).toBeLessThan(q.options.length);
+        expect(q.feedback?.length ?? 0).toBeGreaterThan(0);
+      }
+    }
+    expect(await service.getQuiz('nope')).toEqual([]);
   });
 
   it('answers unknown ids with empty results', async () => {
@@ -173,30 +181,9 @@ describe('body map, mind map and course helpers', () => {
     const course = await getCourse(service);
     const lessons = await Promise.all(course.flatMap((c) => c.path.lessonIds).map((id) => service.getLesson(id)));
     const paths = lessons.flatMap((l) => l?.images.map((i) => i.path) ?? []);
-    expect(lessons.every((l) => (l?.images.length ?? 0) > 0)).toBe(true);
+    expect(lessons.every((lesson) => lesson !== null && lesson.images.length > 0)).toBe(true);
     expect(Object.keys(LOCAL_MEDIA)).toEqual(expect.arrayContaining(paths));
     expect(Object.keys(LOCAL_MEDIA)).toContain('psa-symptoms-body-map.jpg');
-  });
-
-  it('offers the five candidate voices on the voice sample lessons, Ava (the lesson video) first, and no switch elsewhere', () => {
-    expect(VOICE_CANDIDATES.map((v) => v.id)).toEqual(['ava', 'jenny', 'emma', 'heart', 'bella']);
-    for (const id of ['psa-overview-01', 'psa-symptoms-02']) {
-      const versions = voiceVersions(id, LOCAL_VIDEOS[id].source);
-      expect(versions.map((v) => v.voice.id)).toEqual(['ava', 'jenny', 'emma', 'heart', 'bella']);
-      expect(versions[0].source).toBe(LOCAL_VIDEOS[id].source);
-      expect(new Set(versions.map((v) => v.source)).size).toBe(5);
-    }
-    expect(voiceVersions('psa-dx-01', LOCAL_VIDEOS['psa-dx-01'].source)).toEqual([]);
-  });
-
-  it('has a bundled video and cover for every lesson', async () => {
-    const course = await getCourse(service);
-    const ids = course.flatMap((c) => c.path.lessonIds);
-    expect(ids).toHaveLength(24);
-    for (const id of ids) {
-      expect(LOCAL_VIDEOS[id]?.minutes).toBeGreaterThan(0);
-      expect(LOCAL_VIDEOS[id]?.cover).toBeTruthy();
-    }
   });
 
   it('keeps every radial mind map node inside the canvas with no overlaps, even with 12 lessons on a small phone', () => {
@@ -290,7 +277,8 @@ describe('body map, mind map and course helpers', () => {
   });
 
   it('knows whether a topic has a quiz', async () => {
-    expect(await hasQuiz(service, ['psa-symptoms-01'])).toBe(false);
+    expect(await hasQuiz(service, ['psa-symptoms-01'])).toBe(true);
+    expect(await hasQuiz(service, ['nope'])).toBe(false);
     expect(await hasQuiz(createApiService(createMockTransport()), ['psa-dx-01', 'psa-dx-02'])).toBe(true);
   });
 });

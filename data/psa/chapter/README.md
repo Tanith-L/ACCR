@@ -2,7 +2,7 @@
 
 Six topics, 24 lessons. Home and five topics use text navigation; Symptoms has 12 image links to separate lessons.
 
-All lessons are drafts. Clinical approval and per-claim source-quote verification are pending.
+Lessons are checked for schema, readability and source traceability. Clinical approval and per-claim source-quote verification are pending.
 Bibliographic references and source locators below support editorial review; no independent judge or clinical approval is claimed.
 
 | Topic | Lesson | Text |
@@ -40,6 +40,8 @@ Bibliographic references and source locators below support editorial review; no 
 - `image-selection.md`: navigation and lesson-image choices. `source-review.md` / `source-review.html`: every original file and its lesson-level use, location and limits.
 - `overview.html`: full course preview (course overview -> topic -> lesson); `hotspot-preview.html` redirects here. Local visual preview with real lesson navigation and a hotspot debug toggle.
 - `evaluation.md`: measured checks and remaining review.
+- `quizzes.md`: three lesson-based questions per lesson, with review status, answers and exact lesson quotes.
+- `quiz-sources/`: frozen HTML lesson text used as quiz evidence; not independent clinical sources.
 
 From the repository root:
 
@@ -48,7 +50,8 @@ From the repository root:
 .venv/content-pipeline/Scripts/python.exe -X utf8 pipeline/build_psa_library.py --validate
 ```
 
-Canonical drafts: ../assisted-input/all-topics.json. Hotspots: ../assisted-input/image-maps.json.
+Canonical drafts: ../assisted-input/all-topics.json. Hotspots: ../assisted-input/image-maps.json. Quizzes: ../assisted-input/lesson-quizzes.json.
+Generate quizzes only with `python pipeline/process_psa_content.py`; lesson files are read-only. Rebuild rejects quizzes whose lesson text has changed.
 Supplied source PDFs remain unchanged in ../originals/. The current home uses topic data only; removed historical navigation assets are not required for rebuilding.
 No database migrations, imports, or publication are run by this builder. Source originals and extracted text are now eligible for Git tracking.
 

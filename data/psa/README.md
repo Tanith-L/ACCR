@@ -13,7 +13,7 @@ Open [the offline preview](chapter/overview.html) to click image regions and rea
 These are draft texts with bibliographic references; per-claim quote verification and clinical review remain pending.
 They have not been published or imported into a live service.
 
-Canonical inputs are [all-topics.json](assisted-input/all-topics.json) and [image-maps.json](assisted-input/image-maps.json).
+Canonical lesson inputs are [all-topics.json](assisted-input/all-topics.json) and [image-maps.json](assisted-input/image-maps.json). [Lesson-based quizzes](assisted-input/lesson-quizzes.json) are generated separately from the fixed lesson text.
 Run `pipeline/build_psa_library.py` to rebuild, or add `--validate` for a read-only comparison.
 The [evaluation](chapter/evaluation.md) records measured checks and remaining review.
 
@@ -26,8 +26,10 @@ The [evaluation](chapter/evaluation.md) records measured checks and remaining re
 | [assisted-input/all-topics.json](assisted-input/all-topics.json) | Current 24 lessons, bibliographic references, source usage and illustrations |
 | [assisted-input/image-maps.json](assisted-input/image-maps.json) | Current Symptoms navigation image and lesson targets |
 | [assisted-input/source-review.json](assisted-input/source-review.json) | Original-file dispositions and editorial review scope |
+| [assisted-input/lesson-quizzes.json](assisted-input/lesson-quizzes.json) | Three questions per lesson, exact lesson quotes, recorded review method/status and lesson-version hashes |
 
 For the current library, edit `assisted-input/all-topics.json` or `assisted-input/image-maps.json` and rebuild with `pipeline/build_psa_library.py`.
+For quizzes, run `pipeline/process_psa_content.py`, then rebuild. The default pipeline reads lessons without rewriting them. It rejects stale quizzes after lesson text changes. The app export and root `quizzes.yaml` use the same generated question set; [quiz review](chapter/quizzes.md) shows answers and lesson evidence separately from lesson text.
 The retired two-lesson sample, its manifest, dedicated assembly script/test and superseded image prompt have been removed.
 Exported provenance resolves reference IDs into titles/URLs and preserves source usage, including lesson pages, source locators, contributions and limits. It does not invent source quotes or establish per-claim support.
 
