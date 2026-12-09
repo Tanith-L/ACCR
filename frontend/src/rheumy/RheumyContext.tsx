@@ -3,7 +3,7 @@
 // Nothing is written to the device.
 import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from 'react';
 
-import { askRheumy, RheumyError, type ChatTurn, type RheumyAnswer, type VoiceId } from './client';
+import { askRheumy, RheumyError, type ChatTurn, type RheumyAnswer } from './client';
 
 export interface RheumyMessage {
   id: number;
@@ -18,8 +18,6 @@ interface RheumyState {
   setOpen: (open: boolean) => void;
   messages: RheumyMessage[];
   busy: boolean;
-  voice: VoiceId;
-  setVoice: (voice: VoiceId) => void;
   send: (text: string) => void;
   clear: () => void;
   /** Height of the tab bar on screen (0 when there is none), so the button sits above it. */
@@ -39,7 +37,6 @@ export function RheumyProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<RheumyMessage[]>([]);
   const [busy, setBusy] = useState(false);
-  const [voice, setVoice] = useState<VoiceId>('ava');
   const [tabBarHeight, setTabBarHeight] = useState(0);
   const nextId = useRef(1);
   // Bumped by "Clear chat" so an answer still on its way isn't added to the new conversation.
@@ -80,8 +77,8 @@ export function RheumyProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => ({ open, setOpen, messages, busy, voice, setVoice, send, clear, tabBarHeight, setTabBarHeight }),
-    [open, messages, busy, voice, send, clear, tabBarHeight],
+    () => ({ open, setOpen, messages, busy, send, clear, tabBarHeight, setTabBarHeight }),
+    [open, messages, busy, send, clear, tabBarHeight],
   );
   return <RheumyContext.Provider value={value}>{children}</RheumyContext.Provider>;
 }

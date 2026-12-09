@@ -103,7 +103,7 @@ def direct(s: dict, rep: Report) -> None:
         status, _, token = request(f"https://{region}.api.cognitive.microsoft.com/sts/v1.0/issueToken", method="POST",
                                    headers={"Ocp-Apim-Subscription-Key": akey, "Content-Length": "0"})
         if rep.check("Azure issues a speech token", status == 200, f"HTTP {status}"):
-            for voice in ("en-US-AvaMultilingualNeural", "en-US-JennyNeural", "en-US-EmmaNeural"):
+            for voice in ("en-US-AvaMultilingualNeural",):
                 ssml = (f'<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="en-US">'
                         f'<voice name="{voice}">Hello, I am Rheumy.</voice></speak>')
                 status, headers, audio = request(f"https://{region}.tts.speech.microsoft.com/cognitiveservices/v1",
@@ -151,7 +151,7 @@ def deployed(s: dict, origin: str | None, rep: Report) -> None:
     rep.check("an emergency gets the fixed 911 reply", data.get("urgency") == "emergency" and "911" in data.get("answer", ""),
               f"HTTP {status}")
 
-    q = urllib.parse.urlencode({"voice": "jenny", "text": "Hello, I am Rheumy.", "apikey": key})
+    q = urllib.parse.urlencode({"voice": "ava", "text": "Hello, I am Rheumy.", "apikey": key})
     status, h, audio = request(f"{base}/rheumy-tts?{q}", headers={"Origin": origin} if origin else {})
     rep.check("rheumy-tts returns playable MP3 audio", status == 200 and h.get("content-type") == "audio/mpeg" and len(audio) > 2000,
               f"HTTP {status}, {h.get('content-type')}, {len(audio)} bytes" + ("" if status == 200 else f": {audio[:200]!r}"))
