@@ -48,8 +48,8 @@ Home and five topics have no navigation image. The unchanged Symptoms image has 
 The mixed PsA/AS photo is labeled and used for symptom reporting. Uncited comorbidity percentages are omitted. See source-review.md for all file dispositions and lesson locators.
 The preview uses normalized coordinates and preserves image aspect ratio. Native mobile device verification and clinical approval remain pending.
 
-Draft input SHA-256: `8dbebd6e2f12156d4bfd0f15357fb00e45f2d309ad0514532b3f1c3d2e56fc03`
-Hotspot input SHA-256: `0b0b2daf57de5c27ec4fc2ff2df7a57530bfd2c9ea9cd6e446e6665b8ac2dba9`
+Draft input SHA-256: `4d322967909f5d7ea9f1784eb0efb5aac17935aa8f5270a8844870b787055a58`
+Hotspot input SHA-256: `9acf0fb8dead430e32b70bafd040154edbcf151d2a9c2fd38d4f4e61f596a9ca`
 
 Image `psa-overview-grappa-domains` SHA-256: `b9a2917f7da29f60c824a2f44712218a5bfcf1ad722e5b71011f0764944f6137`
 Image `psa-symptoms-body-map` SHA-256: `5a0a924d379e433351ee5126e698c095d09afae688609acdf7736e4a2c43b510`

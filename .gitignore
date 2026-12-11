@@ -21,6 +21,9 @@ backend/exports/
 backend/logs/
 
 # Source originals and extracted text are versioned with the content library.
+# Disposable source-rendering cache and redundant delivery archive.
+data/psa/extracted/rheumnotes-pages/
+data/psa/originals/references.zip
 # Node (frontend/ has its own .gitignore too)
 node_modules/
 

@@ -38,7 +38,7 @@ Bibliographic references and source locators below support editorial review; no 
 - `media/`: Symptoms navigation, source-derived illustrations and editorial teaching diagrams. No active home navigation image.
 - `image-coverage.md`: every lesson's image, page, caption and source; all 24 lessons have an illustration.
 - `image-selection.md`: navigation and lesson-image choices. `source-review.md` / `source-review.html`: every original file and its lesson-level use, location and limits.
-- `overview.html`: full course preview (course overview -> topic -> lesson); `hotspot-preview.html` redirects here. Local visual preview with real lesson navigation and a hotspot debug toggle.
+- `overview.html`: the single course preview (course overview -> topic -> lesson), with real lesson navigation and a hotspot debug toggle.
 - `evaluation.md`: measured checks and remaining review.
 - `quizzes.md`: three lesson-based questions per lesson, with review status, answers and exact lesson quotes.
 - `quiz-sources/`: frozen HTML lesson text used as quiz evidence; not independent clinical sources.

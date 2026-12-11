@@ -33,8 +33,21 @@ For quizzes, run `pipeline/process_psa_content.py`, then rebuild. The default pi
 The retired two-lesson sample, its manifest, dedicated assembly script/test and superseded image prompt have been removed.
 Exported provenance resolves reference IDs into titles/URLs and preserves source usage, including lesson pages, source locators, contributions and limits. It does not invent source quotes or establish per-claim support.
 
-The original files remain in `originals/`. Locally extracted PDF/DOCX text remains in `extracted/`.
-Both directories are eligible for Git tracking. The supplied ZIP can restore the archived reference set; user-added illustrations and the generated course overview are also retained locally. Originals have not been modified.
+The 44 individual original files remain in `originals/` for source checks, licensing and editorial history, including the clinical-image source added on main. The redundant `references.zip` delivery archive was removed after verifying that all 25 substantive members had identical extracted originals. No individual original was changed.
+`extracted/` retains the 12 text files referenced by the source inventory or canonical lesson inputs. Unreferenced text exports and the disposable `rheumnotes-pages/` rendering cache were removed. Both retained originals and referenced text are versioned in Git.
+
+## Maintained directory structure
+
+| Path | Retained purpose |
+|---|---|
+| `assisted-input/` | Canonical lessons, 72 quizzes, map coordinates, source review, video scripts, diagram definitions and seven editable SVGs |
+| `chapter/` | Schema 1.3 export, 24 readable lessons, 24 quiz evidence snapshots, 31 active images, review documents and the single `overview.html` preview |
+| `chapter/*/videos/` | All 24 lesson videos, 24 WebVTT caption files and 24 cover images |
+| `originals/` | Individual source files and editorial history required by the source inventory and review register |
+| `extracted/` | Referenced text extractions only; no page-rendering cache |
+| `supplementary-media/` | Attribution manifest and README for the four selected images, linking to `originals/supplementary/` |
+
+Unused supplementary image candidates, their redundant selected-image copies, unreviewed video suggestions and the old `hotspot-preview.html` redirect were removed. Rebuilds use the retained inputs and do not recreate the obsolete preview redirect.
 
 The 2026-11-12 materials are accounted for, with SHA-256 checksums, in [source-review.json](assisted-input/source-review.json). The 7 RheumNotes PDFs are stored directly in `originals/`; the Rheumy preference survey, 3 greeting videos and portrait are in `originals/rheumy_team_share/`.
 
@@ -81,7 +94,7 @@ See [the pipeline guide](../../docs/psa-lesson-pipeline.md) for dependency setup
 ```
 
 The importer dry run checks the local contract without reading or writing live database state.
-Backend can import the JSON after migration `0008_lesson_provenance.sql` is applied. Provenance records are stored in `lessons.provenance`; verified assertions continue to use `lesson_claims`. The export includes 28 referenced images for Symptoms navigation and lesson illustrations, covering all 24 lessons. See [lesson image coverage](chapter/image-coverage.md) for the complete page-by-page mapping.
+Backend can import the JSON after migration `0008_lesson_provenance.sql` is applied. Provenance records are stored in `lessons.provenance`; verified assertions continue to use `lesson_claims`. The export includes 31 referenced images for Symptoms navigation and lesson illustrations, covering all 24 lessons. See [lesson image coverage](chapter/image-coverage.md) for the complete page-by-page mapping.
 
 To restore originals and extracted text:
 

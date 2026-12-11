@@ -76,15 +76,6 @@
       "review_scope": "Visual review of the source image and caption."
     },
     {
-      "file": "references.zip",
-      "source_id": null,
-      "sha256": "4438fd8214d4325a19b082f7f220a79415541209309a33c84fef9ddbb65990ee",
-      "status": "archive_container",
-      "candidate_lessons": [],
-      "decision": "Delivery archive containing 25 file entries (including auxiliary archive entries). It is not an additional independent lesson source; match extracted original documents individually.",
-      "review_scope": "Read ZIP member list without executing any contents."
-    },
-    {
       "file": "Rheumnotes.pdf",
       "source_id": "src-rheumnotes",
       "sha256": "3cfe4a4811d8876890f156af658ec9aa12983b689e808a1492ed8fa9bce19cb5",

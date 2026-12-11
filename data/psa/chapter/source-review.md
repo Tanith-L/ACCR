@@ -1,6 +1,6 @@
 # Original files and lesson correspondence
 
-45 original files accounted for; 24 lessons with located source uses.
+44 original files accounted for; 24 lessons with located source uses.
 
 File disposition and lesson-level editorial correspondence, not per-claim verification or clinical approval. DOCX paragraph numbers are 1-based w:p order in word/document.xml, including empty paragraphs. PDF page numbers are physical PDF pages.
 
@@ -18,7 +18,6 @@ Text use does not require embedding the entire original image. Background candid
 | [poster of the comorbidities seen in PSA (top 10).png](../originals/poster%20of%20the%20comorbidities%20seen%20in%20PSA%20%28top%2010%29.png) | lesson_source | psa-overview-02, psa-symptoms-03 | Use only the portions listed in the lesson correspondence. Text use and image display are recorded separately. Review scope: Visual review of the source image and caption. |
 | [PsA & AS Symptoms.jpeg](../originals/PsA%20%26%20AS%20Symptoms.jpeg) | lesson_source | psa-symptoms-01, psa-symptoms-02, psa-symptoms-03, psa-symptoms-04, psa-symptoms-05, psa-symptoms-06, psa-symptoms-07, psa-symptoms-08, psa-symptoms-09, psa-symptoms-10, psa-symptoms-11, psa-symptoms-12, psa-contact-01 | Use only the portions listed in the lesson correspondence. Text use and image display are recorded separately. Review scope: Visual review of the source image and caption. |
 | [PsA One-Pager Intro.jpeg](../originals/PsA%20One-Pager%20Intro.jpeg) | lesson_source | psa-dx-01, psa-dx-02, psa-overview-01, psa-overview-02, psa-symptoms-02, psa-symptoms-04, psa-symptoms-06, psa-symptoms-07, psa-symptoms-08, psa-treatment-01, psa-treatment-02, psa-contact-02 | Use only the portions listed in the lesson correspondence. Text use and image display are recorded separately. Review scope: Visual review of the source image and caption. |
-| [references.zip](../originals/references.zip) | archive_container | None | Delivery archive containing 25 file entries (including auxiliary archive entries). It is not an additional independent lesson source; match extracted original documents individually. Review scope: Read ZIP member list without executing any contents. |
 | [Rheumnotes.pdf](../originals/Rheumnotes.pdf) | background_only | None | Closest fit is the clinical-exam lesson. Keep as historical clinician background; do not insert the 2000 diagnostic algorithms or old drug information into current patient guidance. Current exam/testing explanation uses NIAMS. Review scope: 134-page scanned PDF: checked contents on PDF pages 4-5 and examination/differential diagrams on pages 8-10. Not a full clinical audit of all 134 pages. Considered only (not used): psa-dx-01. |
 | [RheumNotes_PsA_Clinical_Images.pdf](../originals/RheumNotes_PsA_Clinical_Images.pdf) | lesson_source | psa-dx-01, psa-dx-02, psa-symptoms-06, psa-symptoms-08 | Use only the portions listed in the lesson correspondence. Springer Nature figures; the file marks them internal-only without publisher permission, and the team confirmed permission on 2026-11-11. Review scope: Visual review of all five slides, captions and the copyright notice. |
 | [RheumNotesAImindmapsummary02OCT26.docx](../originals/RheumNotesAImindmapsummary02OCT26.docx) | design_reference | None | Mindmap software comparison belongs to authoring workflow, not any clinical lesson. Tool pricing and product claims are not used. Review scope: DOCX text: software comparison and authoring recommendations. |
@@ -390,7 +389,6 @@ External references supplement these originals:
 
 ## File disposition counts
 
-- archive_container: 1
 - background_only: 2
 - design_reference: 5
 - editorial_reference: 1

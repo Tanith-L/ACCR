@@ -45,7 +45,7 @@ Images are selected for lesson topic and page context. Photos are illustrative, 
 
 Original PDFs, DOCX, posters and supplementary images were considered together. Relevant source sections and limitations are recorded in source-review.md. Older historical content, unverified numerical claims, interface prototypes, surveys and unreviewed video links are not used to add clinical assertions.
 
-Four supplementary images were promoted with byte-identical copies under originals/supplementary/. The supplementary manifest records selected and unselected images. Existing regional anatomy and overview images remain in place.
+Four selected supplementary images are retained under originals/supplementary/. The supplementary manifest points to these originals and preserves their attribution; unused candidates and redundant copies have been removed. Existing regional anatomy and overview images remain in place.
 
 Seven original teaching diagrams cover CASPAR, related health, treatment roles, symptom records, four pillars, shared treatment goals and reporting eye/gut changes. Edit ../assisted-input/lesson-diagrams.json and run pipeline/render_lesson_diagrams.py (Pillow required), then rebuild the library. Editable SVGs are retained in ../assisted-input/diagrams/.
 

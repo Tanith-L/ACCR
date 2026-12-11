@@ -205,7 +205,7 @@ def documents(data, authored, scores):
               "- `media/`: Symptoms navigation, source-derived illustrations and editorial teaching diagrams. No active home navigation image.",
               "- `image-coverage.md`: every lesson's image, page, caption and source; all 24 lessons have an illustration.",
               "- `image-selection.md`: navigation and lesson-image choices. `source-review.md` / `source-review.html`: every original file and its lesson-level use, location and limits.",
-              "- `overview.html`: full course preview (course overview -> topic -> lesson); `hotspot-preview.html` redirects here. Local visual preview with real lesson navigation and a hotspot debug toggle.",
+              "- `overview.html`: the single course preview (course overview -> topic -> lesson), with real lesson navigation and a hotspot debug toggle.",
               "- `evaluation.md`: measured checks and remaining review.",
               "- `quizzes.md`: three lesson-based questions per lesson, with review status, answers and exact lesson quotes.",
               "- `quiz-sources/`: frozen HTML lesson text used as quiz evidence; not independent clinical sources.", "",
@@ -230,7 +230,7 @@ def documents(data, authored, scores):
             coverage.append(f"| [{lesson['id']} — {lesson['title']}](overview.html#lesson={lesson['id']}) | {illustration['page']} | [{asset['alt_text']}]({asset['file']}) | `{asset['source_id']}` |")
     coverage += ["", "## Source review scope", "",
                  "Original PDFs, DOCX, posters and supplementary images were considered together. Relevant source sections and limitations are recorded in source-review.md. Older historical content, unverified numerical claims, interface prototypes, surveys and unreviewed video links are not used to add clinical assertions.", "",
-                 "Four supplementary images were promoted with byte-identical copies under originals/supplementary/. The supplementary manifest records selected and unselected images. Existing regional anatomy and overview images remain in place.", "",
+                 "Four selected supplementary images are retained under originals/supplementary/. The supplementary manifest points to these originals and preserves their attribution; unused candidates and redundant copies have been removed. Existing regional anatomy and overview images remain in place.", "",
                  "Seven original teaching diagrams cover CASPAR, related health, treatment roles, symptom records, four pillars, shared treatment goals and reporting eye/gut changes. Edit ../assisted-input/lesson-diagrams.json and run pipeline/render_lesson_diagrams.py (Pillow required), then rebuild the library. Editable SVGs are retained in ../assisted-input/diagrams/.", "",
                  "Clinical review and per-claim verification remain pending. No live import or publication was performed.", ""]
     docs["image-coverage.md"] = "\n".join(coverage)
@@ -272,7 +272,6 @@ def documents(data, authored, scores):
     docs.update(review_documents(ROOT, authored, registry))
     preview_data["editorial_sources"] = {l["id"]: lesson_source_rows(ROOT, l, registry) for l in authored["lessons"]}
     docs["overview.html"] = render_preview(preview_data)
-    docs["hotspot-preview.html"] = '<!doctype html><html lang="en"><meta charset="utf-8"><title>PsA preview</title><p><a href="overview.html">Open the course overview</a></p><script>location.replace("overview.html"+location.hash)</script></html>\n'
     return docs
 
 
