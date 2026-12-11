@@ -1,6 +1,4 @@
-"""B1: import an export JSON into Supabase (week 9 plan §5).
-
-    python backend/scripts/import_content.py exports/export_psa_20261028_a.json [--dry-run]
+"""
 
 The file is validated first and any error rejects all of it. Images are uploaded to
 Storage, then every row is written in ONE database transaction; if anything fails,
