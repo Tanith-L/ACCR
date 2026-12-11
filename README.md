@@ -22,7 +22,7 @@ A lesson moves `draft → checked → reviewed → published` (`archived` once r
 | Area | State |
 |---|---|
 | Lessons | 6 topics, 24 lessons, all illustrated, each with a narrated video. Reading grade 3.7 to 7.8 |
-| Clinical review | Dr. Murphy scored all 24 lessons; all passed. The scores file is not on `main` yet |
+| Clinical review | Dr. Murphy scored all 24 lessons; all passed. Scores: `reviews/rubric_b_scores_Frederick-T-Murphy-DO_2026-11-17.csv` |
 | Live database | All 24 lessons and the Symptoms body map were published on December 9 |
 | Quizzes | All 72 questions are live, three per lesson. Quizzes don't need clinical review (team decision) |
 | Rheumy chatbot | Deployed. **Demo only**, not for patients |

@@ -34,7 +34,7 @@ CMU Heinz capstone for the Altoona Center for Clinical Research (Dr. Frederick M
 ```
 schema/content.schema.json   shared with the Data Lead (JSON Schema 2020-12)
 pipeline/, data/psa/         Data Lead: content pipeline, sources and export
-reviews/                     Rubric B review sheet and HTML page
+reviews/                     Rubric B review sheet, HTML page and scores
 frontend/                    Expo app (see frontend/AGENTS.md)
 backend/
   supabase/migrations/       0001 to 0009

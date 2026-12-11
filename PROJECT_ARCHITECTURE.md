@@ -143,7 +143,6 @@ Questions are not stored. **It is demo only**: the source documents have not bee
 |---|---|
 | 9 quiz questions (`psa-dx-01`, `psa-dx-02`, `psa-symptoms-01`) are `checked` in the export but `draft` in the pipeline's own file | Mark them in `lesson-quizzes.json`, or the next build resets them |
 | Videos ship inside the app | A new video needs an app release. Serve them from Supabase to avoid that |
-| Review scores not in the repository | Merge the scores file |
 | Body map publishing has no script | Add one |
 | Sentence-by-sentence source checks | Not started for the current lessons |
 | Rheumy for patients | Clinical approval, and a provider that will sign a health-data agreement |
