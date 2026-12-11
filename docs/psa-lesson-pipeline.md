@@ -42,7 +42,7 @@ To review the existing questions without regenerating passing ones:
 
 The review first assesses each existing set. Only failed sets are revised, and they must pass another assessment. Successful review records include model, time, hashes and revision count; detailed calls stay under `.venv/quiz-reviews/`. A failed API request or unresolved quiz leaves the prior bundle and lessons unchanged. `--audit-dir` can resume completed sets against the same input. A 401 response means credentials must be corrected; it never counts as a passed review.
 
-The current 72-question bundle uses an in-conversation assistant content review explicitly accepted by the user, who waived a separate API assessment. This is recorded as `review.method: assistant`, with the reviewer, basis, time and exact lesson/question hashes; `assessment` remains null. It does not claim a successful API call or a clinician's review. To record such an already-completed, user-accepted review explicitly:
+The current bundle has 72 questions. Nine (`psa-dx-01`, `psa-dx-02` and `psa-symptoms-01`) were marked `checked` directly in the export at the team's request, so a rebuild resets them to `draft` until their review is recorded here. The other 63 used an in-conversation assistant content review explicitly accepted by the user, who waived a separate API assessment. This is recorded as `review.method: assistant`, with the reviewer, basis, time and exact lesson/question hashes; `assessment` remains null. It does not claim a successful API call or a clinician's review. To record such an already-completed, user-accepted review explicitly:
 
 ```powershell
 .venv/content-pipeline/Scripts/python.exe -X utf8 pipeline/review_lesson_quizzes.py --record-assistant-review
@@ -68,6 +68,8 @@ The existing schema is unchanged. Quiz `source_id` values identify explicit `src
 
 The retired two-lesson sample, its manifest, dedicated assembly script and test, and superseded course-image prompt have been removed. Current source originals, source correspondence and active illustrations remain in place.
 
+> **On Windows**, `--validate` can stop at `Generated document differs: evaluation.md`. Git's line-ending conversion changes the input files' hashes; the content is fine. Run it on macOS or Linux, or clone with `git clone -c core.autocrlf=false`.
+
 ## Exported references and source usage
 
 Each lesson exports one record at `lessons[].claims[]` with:
@@ -79,7 +81,7 @@ Each lesson exports one record at `lessons[].claims[]` with:
 
 `source_usage.pages` refers to lesson pages. DOCX paragraph locators are not physical source-page numbers. Source-use descriptions are not verbatim source quotes.
 
-The pipeline does not invent `source_quote`, support labels or citation-accuracy scores for lesson provenance. Current lessons are `checked` under the source-traceability gate: valid schema, reading level, clear safety flags and named source locators for every page. Source-quote verification and clinical approval remain separate work.
+The pipeline does not invent `source_quote`, support labels or citation-accuracy scores for lesson provenance. Current lessons are `checked` under the source-traceability gate: valid schema, reading level, clear safety flags and named source locators for every page. Source-quote verification remains separate work. Clinical approval is recorded in the backend, not here.
 
 The contract [content.schema.json](../schema/content.schema.json) accepts versions 1.0 through 1.3. Version 1.3 adds provenance while preserving the original assertion format. See [the field documentation](content-json-schema.md).
 
@@ -88,6 +90,8 @@ The contract [content.schema.json](../schema/content.schema.json) accepts versio
 Before a real schema 1.3 import, apply migrations in order through `backend/supabase/migrations/0008_lesson_provenance.sql`. The importer stores provenance losslessly in private `lessons.provenance` JSONB. Verified assertion rows continue to use `lesson_claims`. Provenance changes affect the evidence hash and update editable draft versions without changing patient text.
 
 A local dry run checks schema, IDs, lesson-page references, source/media hashes and import decisions without reading settings or connecting to a database. Building or validating the library does not deploy migrations, import content or publish lessons.
+
+The 24 lessons are already published as version 1, with all 72 quiz questions. Publish quiz-only changes with `backend/scripts/publish_quizzes.py`; a normal import would create a new version of each changed lesson, which needs clinical review.
 
 Backend tests additionally require `backend/requirements.txt`. Run offline tests with:
 

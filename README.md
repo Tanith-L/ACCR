@@ -1,166 +1,129 @@
-# RheumNotes PsA: Backend
+# RheumNotes PsA
 
-Backend for a proof-of-concept iOS app (React Native / Expo) that teaches patients with Psoriatic Arthritis using clinician-approved content. Built for the Altoona Center for Clinical Research (CMU Heinz capstone).
+A proof-of-concept iOS app (React Native / Expo, also runs in a browser) that teaches patients about psoriatic arthritis (PsA) with clinician-reviewed lessons. A CMU Heinz capstone for the Altoona Center for Clinical Research (ACCR) and Dr. Frederick Murphy.
 
-The backend stores content in Supabase (Postgres + Storage), tracks each lesson through review, and serves **only published lessons** to the app. There is no custom server.
+This repository holds the whole project:
 
-> New to the project? Read [docs/project-guide.md](docs/project-guide.md) first. It explains how Data, Backend and Frontend fit together and what each person delivers. [CLAUDE.md](CLAUDE.md) is the context file for Claude Code.
-
-The [PsA content directory](data/psa/README.md) is the entry point for source classifications, the twenty-four current draft lessons, image maps, backend JSON and evaluation report. See the [pipeline guide](docs/psa-lesson-pipeline.md) for generation and validation commands.
-
-## How it works in one minute
+| Part | Folder | What it does |
+|---|---|---|
+| Content pipeline | `pipeline/`, `data/psa/` | Turns approved source documents into lessons, quizzes, images and videos, and exports one JSON file |
+| Backend | `backend/`, `schema/` | Imports that file into Supabase, tracks clinical review, and serves **only published lessons** |
+| App | `frontend/` | The patient app: lessons, quizzes, body map, knowledge map and the Rheumy chatbot |
 
 ```
-export JSON ──► import_content.py ──► Supabase ──► review_import.py ──► publish.py ──► app (anon key)
-(Data Lead)     validate, gate,        draft /       Dr. Murphy's          reviewed →     reads published
-                version, load          checked       scores                published      rows only
+source documents ─► pipeline ─► psa-content.json ─► import ─► Supabase ─► review ─► publish ─► app
+                    (Data)                          (Backend)             (Dr. Murphy)        (reads published rows)
 ```
 
-Lesson status moves `draft → checked → reviewed → published` (`archived` for replaced versions). Only SQL functions change it, and the app can read nothing but published rows.
+A lesson moves `draft → checked → reviewed → published` (`archived` once replaced). There is no always-on server of our own.
 
-## Setup
+## Where things stand (December 10, 2026)
 
-> Setting up your `.env` files (which ones you need, where each value comes from, what never to commit): [docs/env-setup.md](docs/env-setup.md).
+| Area | State |
+|---|---|
+| Lessons | 6 topics, 24 lessons, all illustrated, each with a narrated video. Reading grade 3.7 to 7.8 |
+| Clinical review | Dr. Murphy scored all 24 lessons; all passed. The scores file is not on `main` yet |
+| Live database | All 24 lessons and the Symptoms body map were published on December 9 |
+| Quizzes | All 72 questions are live, three per lesson. Quizzes don't need clinical review (team decision) |
+| Rheumy chatbot | Deployed. **Demo only**, not for patients |
+| App | All screens built and working with the live database |
 
-**You need:** Python 3.11+, and a Supabase project. (Docker and the Supabase CLI are optional.)
+Details and known gaps: [PROJECT_ARCHITECTURE.md](PROJECT_ARCHITECTURE.md).
+
+## Run the app
+
+You need Node 22 (see `.nvmrc`).
+
+```bash
+cd frontend
+npm install
+cp .env.example .env.local     # then edit it; see docs/env-setup.md
+npx expo start --web --port 8081
+```
+
+`EXPO_PUBLIC_CONTENT_SOURCE` in `.env.local` picks where content comes from:
+
+| Value | Shows |
+|---|---|
+| `mock` | Two sample lessons. Needs no setup |
+| `preview` | All 24 lessons, quizzes and videos from this repository, reviewed or not. **Team use only** |
+| `supabase` | The live, published lessons |
+
+Rheumy needs the Supabase URL and publishable key in every mode. More: [frontend/README.md](frontend/README.md).
+
+## Run the backend
+
+You need Python 3.11+. To reach the database you also need a filled-in `.env` ([how to get the values](docs/env-setup.md)).
 
 ```bash
 pip install -r backend/requirements.txt
-cp .env.example .env        # then fill in the four values
+cp .env.example .env
 ```
 
-`.env` (git-ignored; never commit it):
+Run these from the repository root. Each supports `--dry-run`, and an error leaves the database unchanged.
 
-| Variable | Used by | Where to find it |
-|---|---|---|
-| `SUPABASE_URL` | import (image upload), the app | Dashboard → Project Settings → API |
-| `SUPABASE_ANON_KEY` | the app and API checks | Same page. Safe to give to Frontend. |
-| `SUPABASE_SERVICE_KEY` | image upload only | Same page. **Backend only.** |
-| `SUPABASE_DB_URL` | every script | Dashboard → Connect → connection string (Postgres) |
-
-The service key and database URL give full access to the data. Keep them out of code, tests, fixtures, the app, chat and commits.
-
-### Create the database
-Apply the migrations in order, either with the Supabase CLI (`supabase db push`) or by pasting each file into the dashboard's SQL editor:
-
-| File | What it does |
+| Task | Command |
 |---|---|
-| `backend/supabase/migrations/0001_content_schema.sql` | Tables, constraints, versioned lessons |
-| `0002_published_access.sql` | Row-level security, grants, the published views, `get_learning_path` |
-| `0003_review_publish.sql` | `apply_review`, `publish_lesson`, `rollback_lesson` |
-| `0004_import_support.sql` | `lessons.evidence_hash` and the public `media` Storage bucket |
-| `0008_lesson_provenance.sql` | Private editorial references/source usage for schema 1.3 exports; apply preceding migrations first |
+| Import the content | `python backend/scripts/import_content.py data/psa/chapter/psa-content.json --media-dir data/psa/chapter --dry-run` (add `--from-db` to compare with what is stored) |
+| Make the review sheet | `python backend/scripts/review_import.py --make-sheet backend/exports/review_sheet.csv` |
+| Turn it into a review page | `python backend/scripts/make_review_page.py <sheet.csv> <page.html>` (no dry run; it won't replace a file unless you add `--overwrite`) |
+| Import the scores | `python backend/scripts/review_import.py <scores.csv> --reviewer "Dr. Murphy" --dry-run` |
+| Publish | `python backend/scripts/publish.py --lesson psa-dx-01 --dry-run`, or `--all-reviewed` |
+| Publish quizzes | `python backend/scripts/publish_quizzes.py data/psa/chapter/psa-content.json --dry-run` |
+| Roll back | `python backend/scripts/publish.py --rollback psa-dx-01 --dry-run` |
 
-Never edit a migration that has been applied. Add a new numbered one.
+Remove `--dry-run` to make the change. Publishing is logged to `backend/logs/publish_log.jsonl` on the machine that ran it.
 
-### Frontend (the patient app)
-The Expo app in `frontend/` reads only the API in [backend/docs/api-contract.md](backend/docs/api-contract.md). It runs with no backend by answering requests from `backend/fixtures/mock_responses/`; switching to the live project needs only the URL and anon key. See [frontend/README.md](frontend/README.md).
+> **Changing quizzes on live lessons:** use `publish_quizzes.py`, not a normal import. It updates the questions without a new lesson version, and stops if the lesson text has changed. A normal import would treat new questions as a new version that needs clinical review.
 
-```bash
-nvm use                      # Node 22, from .nvmrc
-cd frontend && npm install && cp .env.example .env.local && npx expo start
-```
+**Database migrations** are in `backend/supabase/migrations/`, 0001 to 0009. Apply them in order with `supabase db push`, or paste each into the Supabase SQL editor. Never edit one that has been applied; add a new number.
 
-## Everyday commands
+## Run the content pipeline
 
-Run these from the repository root. Every script supports `--dry-run`, prints a summary, and fails without writing anything partial.
-
-**Import an export** (checks the file, then uploads images and writes all rows in one transaction):
-```bash
-python backend/scripts/import_content.py <export.json> --media-dir <folder with the images> --dry-run
-python backend/scripts/import_content.py <export.json> --media-dir <folder with the images> --dry-run --from-db   # compare with what is stored
-python backend/scripts/import_content.py <export.json> --media-dir <folder with the images>                      # the real import
-```
-
-**Review** (Dr. Murphy scores Rubric B; the pass rule is computed in SQL, so the sheet's `decision` column is ignored):
-```bash
-python backend/scripts/review_import.py --make-sheet backend/exports/review_sheet.csv    # checked lessons only
-python backend/scripts/review_import.py scores.csv --reviewer "Dr. Murphy" --dry-run
-python backend/scripts/review_import.py scores.csv --reviewer "Dr. Murphy"
-```
-
-**Publish and roll back** (a deliberate step, run after the review):
-```bash
-python backend/scripts/publish.py --lesson psa-dx-01 --dry-run
-python backend/scripts/publish.py --lesson psa-dx-01 [--version 2]
-python backend/scripts/publish.py --all-reviewed
-python backend/scripts/publish.py --rollback psa-dx-01
-```
-Changes are appended to `backend/logs/publish_log.jsonl` (local to the machine that ran them).
-
-**Demo content** (invented lessons with their own IDs so they never touch real content):
-```bash
-python backend/scripts/make_demo_export.py          # writes backend/exports/export_psa_demo.json
-```
+See [docs/psa-lesson-pipeline.md](docs/psa-lesson-pipeline.md). To read the lessons without any setup, open `data/psa/chapter/overview.html` in a browser.
 
 ## Tests
 
 ```bash
-pytest backend/tests -q
+pip install -r backend/requirements.txt -r pipeline/requirements.txt
+python -m nltk.downloader cmudict                   # once, for the readability checks
+python -m pytest backend/tests -q                   # add -m "not db" to skip the database
+python -m unittest discover -s pipeline/tests -q
+cd frontend && npm test && npm run typecheck && npm run lint
 ```
 
-- Tests that need no database always run.
-- Database tests use the project in `.env`, but every one runs inside a transaction that is **always rolled back**, with its own `zzt-` IDs, so nothing is ever committed. They skip when `SUPABASE_DB_URL` is not set or migration 0004 is not applied.
-- Tests that act as the app use the anon key only.
+Database tests run in transactions that are always rolled back. They skip when `.env` has no `SUPABASE_DB_URL`.
 
-## How content changes are handled
+## Documentation
 
-| Situation | What the importer does |
+| Read this | For |
 |---|---|
-| New lesson | Inserts version 1 |
-| Same content again | Skips (safe to re-run) |
-| `draft` / `checked` lesson, text changed | Updates in place |
-| `draft` / `checked` lesson, same text but new claims, checks or status | Updates in place (a draft can become `checked`) |
-| `reviewed` / `published` lesson, text changed | Inserts **version + 1**; patients keep seeing the old version until the new one is reviewed and published |
-| Topic or subtopic name or order, lesson placement, image caption | Updates in place with no new version |
-| Any error in the file | Rejects the whole file; nothing is written |
+| [PROJECT_ARCHITECTURE.md](PROJECT_ARCHITECTURE.md) | How the system works, what is built and what is missing |
+| [docs/project-guide.md](docs/project-guide.md) | Who owns what, and the rules between roles |
+| [docs/env-setup.md](docs/env-setup.md) | Setting up `.env` files |
+| [frontend/README.md](frontend/README.md) | App screens and structure |
+| [backend/docs/api-contract.md](backend/docs/api-contract.md) | The API the app uses |
+| [docs/content-json-schema.md](docs/content-json-schema.md) | The export format, with `schema/content.schema.json` |
+| [docs/psa-lesson-pipeline.md](docs/psa-lesson-pipeline.md) | Building lessons and quizzes |
+| [docs/rheumy-chatbot.md](docs/rheumy-chatbot.md) | Chatbot setup, safety and deployment |
+| [docs/api-usage-and-licensing.md](docs/api-usage-and-licensing.md) | Outside services, licences and costs (client summary) |
+| [data/psa/README.md](data/psa/README.md) | Source materials and content files |
 
-A `checked` lesson that fails the credibility gate (`citation_accuracy = 1`, no unsupported or contradicted claims, `numbers_ok`, no safety flags, `fk_grade ≤ 8`) is imported as `draft`.
+## Rules
 
-## What the app can access
-
-With the anon key the app can read only four things (details in [backend/docs/api-contract.md](backend/docs/api-contract.md)):
-
-| Screen | Request |
-|---|---|
-| Topics | `GET /rest/v1/v_topics` |
-| Learning path | `POST /rest/v1/rpc/get_learning_path` |
-| Lesson | `GET /rest/v1/v_lessons?id=eq.<id>` |
-| Quiz | `GET /rest/v1/v_quiz_items?lesson_id=eq.<id>` |
-| Images | `GET /storage/v1/object/public/media/<path>` |
-
-Base tables are locked (row-level security with no policies, no grants), and the review and publish functions cannot be called with the anon key. Example responses live in `backend/fixtures/mock_responses/` so the app can be built before the backend is live.
-
-## Repository layout
-
-```
-schema/content.schema.json     the Data → Backend contract (JSON Schema 2020-12)
-backend/
-  supabase/migrations/         database changes, numbered
-  scripts/                     import_content, review_import, publish,
-                               contract (shared export validator), make_demo_export
-  tests/                       pytest
-  fixtures/                    mock_export.json, mock_responses/
-  docs/api-contract.md         Backend ↔ Frontend contract
-  exports/                     generated files (git-ignored)
-  logs/                        publish log
-docs/                          Week 9 plan, architecture, pipeline design, schema doc, project guide
-```
-
-## Working agreement
-- Feature branches and pull requests; small commits.
-- Tell the Data Lead before changing `schema/content.schema.json` (bump `schema_version`). Tell Frontend before changing `backend/docs/api-contract.md`.
-- No PHI anywhere: no names, emails, symptoms or free text from patients.
-- Do not move or edit the Data Lead's content files without agreement.
+- **No patient information** anywhere: no names, emails, symptoms or free text.
+- **Never commit secrets.** The service key and database URL stay in `.env`; the app uses only the publishable (anon) key.
+- Work on branches and open pull requests.
+- Tell the Data Lead before changing `schema/content.schema.json`, and Frontend before changing `backend/docs/api-contract.md`.
+- Don't edit the Data Lead's content files without agreement.
 
 ## Troubleshooting
 
-| Symptom | Likely cause |
+| You see | Likely cause |
 |---|---|
-| `missing settings ... SUPABASE_DB_URL` | `.env` not found or the variable is empty. Scripts search upward from `backend/scripts`; environment variables override `.env`. |
-| Database tests all skipped | No `SUPABASE_DB_URL`, or migration 0004 is not applied. |
-| `file rejected (n problems)` | The export failed validation. Every problem is listed; fix them all and re-run with `--dry-run`. |
-| `media ... not found` | Pass `--media-dir` pointing at the folder with the image files. |
-| `only reviewed lessons can be published` | The lesson is still `draft` or `checked`. Run the review import first. |
-| App gets `[]` | The lesson, or its topic, is not published. This is expected for drafts. |
-| App gets `401` | Wrong or missing API key, or the app is asking for a base table. |
+| `missing settings ... SUPABASE_DB_URL` | `.env` is missing or incomplete |
+| `file rejected (n problems)` | The export failed validation. Every problem is listed |
+| `media ... not found` | Add `--media-dir data/psa/chapter` |
+| `only reviewed lessons can be published` | Import the review scores first |
+| The app shows no lessons in `supabase` mode | Nothing is published, or the URL or key is wrong |
+| `Generated document differs: evaluation.md` on Windows | Git changed the line endings, which changes the file hashes. The content is fine; run this check on macOS or Linux, or clone with `git clone -c core.autocrlf=false` |

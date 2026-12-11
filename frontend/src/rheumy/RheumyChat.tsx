@@ -1,7 +1,7 @@
 // The Rheumy chat sheet: answers from the RheumNotes lessons and their source documents
 // (rheumy-chat Edge Function), citations that open the lesson, and answers read aloud
 // (rheumy-tts, Azure voice Ava, the same voice as the lesson videos). Opened from the floating button on every
-// screen (RheumyLauncher). Demo only: the content is not yet clinically reviewed, nothing
+// screen (RheumyLauncher). Demo only: its answers are not clinically reviewed, nothing
 // is saved, and people are asked not to type personal details. See docs/rheumy-chatbot.md.
 import { setAudioModeAsync, useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
 import { useEffect, useRef, useState } from 'react';
@@ -175,9 +175,9 @@ export function RheumyChat({ onClose, onOpenLesson }: { onClose: () => void; onO
       >
         <View style={styles.notice}>
           <Text style={styles.noticeText}>
-            Demo: answers come from the RheumNotes lessons and their sources, which are{' '}
-            <Text style={styles.bold}>not yet reviewed by a clinician</Text>. Rheumy can’t give medical advice. Please don’t type
-            your name or other personal details. In an emergency, call 911.
+            Demo: the lessons are reviewed by a clinician, but{' '}
+            <Text style={styles.bold}>Rheumy’s answers and other sources are not</Text>. Rheumy can’t give medical advice. Please
+            don’t type your name or other personal details. In an emergency, call 911.
           </Text>
         </View>
 

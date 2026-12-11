@@ -1,13 +1,12 @@
 # Content JSON Schema: Data → Backend Contract (v1.3, with v1.0–v1.2 compatibility)
 
-Owners: Lyra (Data Lead, produces), Vanshika (Backend Lead, imports) · v1 · Oct 25, 2026 · Status: **draft; agree before any Week 9 code**
-Related: `content-pipeline-design.md` (v7), `backend-architecture.md` (v5)
+Owners: Lyra (Data Lead, produces), Vanshika (Backend Lead, imports) · Updated December 10, 2026 · Status: **in use; the current export is version 1.3**
+Related: `content-pipeline-design.md`, `../PROJECT_ARCHITECTURE.md`
 
 ## Schema 1.1: image-based topic navigation
 
 The validator accepts `schema_version: "1.0"`, `"1.1"`, `"1.2"` and `"1.3"`. Topic image maps require 1.1 or later; course overview maps require 1.2 or later. Typed provenance inside `claims` requires 1.3.
 Version 1.0 files must not contain `image_map`; existing lesson, quiz, source, and media definitions are retained.
-This extension is prepared in the repository; it has not been deployed to Supabase.
 
 An optional `topics[].image_map` contains:
 
@@ -35,15 +34,15 @@ Migration `0005_topic_image_maps.sql` stores maps and adds `get_topic_image_map`
 The importer inserts maps as draft and resets a changed map to draft; legacy exports without maps leave stored maps alone.
 Maps require separate clinical/content approval before publication. The public RPC hides unpublished maps and filters targets to published lessons in their own topic.
 
-See `data/psa/chapter/` for 24 draft lessons (12 Symptoms lessons), source correspondence, and an offline preview. Home and five topics use the existing topic/subtopic/lesson structure with no navigation image. Only Symptoms supplies an image map, with one distinct lesson per region. Lesson illustrations remain independent of navigation images.
+See `data/psa/chapter/` for the 24 lessons (12 in Symptoms), source correspondence, and an offline preview. Home and five topics use the existing topic/subtopic/lesson structure with no navigation image. Only Symptoms supplies an image map, with one distinct lesson per region. Lesson illustrations remain independent of navigation images.
 
 ## 1. Purpose
 This is the single format that the Data Lead's Python pipeline **exports** and the backend import script **loads** into Supabase. If both sides follow it, content imports with no manual restructuring (Week 9 plan §1–2).
 
 **Rules**
-- One file per export run: `export_<disease>_<yyyymmdd>_<run>.json`, UTF-8.
+- One UTF-8 file per export. The current one is `data/psa/chapter/psa-content.json`, rebuilt in place.
 - IDs are lowercase, use digits and hyphens, and are **stable**. Never rename an ID once it's imported; the backend uses IDs to update rows in place.
-- The pipeline may only set `status` to `draft` or `checked`. Only the review import sets `reviewed` and `published`.
+- The pipeline may only set `status` to `draft` or `checked`. Only the review sets `reviewed`, and only the publish step sets `published`.
 - Any change to this schema needs `schema_version` bumped and both leads told (GitHub rule).
 
 ## 2. Top-level shape
@@ -130,7 +129,7 @@ The current library exports one record per lesson:
 
 `references` resolves canonical reference IDs into titles and URLs; it may be empty. `source_usage` preserves every canonical source-use record. Its `pages` are **lesson pages**, not physical source pages. `locator` can identify a heading or DOCX paragraph; `contribution` and `limits` are editorial explanations, not verbatim quotations. Reference IDs belong to the bibliographic list, while source-use IDs must resolve to export `sources`.
 
-Provenance records intentionally omit assertion `text`, `source_page`, `source_quote`, `support` and `quote_match`. They cannot promote a lesson to `checked`, even when its numeric checks are set to passing values. References and source usage alone do not verify every factual statement.
+Provenance records intentionally omit assertion `text`, `source_page`, `source_quote`, `support` and `quote_match`. A lesson with **only** provenance records uses the traceability gate below; a lesson with any assertion uses the full quote gate. Provenance does not verify every factual statement.
 
 Apply `backend/supabase/migrations/0008_lesson_provenance.sql` before importing schema 1.3. The importer stores typed records losslessly in private `lessons.provenance` JSONB; assertion rows remain in `lesson_claims`. Both participate in the existing evidence hash through the export's `claims` array. Old exports still import without migration 0008; on migrated databases, updating with an old export clears prior provenance. The public API is unchanged.
 
@@ -145,7 +144,10 @@ Apply `backend/supabase/migrations/0008_lesson_provenance.sql` before importing 
 | `fk_grade` / `smog` | number | Reading grade of the final text; target ≤ 8 |
 | `coverage` | number \| null | Share of the hand-listed key concepts for this source that are present (null if no list) |
 
-**`checked` is allowed only when:** `schema_valid` is true, `contradicted = 0`, `unsupported = 0`, `citation_accuracy = 1.0`, `numbers_ok` is true, `safety_flags` is empty, and `fk_grade ≤ 8`. Anything else stays `draft`.
+**`checked` has two gates.** The importer applies them and stores a failing lesson as `draft`.
+
+- **Traceability gate** (lessons with only `kind: "provenance"` records, which is all 24 today): `schema_valid` is true, `safety_flags` is empty, `fk_grade ≤ 8`, and every lesson page has a source with a locator.
+- **Full quote gate** (lessons with any assertion): `schema_valid` is true, `contradicted = 0`, `unsupported = 0`, `citation_accuracy = 1.0`, `numbers_ok` is true, `safety_flags` is empty, and `fk_grade ≤ 8`.
 
 ### `quizzes[]`
 | Field | Type | Req | Rule |
@@ -158,6 +160,8 @@ Apply `backend/supabase/migrations/0008_lesson_provenance.sql` before importing 
 | `feedback` | string | ✅ | 1–2 sentences |
 | `source_id`, `source_page`, `source_quote` | | ✅ | Same rule as claims |
 | `status` | enum | ✅ | `draft` · `checked` |
+
+For the current lesson-based quizzes, `source_id` is a lesson snapshot (`src-lesson-…`), `source_page` is a lesson page and `source_quote` is lesson text. Their `checked` means a recorded review found they match the lesson; it is not clinical approval. On a published lesson, update questions with `publish_quizzes.py`; a normal import would make a new lesson version.
 
 ### `media[]`
 | Field | Type | Req | Rule |
@@ -203,6 +207,6 @@ Current preview: `data/psa/chapter/overview.html`. Text generation rejects any p
 
 No placeholder image, blank media ID, or null image map is needed. Omit `course_map` for the normal six-topic home. Omit `topics[].image_map` for a topic list. `lessons[].images` is also optional; `media` may be an empty array when no images are used. Map internals remain required whenever a map is provided. This remains schema 1.2; no new database migration is needed for omission.
 
-The current Symptoms map keeps its image bytes and geometry. Its 12 regions have 12 distinct lessons: skin (01), eyes (02), changes over time (03), gut (04), shoulders (05), hands/nails (06), feet/attachments (07), spine/SI (08), elbows (09), hips (10), knees (11), ankles (12). Existing draft 01 and 02 were narrowed; their other material moved into the new lessons. No live lesson records, user progress or published content were migrated.
+The current Symptoms map keeps its image bytes and geometry. Its 12 regions have 12 distinct lessons: skin (01), eyes (02), changes over time (03), gut (04), shoulders (05), hands/nails (06), feet/attachments (07), spine/SI (08), elbows (09), hips (10), knees (11), ankles (12).
 
-Importer omission preserves any previously stored map; removing a map already published to a database needs an explicit unpublish/remove operation. This task changes local exports and preview only.
+Importer omission preserves any previously stored map; removing a map already published to a database needs an explicit unpublish/remove operation.

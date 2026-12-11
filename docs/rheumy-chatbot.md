@@ -2,7 +2,7 @@
 
 Rheumy is the app's PsA learning assistant. It answers questions from the RheumNotes lessons and the source documents they cite, shows where each answer comes from, and can read answers aloud in Ava's voice (Azure Speech), the same voice as the lesson videos.
 
-**Status: demo only.** The lessons are `checked` drafts and the source documents are written for clinicians; none of it is clinically reviewed yet (Rubric B pending). Use Rheumy for team and client demonstrations, not with patients, until Dr. Murphy and the team approve it. Nothing a user types is stored.
+**Status: demo only.** Dr. Murphy has approved the lessons (Rubric B), but Rheumy also answers from source documents written for clinicians, and its answers have not been reviewed. Use Rheumy for team and client demonstrations, not with patients, until Dr. Murphy and the team approve it. Nothing a user types is stored.
 
 ## 1. How it fits together
 
@@ -66,7 +66,7 @@ Reuse the team project if it exists: ask Vanshika (Backend Lead) for the project
 
 ## 3. Set up the backend (commands from the repository root)
 
-The Supabase CLI runs through npm: `npx supabase@2 ...` (Homebrew needs newer Xcode tools on this Mac).
+The Supabase CLI runs through npm: `npx supabase@2 ...` (no separate install needed). The `backend/.venv/bin/python` paths are for macOS and Linux; on Windows use `backend\.venv\Scripts\python.exe`.
 
 ```bash
 # 0. Test the Groq and Azure keys on their own first
@@ -118,11 +118,11 @@ Restart `npx expo start`. Rheumy greets people with "Hi, I'm Rheumy! I'm here to
    npx supabase@2 secrets set RHEUMY_ALLOWED_ORIGINS=https://<your-site>,http://localhost:8081 --workdir backend
    backend/.venv/bin/python backend/scripts/rheumy_smoke.py --origin https://<your-site>
    ```
-4. On the live site: ask a suggested question, open a cited lesson, press **Listen** with each voice (audio starts only after a tap, as browsers require).
+4. On the live site: ask a suggested question, open a cited lesson, press **Listen** (audio starts only after a tap, as browsers require).
 
 Nothing points at localhost: the app calls `https://<project-ref>.supabase.co/functions/v1/...`, which is hosted by Supabase. The services deployed independently are the static website, the Supabase project (database + three functions), and the two external accounts (Groq, Azure).
 
-Note: in `preview` content mode the web build contains the draft lessons. Share the demo URL only with the team and client.
+Note: in `preview` content mode the web build contains content straight from the repository, published or not. Share the demo URL only with the team and client.
 
 ## 6. Safety and privacy built in
 

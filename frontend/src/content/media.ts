@@ -55,8 +55,8 @@ export function resolveImage(path: string): ImageSourcePropType | null {
 /**
  * Lesson videos (whiteboard animation with narration and embedded captions),
  * made by pipeline/lesson_video and saved next to each chapter's lessons.
- * Each has a cover (`<id>-cover.jpg`, a frame of its title scene). They aren't in the API yet, so only mock and preview mode bundle them;
- * `minutes` is rounded from the video's length.
+ * Each has a cover (`<id>-cover.jpg`, a frame of its title scene). They aren't in the API yet, so every
+ * mode (mock, preview and Supabase) plays the copies bundled in the app; `minutes` is rounded from the video's length.
  */
 export interface LessonVideoAsset {
   source: number;
@@ -188,8 +188,14 @@ export const LOCAL_VIDEOS: Record<string, LessonVideoAsset> = {
   },
 };
 
-/** The lesson's video, or null when there is none (always null in Supabase mode for now). */
-export function resolveVideo(lessonId: string): LessonVideoAsset | null {
-  if (contentSource === 'supabase') return null;
+/**
+ * The lesson version the bundled videos were made from (and Dr. Murphy reviewed with the lesson).
+ * A newer version of a lesson may say something different, so it gets no video until one is made for it.
+ */
+export const VIDEO_LESSON_VERSION = 1;
+
+/** The lesson's bundled video, or null when there is none for this lesson version. */
+export function resolveVideo(lessonId: string, lessonVersion: number): LessonVideoAsset | null {
+  if (lessonVersion !== VIDEO_LESSON_VERSION) return null;
   return LOCAL_VIDEOS[lessonId] ?? null;
 }

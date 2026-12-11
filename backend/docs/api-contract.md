@@ -1,14 +1,14 @@
 # RheumNotes API contract (Frontend ↔ Backend)
 
-Owner: Vanshika (Backend Lead) · v1 · Status: **shapes final for Week 9; confirm against the live project once content is published**
+Owner: Vanshika (Backend Lead) · v1 · Updated December 10, 2026 · Status: **in use. All 24 lessons and 72 quiz questions are published**
 Shared with: Penelope (Frontend), Maggie (Documentation)
-Mock data: `backend/fixtures/mock_responses/*.json` match the shapes below exactly, so the app can be built before the backend is live.
+Mock data: `backend/fixtures/mock_responses/*.json` match the shapes below exactly, so the app can run without the backend.
 
 ## 1. Rules for the app
 - Use the **anon key only**. The service key and database URL never go in the app.
-- Read **only** the four endpoints below plus public images. Base tables are locked, and any other request is refused.
-- The app only ever sees **published** content. Draft, checked and reviewed lessons do not exist as far as the API is concerned.
-- Lesson completion stays **on the device** for now (no sign-in or progress endpoints in Week 9).
+- Read content **only** from the four endpoints in §3, the topic image map (§7) and public images. Base tables are locked. Rheumy (§9) is the only other service the app calls.
+- These endpoints return only **published** content. Draft, checked and reviewed lessons do not exist as far as the API is concerned.
+- Lesson completion stays **on the device** (there are no sign-in or progress endpoints).
 
 ## 2. Base URL and headers
 
@@ -84,7 +84,7 @@ All JSON responses are arrays (the learning path is a single array too). Order t
 
 ### 3.5 Image: `GET {SUPABASE_URL}/storage/v1/object/public/media/<path>`
 - No authentication header is needed. Cache images on the device.
-- Week 9 images are non-clinical only; see the open items in the Week 9 plan.
+- The bucket is public: anyone with the link can open an image.
 
 ## 4. Errors the app must handle
 
@@ -107,10 +107,9 @@ The two error files show the usual shape. The exact text of `message` and `hint`
 ## 6. Changing this contract
 Tell the Backend Lead before relying on a field not listed here. The Backend Lead tells Frontend before changing any shape above.
 
-## 7. Prepared extension: topic image maps (schema 1.1)
+## 7. Topic image maps
 
-Requires migration `0005_topic_image_maps.sql`; it has not been applied by the content-generation task.
-Existing topic/path/lesson responses remain unchanged. A map-aware client can additionally call:
+Migration `0005_topic_image_maps.sql`. Used by the app for the Symptoms body map, which is published.
 
 ```text
 POST /rpc/get_topic_image_map
@@ -140,15 +139,15 @@ The image is independently reviewable educational content and must be approved a
 
 Use normalized coordinates against the uncropped image, preserving its aspect ratio. `polygon` regions use `points: [{x,y}, ...]` instead of `bounds`.
 Use hotspot labels for accessibility and provide equivalent lesson links. On activation, open the existing lesson endpoint by `lesson_id`.
-The repository's `data/psa/chapter/overview.html` demonstrates the coordinate mapping locally; the mobile app has not been wired to this new RPC by this task.
+`data/psa/chapter/overview.html` shows the coordinate mapping; the app's version is `frontend/src/components/BodyMap.tsx`.
 
-### Course overview navigation (schema 1.2, migration prepared)
+### Course overview map (not used)
 
-After migration `0006_course_image_maps.sql`, `POST /rpc/get_course_image_map` with `{"p_disease_id":"psa"}` returns one object or null. Its image fields match the topic-map response; the owner field is `disease_id` and hotspots use `topic_id` instead of `lesson_id`. Select a topic, then fetch its learning path or topic map. The public response includes only approved course maps and published topics of that disease with published lessons. Imports reset changed maps to draft and never publish them. Neither migration nor the Expo navigation integration has been executed by this data task.
+The app does not call this, and no course map has been made. After migration `0006_course_image_maps.sql`, `POST /rpc/get_course_image_map` with `{"p_disease_id":"psa"}` returns one object or null. Its image fields match the topic-map response; the owner field is `disease_id` and hotspots use `topic_id` instead of `lesson_id`. Select a topic, then fetch its learning path or topic map. The public response includes only approved course maps and published topics of that disease with published lessons. Imports reset changed maps to draft and never publish them.
 
-## 8. Topic map (migration `0007_mind_map.sql`)
+## 8. Topic map (migration `0007_mind_map.sql`, not used)
 
-Not applied to the project until the Backend Lead confirms; the app should treat a failed or empty response as "no map" and fall back to the topic list. Existing endpoints are unchanged.
+The app does not call this: its knowledge map is built in `frontend/src/content/knowledgeMap.ts`. A client that does should treat a failed or empty response as "no map" and fall back to the topic list. Existing endpoints are unchanged.
 
 ```text
 POST /rpc/get_mind_map
@@ -174,9 +173,9 @@ Mock response: `mind_map_dx.json`. The backend decides every node and every pare
 - `[]` means nothing is published for that disease (`empty.json`). There is no `root` node in that case.
 - There are no nodes other than the content hierarchy. The map shows no clinical text beyond the topic, subtopic and lesson names.
 
-## 9. Proposed (PR `feature/rheumy-chatbot`): Rheumy chatbot Edge Functions
+## 9. Rheumy chatbot Edge Functions
 
-Requires migration `0009_rheumy_rag.sql` and the Edge Functions in `backend/supabase/functions/` (setup: `docs/rheumy-chatbot.md`). **Demo only**: answers draw on draft lessons and clinician source documents that are not clinically reviewed, so this is an exception to rule §1 ("published content only") that the team must approve before any patient use. Nothing the user types is stored.
+Merged and deployed. Uses migration `0009_rheumy_rag.sql` and the Edge Functions in `backend/supabase/functions/` (setup: `docs/rheumy-chatbot.md`). **Demo only**: answers draw on source documents that are not reviewed for patients, so this is an exception to rule §1 ("published content only") that Dr. Murphy and the team must approve before any patient use. Nothing the user types is stored.
 
 Base: `{SUPABASE_URL}/functions/v1`. Header: `apikey: <publishable or anon key>` (a legacy JWT anon key may also be sent as `Authorization: Bearer`). Browsers must be on an origin listed in the `RHEUMY_ALLOWED_ORIGINS` secret (unset = any).
 

@@ -1,7 +1,15 @@
 # Content Pipeline, Credibility Checks & Rubric B (v7)
 
-Owner: **Lyra (Data Lead)** · Backend contract: Vanshika · Review: Dr. Murphy (Rubric B) · v7: Oct 25, 2026 · Status: **draft for Week 9**
-Companion: `content-json-schema.md` (Data → Backend contract), `backend-architecture.md` (v5), `lyra-content-guide.md` (v3)
+Owner: **Lyra (Data Lead)** · Backend contract: Vanshika · Review: Dr. Murphy (Rubric B) · v7: Oct 25, 2026 · Status: **original design, kept for reference**
+Companion: `content-json-schema.md` (Data → Backend contract)
+
+> **Design record, not a description of today's pipeline.** For what runs now, see [psa-lesson-pipeline.md](psa-lesson-pipeline.md). As of December 10, 2026:
+>
+> - The 24 lessons were drafted with an AI assistant and carry source records, **not** a quote for every claim. The citation, claim-support and number checks in section 3 have not been run on them.
+> - They are `checked` under the lighter traceability gate in [content-json-schema.md](content-json-schema.md).
+> - Dr. Murphy has scored all 24 with Rubric B (section 4), and they are published.
+> - Quizzes are written from the finished lessons and do not need clinical review (team decision); the `checked` ones are published.
+> - The review sheet is made by `backend/scripts/review_import.py`, with an HTML version from `make_review_page.py`.
 
 ## What changed from v6 (Week 9 plan, Oct 25)
 1. **The LLM writes the lessons.** It no longer just simplifies hand-written text: it drafts lesson titles, pages, takeaways and quizzes from Dr. Murphy's approved materials.
