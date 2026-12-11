@@ -22,11 +22,11 @@ The real settings files (`.env`, `.env.local`) are **never in git**, so each per
    ```
 2. Open `frontend/.env.local` and set:
    ```
-   EXPO_PUBLIC_CONTENT_SOURCE=preview
+   EXPO_PUBLIC_CONTENT_SOURCE=supabase
    EXPO_PUBLIC_SUPABASE_URL=https://alpetpnxseatkdudqpue.supabase.co
-   EXPO_PUBLIC_SUPABASE_ANON_KEY=<publishable key: ask in the team channel>
+   EXPO_PUBLIC_SUPABASE_ANON_KEY=<publishable key: Supabase dashboard → Project Settings → API Keys>
    ```
-   - `preview` shows all 24 lessons with quizzes and videos (team use only). `supabase` shows the live, published lessons. `mock` shows two sample lessons with a working quiz.
+   - `supabase` shows the live, published lessons. `preview` shows the content files in this repository, published or not (team use only). `mock`, the default, shows two sample lessons.
    - The publishable key starts with `sb_publishable_`. It is public by design (it ships inside every app build), so it's fine to share in the team channel. **Never** put a key starting with `sb_secret_` here.
 3. Start the app:
    ```bash
