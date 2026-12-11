@@ -1,4 +1,3 @@
-// First launch: what the app is, and whether to include the optional quizzes.
 import { router } from 'expo-router';
 import { StyleSheet, Text } from 'react-native';
 

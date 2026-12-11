@@ -1,6 +1,3 @@
-// ContentService over the REST API in backend/docs/api-contract.md.
-// The transport is either real HTTP (httpTransport.ts) or the backend's
-// sample responses (mockTransport.ts); status handling is the same for both.
 import { ContentError, type ContentService } from './ContentService';
 import {
   toLearningPath,
@@ -17,7 +14,6 @@ import {
 
 export interface ApiRequest {
   method: 'GET' | 'POST';
-  /** Relative to /rest/v1, e.g. `v_topics` or `rpc/get_learning_path`. */
   path: string;
   query?: Record<string, string>;
   body?: unknown;
@@ -28,7 +24,6 @@ export interface ApiResponse {
   body: unknown;
 }
 
-/** Resolves with any HTTP response; rejects only when there is no response (offline, timeout). */
 export type Transport = (request: ApiRequest) => Promise<ApiResponse>;
 
 function errorFor(status: number, path: string): ContentError {

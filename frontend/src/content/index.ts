@@ -1,4 +1,3 @@
-// Picks the content source from EXPO_PUBLIC_CONTENT_SOURCE (see .env.example).
 import { createApiService, type Transport } from './api';
 import { ContentError, type ContentService } from './ContentService';
 import { createHttpTransport } from './httpTransport';

@@ -1,6 +1,4 @@
-// Knowledge check for a topic: intro -> question -> answer review, repeated.
-// Questions are the v_quiz_items of every lesson in the topic. Answers stay
-// on this screen; nothing is stored or sent (no study tables until Phase 3).
+// Answers stay on this screen; nothing is stored or sent.
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Text, View } from 'react-native';
@@ -54,7 +52,6 @@ interface QuizProps {
 function Quiz({ items, topicId, topicName, onDone }: QuizProps) {
   const [phase, setPhase] = useState<Phase>({ name: 'intro' });
   const [selected, setSelected] = useState<number>();
-  // Questions answered correctly on the first try, for the private score.
   const [firstTry, setFirstTry] = useState<Record<string, boolean>>({});
 
   const total = items.length;

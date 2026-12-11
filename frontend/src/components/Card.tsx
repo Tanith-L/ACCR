@@ -5,7 +5,6 @@ import { colors, radius, shadows, spacing, type } from '@/theme';
 
 import { Icon, type IconName } from './Icon';
 
-/** White card with a hairline border. Pass onPress to make the whole card tappable. */
 export function Card({
   title,
   children,
@@ -38,10 +37,6 @@ export function Card({
   );
 }
 
-/**
- * Tinted note: "Key takeaway", "Quiz is optional", "Why this matters".
- * `alert` is the light card with a red border used for urgent guidance.
- */
 export function InfoCard({
   title,
   icon,

@@ -1,12 +1,6 @@
-// App-side content model. Mirrors the API in backend/docs/api-contract.md:
-// the endpoints return snake_case rows, and src/content/mappers.ts turns
-// them into these types. Screens only ever see these types.
-// Everything the API returns is published; drafts never reach the app.
-
 export interface Topic {
   id: string;
   name: string;
-  /** Icon names aren't agreed yet (project guide §11 #8); null until they are. */
   icon: string | null;
   sortOrder: number;
 }
@@ -27,13 +21,11 @@ export interface PathSubtopic {
 
 export interface LearningPath {
   subtopics: PathSubtopic[];
-  /** All lessons in reading order, flattened across subtopics. */
   lessonIds: string[];
 }
 
 export interface LessonPage {
   order: number;
-  /** Plain text or simple Markdown. */
   body: string;
 }
 
@@ -78,7 +70,6 @@ export interface ImageHotspot {
   bounds: { x: number; y: number; width: number; height: number };
 }
 
-/** A tappable topic image (api-contract §7). */
 export interface TopicImageMap {
   topicId: string;
   image: { id: string; path: string; altText: string; credit: string | null };
@@ -86,6 +77,5 @@ export interface TopicImageMap {
   imageHeight: number;
   /** Identifies the exact image, since coordinates only fit the file they were made for. */
   imageSha256: string;
-  /** Only hotspots whose lesson is published. */
   hotspots: ImageHotspot[];
 }

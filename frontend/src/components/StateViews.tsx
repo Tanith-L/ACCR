@@ -9,7 +9,6 @@ import { colors, spacing, type } from '@/theme';
 import { Bubble } from './Bubble';
 import { Button } from './Button';
 
-/** Keeps the screen's header (and so its back button) above a loading, error or empty state. */
 function Frame({ header, children }: { header?: ReactNode; children: ReactNode }) {
   const insets = useSafeAreaInsets();
   return (
@@ -59,7 +58,6 @@ export function EmptyState({ title, message, header }: { title: string; message?
   );
 }
 
-/** Loading -> error -> empty -> content, the same way on every screen. */
 export function AsyncContent<T>({
   state,
   header,
@@ -68,7 +66,6 @@ export function AsyncContent<T>({
   children,
 }: {
   state: AsyncState<T>;
-  /** The screen's <AppHeader />, also shown while loading and on errors. */
   header?: ReactNode;
   isEmpty?: (data: T) => boolean;
   empty?: { title: string; message?: string };

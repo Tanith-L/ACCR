@@ -1,9 +1,4 @@
-// Answers API requests from the Data pipeline's exports
-// (schema/content.schema.json), shaped like the backend views in
-// backend/supabase/migrations/0002_published_access.sql. This lets the team
-// read real lessons in the app before they are imported and published.
-// Unlike the real API it includes draft and checked lessons, which have not
-// been clinically reviewed: use this mode for team review only.
+// Includes draft and checked lessons that have not been clinically reviewed: team review only.
 // Metro needs static imports: add a line to EXPORTS for each new export file.
 import library from '../../../data/psa/chapter/psa-content.json';
 
@@ -11,7 +6,6 @@ import type { ApiRequest, Transport } from './api';
 import type { HotspotRow, LessonRow, PathSubtopicRow, QuizRow, TopicImageMapRow, TopicRow } from './mappers';
 import { eqValue, simulated, type MockOptions } from './mockTransport';
 
-/** The parts of an export the preview reads. */
 export interface ContentExport {
   run: { generated_at: string };
   topics: {
@@ -40,7 +34,6 @@ export const EXPORTS = [library] as ContentExport[];
 /** The path the importer gives an image in the media bucket (storage_path in import_content.py). */
 const storagePath = (m: { id: string; file: string }) => `${m.id}${m.file.slice(m.file.lastIndexOf('.')).toLowerCase()}`;
 
-/** Builds the API responses from a set of exports. */
 export function exportResponder(exports: ContentExport[]) {
   const lessons = new Map(exports.flatMap((e) => e.lessons.map((l) => [l.id, { lesson: l, run: e.run }] as const)));
   const media = new Map(exports.flatMap((e) => e.media.map((m) => [m.id, m] as const)));

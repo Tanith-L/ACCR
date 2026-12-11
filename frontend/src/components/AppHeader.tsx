@@ -6,7 +6,6 @@ import { colors, fonts, minTouch } from '@/theme';
 import { Icon } from './Icon';
 
 interface Props {
-  /** Label next to the back chevron, e.g. "Topics". Omit for no back button. */
   backLabel?: string;
   onBack?: () => void;
   title?: string;
@@ -15,7 +14,6 @@ interface Props {
 // Opened from a link there may be nothing to go back to, so fall back to Home.
 const goBack = () => (router.canGoBack() ? router.back() : router.replace('/'));
 
-/** "‹ Topics      Topic" row from the Figma screens. */
 export function AppHeader({ backLabel, onBack = goBack, title }: Props) {
   return (
     <View style={styles.row}>

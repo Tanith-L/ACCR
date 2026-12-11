@@ -1,4 +1,3 @@
-// Topic: its body map when it has one, its lessons in reading order, and the optional quiz note.
 import { router, useLocalSearchParams } from 'expo-router';
 import { Text, View } from 'react-native';
 
@@ -18,11 +17,9 @@ import { useProgress } from '@/progress/ProgressContext';
 import { spacing, type } from '@/theme';
 import { plural } from '@/utils/format';
 
-/** The topic about working with the care team, which links to the Care Team tab. */
 const CARE_TEAM_TOPIC_ID = 'contact';
 
 export default function TopicScreen() {
-  // `name` comes from Home; the learning path endpoint doesn't return it.
   const { topicId, name } = useLocalSearchParams<{ topicId: string; name?: string }>();
   const { isCompleted } = useProgress();
   const { quizzesEnabled } = usePreferences();
@@ -93,7 +90,6 @@ export default function TopicScreen() {
                 After the lessons, you can take a short quiz or skip it and return to Topic Home.
               </InfoCard>
             ) : quizzesEnabled ? (
-              // Quizzes are switched on but this topic doesn't have one yet: say so rather than show nothing.
               <InfoCard title="Quiz coming soon">
                 The quiz for this topic isn’t ready yet. You can still read all the lessons.
               </InfoCard>

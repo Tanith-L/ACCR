@@ -1,6 +1,3 @@
-// Symptoms by body area: the supplied posters of a woman and a man, where both
-// the cards and the body parts on the figure open the matching lesson. The choice
-// of poster is only a view on this screen; it is never stored or sent.
 import { useState } from 'react';
 import { Image, Pressable, StyleSheet, Text, View, type ImageSourcePropType } from 'react-native';
 
@@ -12,7 +9,6 @@ import { Icon } from './Icon';
 import { ImageViewer } from './ImageViewer';
 import { MAN_POSTER, WOMAN_BODY_PARTS, WOMAN_SHA256, type PixelBox } from './posterRegions';
 
-/** A place on a poster, as fractions of its size. */
 type Box = { x: number; y: number; width: number; height: number };
 
 interface PosterLink {
@@ -45,7 +41,6 @@ const percentOf = (box: Box) => ({
   height: `${box.height * 100}%` as const,
 });
 
-/** Links for the body parts whose hotspot is in the map, so unpublished lessons stay out. */
 function bodyLinks(prefix: string, map: TopicImageMap, parts: Record<string, PixelBox[]>, width: number, height: number) {
   return map.hotspots.flatMap((h) =>
     (parts[h.id] ?? []).map((box, i) => ({

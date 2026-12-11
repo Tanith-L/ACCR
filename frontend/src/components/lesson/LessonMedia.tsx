@@ -9,10 +9,8 @@ import { resolveImage, type LessonVideoAsset } from '@/content/media';
 import { colors, radius, spacing, type } from '@/theme';
 
 const GAP = spacing.sm;
-/** Share of the row the video takes; the images share the rest. */
 const VIDEO_SHARE = 0.6;
 
-/** Width / height of an image: local assets know it, remote ones are measured once. */
 function useRatio(source: ImageSourcePropType): number {
   const resolved = typeof source === 'number' ? Image.resolveAssetSource(source) : source;
   const dims = Array.isArray(resolved) ? resolved[0] : resolved;
@@ -58,11 +56,6 @@ function Thumb({ image, source, height, extra }: { image: LessonImage; source: I
   );
 }
 
-/**
- * The lesson's video and its images side by side: the video on the left, the images
- * as thumbnails on the right, as tall as the video. Tapping either opens it large.
- * Up to two thumbnails are shown; the last one notes how many more there are.
- */
 export function LessonMedia({ video, images, title }: { video: LessonVideoAsset; images: LessonImage[]; title: string }) {
   const [width, setWidth] = useState(0);
   const [showCredits, setShowCredits] = useState(false);
@@ -99,7 +92,6 @@ export function LessonMedia({ video, images, title }: { video: LessonVideoAsset;
             ))}
         </View>
       </View>
-      {/* Credits stay visible but short; the full text is one tap away (and under each enlarged image). */}
       {credits.length ? (
         <Pressable
           onPress={() => setShowCredits(!showCredits)}

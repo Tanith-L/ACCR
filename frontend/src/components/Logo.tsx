@@ -2,7 +2,6 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { colors, fonts, radius, spacing, type } from '@/theme';
 
-/** The RHEUMNOTES© wordmark in small caps. `badge` sits on a colored tile (Welcome screen). */
 export function Logo({ variant = 'badge' }: { variant?: 'badge' | 'inline' }) {
   const badge = variant === 'badge';
   const color = badge ? colors.primaryText : colors.text;
@@ -16,7 +15,6 @@ export function Logo({ variant = 'badge' }: { variant?: 'badge' | 'inline' }) {
   return badge ? <View style={styles.badge}>{word}</View> : word;
 }
 
-/** "source: RHEUMNOTES©" under lessons and answer reviews. */
 export function SourceLine() {
   return (
     <View style={styles.source}>

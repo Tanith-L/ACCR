@@ -1,5 +1,3 @@
-// Lesson completion, stored on the device. There are no patient accounts yet;
-// when there are, replace the storage calls with a backend table and keep this API.
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 

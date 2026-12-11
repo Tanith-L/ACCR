@@ -13,7 +13,6 @@ interface Props {
   onPress: () => void;
 }
 
-/** Numbered lesson card on the topic screen; the number turns into a check when done. */
 export function LessonRow({ lesson, position, completed, onPress }: Props) {
   return (
     <Card

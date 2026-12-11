@@ -1,7 +1,4 @@
-// Rheumy chatbot client: talks to the rheumy-chat and rheumy-tts Supabase Edge
-// Functions (backend/docs/api-contract.md §9). Only the public (anon/publishable) key
-// is used here; the Groq and Azure keys live in the functions' secrets.
-// Conversations exist only in memory on the device; nothing is saved.
+// Only the public (anon/publishable) key is used here; the Groq and Azure keys live in the functions' secrets.
 
 export interface RheumyConfigOk {
   ok: true;
@@ -10,16 +7,12 @@ export interface RheumyConfigOk {
 }
 export interface RheumyConfigMissing {
   ok: false;
-  /** Names of the settings to add to frontend/.env.local (values are never shown). */
   missing: string[];
   problem?: string;
 }
 export type RheumyConfig = RheumyConfigOk | RheumyConfigMissing;
 
-/**
- * Checks the two settings Rheumy needs. Pure, so it can be tested; the app passes
- * the EXPO_PUBLIC_* values (Expo inlines them only when read by their full name).
- */
+/** Expo inlines EXPO_PUBLIC_* values only when read by their full name, so the app passes them in. */
 export function readRheumyConfig(url: string | undefined, key: string | undefined): RheumyConfig {
   const missing: string[] = [];
   const cleanUrl = url?.trim().replace(/\/+$/, '') ?? '';
@@ -70,7 +63,6 @@ export class RheumyError extends Error {
   }
 }
 
-/** The one narration voice, Ava (Azure Speech), the same voice as the lesson videos. */
 export const VOICE = { id: 'ava', label: 'Ava' } as const;
 
 /** Keys in the new format (sb_publishable_...) aren't JWTs and go only in the apikey header. */
@@ -128,10 +120,6 @@ export async function askRheumy(
   throw new RheumyError('server', message ?? 'Rheumy couldn’t answer just now. Please try again.');
 }
 
-/**
- * Answer text as it should be spoken: no citation marks or Markdown symbols, and each list
- * item ending like a sentence, so the voice pauses between items.
- */
 export function plainSpeech(text: string): string {
   return text
     .replace(/\[\d{1,2}\]/g, '')
@@ -146,7 +134,6 @@ export function plainSpeech(text: string): string {
     .trim();
 }
 
-/** An audio URL for the answer read aloud (rheumy-tts). The key in it is the public one. */
 export function speechUrl(text: string, config: RheumyConfig = rheumyConfig): string | null {
   if (!config.ok) return null;
   const spoken = plainSpeech(text).slice(0, 1500);

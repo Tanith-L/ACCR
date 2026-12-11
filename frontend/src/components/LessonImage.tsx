@@ -7,7 +7,6 @@ import { colors, radius, spacing, type } from '@/theme';
 
 import { ImageModal, ImageViewer } from './ImageViewer';
 
-/** Image with alt text and credit; tap it (or Enlarge image) to open it large. A placeholder box when it can't be loaded. */
 export function LessonImage({ image }: { image: LessonImageData }) {
   const source = resolveImage(image.path);
   const [failed, setFailed] = useState(false);
@@ -15,9 +14,8 @@ export function LessonImage({ image }: { image: LessonImageData }) {
   const [width, setWidth] = useState(0);
   const [remoteRatio, setRemoteRatio] = useState<number>();
 
-  // Posters vary a lot in shape. Local assets know their size up front;
-  // remote ones are measured once. The explicit height matters on web,
-  // where local assets otherwise keep their natural pixel height.
+  // The explicit height matters on web, where local assets otherwise keep
+  // their natural pixel height.
   const resolved = source && typeof source === 'number' ? Image.resolveAssetSource(source) : source;
   const dims = Array.isArray(resolved) ? resolved[0] : resolved;
   const knownRatio = dims?.width && dims?.height ? dims.width / dims.height : undefined;
@@ -61,7 +59,6 @@ export function LessonImage({ image }: { image: LessonImageData }) {
 
 const styles = StyleSheet.create({
   figure: { gap: spacing.sm },
-  // Soft framed panel, tighter on the sides so posters stay readable.
   panel: { padding: spacing.md, borderRadius: radius.lg, backgroundColor: colors.imagePanel },
   image: { width: '100%', aspectRatio: 4 / 3, borderRadius: radius.sm },
   placeholder: { alignItems: 'center', justifyContent: 'center', padding: spacing.lg },

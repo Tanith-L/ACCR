@@ -1,7 +1,3 @@
-// The floating Rheumy button, shown over every screen (bottom right, just above the tab
-// bar) so help is one tap away anywhere in the app. It opens the chat as a sheet; closing
-// the sheet keeps the conversation. Hidden on the one-time welcome screen and while the
-// chat is open.
 import { router, usePathname } from 'expo-router';
 import { Image, Modal, Platform, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -26,7 +22,6 @@ export function RheumyLauncher() {
   };
 
   const hidden = pathname === '/welcome';
-  // Above the tab bar when there is one, otherwise above the home indicator.
   const bottom = (tabBarHeight > 0 ? tabBarHeight : insets.bottom) + spacing.md;
 
   return (

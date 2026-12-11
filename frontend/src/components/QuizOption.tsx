@@ -2,7 +2,6 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { colors, spacing, radius, type } from '@/theme';
 
-/** Radio-style answer card on the quiz question screen. */
 export function QuizOption({ label, selected, onPress }: { label: string; selected: boolean; onPress: () => void }) {
   return (
     <Pressable

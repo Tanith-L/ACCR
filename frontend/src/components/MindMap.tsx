@@ -1,8 +1,3 @@
-// The PsA knowledge map as a lively radial mind map on one screen. Each branch has its
-// own color and picture nodes with a progress ring. Tap a branch to bring it to the
-// center, with its parts popping out along curved branches; tap an end point to open
-// that lesson; tap the middle or the top to go back a level. All motion stops when the
-// system's reduce-motion setting is on.
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Animated, Easing, Pressable, StyleSheet, Text, View } from 'react-native';
@@ -29,10 +24,6 @@ const COMPACT_BELOW = 92;
 
 const place = ({ x, y, width, height }: Box) => ({ left: x, top: y, width, height });
 
-/**
- * A node's round picture size and where its center sits, leaving room for its label.
- * Nodes well above the middle put the label on top, so their branch doesn't cross it.
- */
 function bubbleFor(box: Box, middle: Box, labelLines: number) {
   const compact = box.height < COMPACT_BELOW;
   const room = box.height - (compact ? LABEL_LINE_COMPACT : LABEL_LINE) * labelLines - spacing.xs;
@@ -47,7 +38,6 @@ function bubbleFor(box: Box, middle: Box, labelLines: number) {
   };
 }
 
-/** Pops in after a delay, and dips and rebounds when pressed. */
 function PopNode({
   box,
   delay,
@@ -112,7 +102,6 @@ function PopNode({
   );
 }
 
-/** A round picture with a progress ring, plus a small badge for what a tap does. */
 function Bubble({
   id,
   size,
@@ -159,7 +148,6 @@ function Bubble({
   );
 }
 
-/** Soft rings behind the middle of the map that slowly breathe. */
 function Halo({ cx, cy, size, color }: { cx: number; cy: number; size: number; color: string }) {
   const reducedMotion = useReducedMotion();
   const [breath] = useState(() => new Animated.Value(0));
@@ -206,7 +194,6 @@ function Halo({ cx, cy, size, color }: { cx: number; cy: number; size: number; c
 
 interface Props {
   root: KnowledgeNode;
-  /** Open nodes from the root down, not including the root. */
   openPath: string[];
   onChangePath: (path: string[]) => void;
   isCompleted: (lessonId: string) => boolean;
@@ -235,13 +222,11 @@ export function MindMap({ root, openPath, onChangePath, isCompleted, countComple
   const currentPath = trail.slice(1).map((n) => n.id);
   const goUp = () => onChangePath(currentPath.slice(0, -1));
 
-  // Everything under a top-level branch shares its color; at the root each node has its own.
   const inherited = trail[1] ? (BRANCH_COLORS[trail[1].id] ?? DEFAULT_BRANCH_COLOR) : null;
   const paletteOf = (node: KnowledgeNode) => inherited ?? BRANCH_COLORS[node.id] ?? DEFAULT_BRANCH_COLOR;
   const middleColor = inherited?.strong ?? colors.primary;
   const midX = middle.x + middle.width / 2;
   const midY = middle.y + middle.height / 2;
-  // Every node in a ring is sized for its longest label, so the ring looks even.
   const ringBox = layout.ring[0];
   const labelLines = ringBox
     ? Math.min(

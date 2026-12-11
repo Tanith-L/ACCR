@@ -1,16 +1,10 @@
-// The PsA knowledge map: how the condition fits together, rather than a list of
-// topics. The branches follow Dr. Murphy's handwritten mind map and One-Pager
-// (data/psa/originals/mindmap.jpeg, PsA One-Pager Intro.jpeg); "What PsA is" is added
-// as the starting point. Labels use the lessons' plain wording. Brand names, doses,
-// scoring cutoffs and CASPAR points from those sources stay out on purpose.
-// `evidence` is never shown: it is the wording in the lesson that backs the node, and
-// a test fails if it stops being there. Only published lessons reach the map.
+// Brand names, doses, scoring cutoffs and CASPAR points stay out on purpose.
+// `evidence` is never shown: it is the lesson wording that backs the node, and a test checks it.
 // TODO(data): move this into the pipeline's map tables (backend-architecture.md).
 import type { CourseTopic } from './course';
 
 interface LessonLink {
   id: string;
-  /** The lesson page to open on; the first when omitted. */
   page?: number;
   evidence: string;
 }
@@ -117,14 +111,11 @@ export const KNOWLEDGE_MAP: KnowledgeNodeSource = {
 export interface KnowledgeNode {
   id: string;
   label: string;
-  /** Set on end points, which open a lesson. */
   lesson: { id: string; page?: number; topicId: string; topicName: string } | null;
   children: KnowledgeNode[];
-  /** Every lesson under this node, once each, for its progress. */
   lessonIds: string[];
 }
 
-/** The map for what is published: a branch with nothing left under it disappears. */
 export function buildKnowledgeMap(course: CourseTopic[], source: KnowledgeNodeSource = KNOWLEDGE_MAP): KnowledgeNode | null {
   const topicOf = new Map(course.flatMap(({ topic, path }) => path.lessonIds.map((id) => [id, topic] as const)));
 

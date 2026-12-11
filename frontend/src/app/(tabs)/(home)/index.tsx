@@ -1,4 +1,3 @@
-// Home: a friendly welcome, overall progress, the knowledge map and the topics.
 import { router } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 
@@ -14,7 +13,6 @@ import { useAsync } from '@/hooks/useAsync';
 import { useProgress } from '@/progress/ProgressContext';
 import { colors, fonts, radius, spacing, type } from '@/theme';
 
-/** Encouraging, never a score to worry about. */
 function encouragement(done: number, total: number): string {
   if (done === 0) return 'Start with any topic, whenever you feel ready.';
   if (done === total) return 'You finished every lesson. You can come back anytime.';

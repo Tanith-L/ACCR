@@ -1,5 +1,3 @@
-// snake_case rows from the API (backend/docs/api-contract.md §3) -> app types.
-// Lists are sorted by sort_order / order here, never by arrival order.
 import type { ImageHotspot, LearningPath, Lesson, PathSubtopic, QuizItem, Topic, TopicImageMap } from './types';
 
 export interface TopicRow {

@@ -1,5 +1,3 @@
-// Answers API requests from backend/fixtures/mock_responses, the backend's
-// sample responses for the contract, so the app runs with no backend.
 // Metro needs static imports: add a line to RESPONSES when the backend adds a fixture.
 import error400 from '../../../backend/fixtures/mock_responses/error_400.json';
 import error401 from '../../../backend/fixtures/mock_responses/error_401.json';
@@ -21,7 +19,6 @@ const RESPONSES: Record<string, unknown> = {
   'quiz_psa-dx-02.json': quizDx02,
 };
 
-/** Which error to simulate on every request (EXPO_PUBLIC_MOCK_FAIL). */
 export type MockFailure = 'network' | '400' | '401';
 
 export interface MockOptions {
@@ -31,11 +28,6 @@ export interface MockOptions {
 
 export const eqValue = (request: ApiRequest, key: string) => request.query?.[key]?.replace(/^eq\./, '');
 
-/**
- * Wraps an offline answer function with the simulated latency and failures
- * (EXPO_PUBLIC_MOCK_DELAY_MS / EXPO_PUBLIC_MOCK_FAIL). `answer` returns the
- * 200 body, or undefined for a request the contract doesn't allow (answered 400).
- */
 export function simulated(answer: (request: ApiRequest) => unknown, { delayMs = 0, fail }: MockOptions = {}): Transport {
   return async (request) => {
     if (delayMs) await new Promise((r) => setTimeout(r, delayMs));
@@ -46,7 +38,6 @@ export function simulated(answer: (request: ApiRequest) => unknown, { delayMs = 
   };
 }
 
-/** Fixture name for a request, or null for one the contract doesn't allow. */
 function fixtureFor(request: ApiRequest): string | null {
   switch (request.path) {
     case 'v_topics':

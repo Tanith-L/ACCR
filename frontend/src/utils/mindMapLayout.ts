@@ -1,7 +1,4 @@
-// Positions for the radial mind map. Nodes sit on an ellipse around a center,
-// clockwise from the top, in rows that divide the height evenly, so even a dozen
-// labels fit a phone without overlapping or scrolling. Opening a branch moves it
-// to the center with its parts around it, and the level above moves to the top.
+// Nodes sit on an ellipse around a center, clockwise from the top.
 
 export interface Box {
   x: number;
@@ -12,9 +9,7 @@ export interface Box {
 
 export interface MindMapLayout {
   hub: Box;
-  /** The open branch in the center, or null when the hub is in the center. */
   center: Box | null;
-  /** The nodes around the center. */
   ring: Box[];
 }
 
@@ -35,7 +30,6 @@ function ring(count: number, width: number, top: number, bottom: number, middle:
   const rx = width / 2 - nodeWidth / 2;
   const ry = (bottom - top) / 2;
   const cy = top + ry;
-  // Both sides use the fuller side's height, so all the nodes in a ring match.
   const height = Math.min((bottom - top) / Math.ceil(count / 2) - ROW_GAP, MAX_NODE_HEIGHT);
 
   const column = (rows: number, side: 1 | -1) =>
@@ -75,7 +69,6 @@ export function layoutMindMap(count: number, branchOpen: boolean, width: number,
   };
 }
 
-/** Roughly how many lines a label wraps to, so a ring can give spare room to its pictures. */
 export function estimateLines(label: string, width: number, fontSize: number): number {
   const perLine = Math.floor(width / (fontSize * 0.5));
   let lines = 1;

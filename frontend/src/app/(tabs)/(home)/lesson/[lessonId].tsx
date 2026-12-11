@@ -1,9 +1,3 @@
-// Lesson: one continuous reading flow (api-contract §3.3 data, shown top to bottom):
-// title and what the lesson holds, the video (side by side with the lesson's images when it
-// has any), the pages' text as one continuous text, the key takeaways, then completing and
-// moving on. Without a video, images follow their page's text. Tapping media opens it large.
-// The content keeps text, images (tagged by page) and the lesson video separate, so
-// images follow their page's text and the whole-lesson video comes first.
 import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 import { StyleSheet, View, type LayoutChangeEvent, type NativeScrollEvent, type NativeSyntheticEvent, type ScrollViewInstance } from 'react-native';
@@ -31,12 +25,9 @@ import { spacing } from '@/theme';
 
 type Params = {
   lessonId: string;
-  /** From the topic screen; v_lessons doesn't return the topic. */
   topicId?: string;
   topicName?: string;
-  /** Label for the back button: "Topic", "Lesson 1", "Quiz", "Map". */
   back?: string;
-  /** The page (`LessonPage.order`) to open at, from the knowledge map. */
   page?: string;
 };
 
@@ -52,14 +43,12 @@ export default function LessonScreen() {
   const state = useAsync(async () => {
     const [lesson, path] = await Promise.all([
       contentService.getLesson(lessonId),
-      // The path is only for "Lesson 1 of 2" and "Up next"; the lesson still shows if it fails.
       topicId ? contentService.getLearningPath(topicId).catch(() => null) : null,
     ]);
     const info: PathInfo = {
       lessonIds: path?.lessonIds ?? [],
       titles: Object.fromEntries((path?.subtopics ?? []).flatMap((s) => s.lessons.map((l) => [l.id, l.title]))),
     };
-    // Asked only on a topic's last lesson, where the quiz follows.
     const quizNext = quizzesEnabled && info.lessonIds.at(-1) === lessonId && (await hasQuiz(contentService, info.lessonIds));
     return { lesson, path: info, quizNext };
   }, `${lessonId}/${topicId}/${quizzesEnabled}`);
@@ -120,14 +109,11 @@ function LessonView({ lesson, path, quizNext, params, positionLabel, backLabel, 
   const [scrollY, setScrollY] = useState(0);
   const sectionY = useRef<Record<number, number>>({});
   const sectionsTop = useRef<number | null>(null);
-  // Open at the knowledge map's page, else where the patient stopped reading, else the top.
   const pendingPage = useRef(params.page ? Number(params.page) : null);
   const pendingY = useRef(params.page ? 0 : readingPosition.get(positionKey));
 
   const video = resolveVideo(lesson.id, lesson.version);
-  // Images whose file is missing are left out rather than shown as empty boxes.
   const images = lesson.images.filter((im) => resolveImage(im.path) !== null);
-  // With a video, the images sit beside it at the top; without one, after their page's text.
   const mediaRow = !!video && images.length > 0;
   const finished = isCompleted(lesson.id);
   const index = path.lessonIds.indexOf(lesson.id);
@@ -194,7 +180,6 @@ function LessonView({ lesson, path, quizNext, params, positionLabel, backLabel, 
       ? { kind: 'quiz', onPress: () => router.push({ pathname: '/quiz/[topicId]', params: { topicId, topicName } }) }
       : { kind: 'topic', onPress: toTopic };
 
-  // iOS-style: the header shows the lesson's place until the big title scrolls away, then the title.
   const header = (
     <View style={styles.header}>
       <AppHeader backLabel={backLabel} title={scrollY > titleBottom ? lesson.title : positionLabel} />
@@ -245,6 +230,5 @@ function LessonView({ lesson, path, quizNext, params, positionLabel, backLabel, 
 
 const styles = StyleSheet.create({
   header: { gap: spacing.xs, paddingBottom: spacing.xs },
-  // Same spacing as between paragraphs, so the pages read as one text.
   sections: { gap: spacing.md },
 });

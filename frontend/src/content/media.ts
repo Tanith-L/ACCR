@@ -1,8 +1,4 @@
-// Lesson images. In Supabase mode they load from the public `media` bucket
-// (api-contract.md §3.5). In mock and preview mode they are bundled from
-// backend/fixtures and the pipeline's data/psa/chapter/media, keyed by the path
-// the API would return. Metro needs static require() calls, so add a line when
-// an image is added.
+// Metro needs static require() calls, so add a line when an image is added.
 import type { ImageSourcePropType } from 'react-native';
 
 import { contentSource, supabaseUrl } from './index';
@@ -46,21 +42,14 @@ export function storageUrl(baseUrl: string, path: string): string {
   return `${baseUrl}/storage/v1/object/public/media/${path.split('/').map(encodeURIComponent).join('/')}`;
 }
 
-/** Returns null when the image can't be resolved; callers show a placeholder. */
 export function resolveImage(path: string): ImageSourcePropType | null {
   if (contentSource !== 'supabase') return LOCAL_MEDIA[path] ?? null;
   return supabaseUrl ? { uri: storageUrl(supabaseUrl, path) } : null;
 }
 
-/**
- * Lesson videos (whiteboard animation with narration and embedded captions),
- * made by pipeline/lesson_video and saved next to each chapter's lessons.
- * Each has a cover (`<id>-cover.jpg`, a frame of its title scene). They aren't in the API yet, so every
- * mode (mock, preview and Supabase) plays the copies bundled in the app; `minutes` is rounded from the video's length.
- */
+/** Videos aren't in the API yet, so every mode plays the copies bundled in the app. */
 export interface LessonVideoAsset {
   source: number;
-  /** The title frame, shown until the patient presses play. */
   cover: ImageSourcePropType;
   minutes: number;
 }
@@ -194,7 +183,6 @@ export const LOCAL_VIDEOS: Record<string, LessonVideoAsset> = {
  */
 export const VIDEO_LESSON_VERSION = 1;
 
-/** The lesson's bundled video, or null when there is none for this lesson version. */
 export function resolveVideo(lessonId: string, lessonVersion: number): LessonVideoAsset | null {
   if (lessonVersion !== VIDEO_LESSON_VERSION) return null;
   return LOCAL_VIDEOS[lessonId] ?? null;

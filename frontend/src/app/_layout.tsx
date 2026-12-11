@@ -33,7 +33,6 @@ export default function RootLayout() {
               <Stack.Screen name="(tabs)" />
               <Stack.Screen name="welcome" options={{ gestureEnabled: false }} />
             </Stack>
-            {/* The floating Rheumy button, over every screen. */}
             <RheumyLauncher />
           </RheumyProvider>
         </ToastProvider>

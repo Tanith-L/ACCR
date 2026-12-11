@@ -22,10 +22,7 @@ const NEXT: Record<UpNext['kind'], { eyebrow: string; icon: IconName }> = {
   topic: { eyebrow: 'Last lesson in this topic', icon: 'list' },
 };
 
-/**
- * End of the lesson: marking it complete and moving on are separate actions.
- * Completion is only ever recorded by pressing the button, never by scrolling.
- */
+/** Completion is only ever recorded by pressing the button, never by scrolling. */
 export function LessonActions({ finished, onComplete, onUndo, upNext }: Props) {
   const next = NEXT[upNext.kind];
   const title = upNext.kind === 'lesson' ? upNext.title : upNext.kind === 'quiz' ? 'Take the knowledge check' : 'Back to the topic';

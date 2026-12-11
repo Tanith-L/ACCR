@@ -6,7 +6,6 @@ import { colors } from '@/theme';
 
 import { Icon, type IconName } from './Icon';
 
-/** Large round badge at the top of the quiz and state screens. Pops in gently unless motion is reduced. */
 export function Bubble({
   icon,
   tone = 'soft',

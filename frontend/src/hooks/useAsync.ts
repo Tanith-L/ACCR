@@ -13,9 +13,7 @@ interface Result<T> {
   error?: unknown;
 }
 
-/** Runs `load` whenever `key` changes (e.g. the topic id). Each result is
- *  tagged with the request that produced it, so a stale response never shows
- *  up as current data. */
+/** Results are tagged with their request, so a stale response never shows as current data. */
 export function useAsync<T>(load: () => Promise<T>, key: string): AsyncState<T> {
   const [attempt, setAttempt] = useState(0);
   const request = `${key}#${attempt}`;

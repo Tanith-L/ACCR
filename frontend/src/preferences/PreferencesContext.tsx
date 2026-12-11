@@ -1,5 +1,3 @@
-// App preferences stored on the device: whether the welcome screen has been
-// seen, and whether optional quizzes are shown. No account or PHI is involved.
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 
@@ -12,7 +10,6 @@ interface Stored {
 
 interface PreferencesValue extends Stored {
   ready: boolean;
-  /** Called from the welcome screen with the patient's quiz choice. */
   completeOnboarding: (quizzesEnabled: boolean) => void;
   setQuizzesEnabled: (enabled: boolean) => void;
 }

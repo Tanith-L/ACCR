@@ -1,8 +1,4 @@
-// The Rheumy chat sheet: answers from the RheumNotes lessons and their source documents
-// (rheumy-chat Edge Function), citations that open the lesson, and answers read aloud
-// (rheumy-tts, Azure voice Ava, the same voice as the lesson videos). Opened from the floating button on every
-// screen (RheumyLauncher). Demo only: its answers are not clinically reviewed, nothing
-// is saved, and people are asked not to type personal details. See docs/rheumy-chatbot.md.
+// Demo only: answers are not clinically reviewed and nothing is saved. See docs/rheumy-chatbot.md.
 import { setAudioModeAsync, useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
 import { useEffect, useRef, useState } from 'react';
 import {
@@ -83,7 +79,6 @@ export function RheumyChat({ onClose, onOpenLesson }: { onClose: () => void; onO
     setAudioModeAsync({ playsInSilentMode: true }).catch(() => {});
   }, []);
 
-  // When the answer has been read to the end, show "Listen" again.
   useEffect(() => {
     const sub = player.addListener('playbackStatusUpdate', (s) => {
       if (s.didJustFinish) setSpeaking(null);

@@ -1,6 +1,3 @@
-// The Rheumy conversation, shared by the floating button and the chat sheet. It lives in
-// memory only: closing the sheet keeps it, closing the app (or "Clear chat") ends it.
-// Nothing is written to the device.
 import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from 'react';
 
 import { askRheumy, RheumyError, type ChatTurn, type RheumyAnswer } from './client';
@@ -20,7 +17,6 @@ interface RheumyState {
   busy: boolean;
   send: (text: string) => void;
   clear: () => void;
-  /** Height of the tab bar on screen (0 when there is none), so the button sits above it. */
   tabBarHeight: number;
   setTabBarHeight: (height: number) => void;
 }

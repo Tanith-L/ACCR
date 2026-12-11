@@ -1,6 +1,4 @@
-// Mock mode imports the backend's sample API responses and test image
-// (../backend/fixtures), and preview mode the Data pipeline's exports
-// (../data/psa), so Metro must watch those folders.
+// Mock and preview modes import files from these folders, so Metro must watch them.
 const path = require('path');
 const { getDefaultConfig } = require('expo/metro-config');
 
@@ -10,9 +8,8 @@ config.watchFolders = [
   path.resolve(__dirname, '../backend/fixtures'),
   path.resolve(__dirname, '../data/psa'),
 ];
-// Files outside frontend/ (the fixture image needs react-native's asset registry)
-// must resolve packages from this app's node_modules. Without this the iOS and
-// Android bundles fail; web happened to work.
+// Files outside frontend/ must resolve packages from this app's node_modules,
+// or the iOS and Android bundles fail.
 config.resolver.nodeModulesPaths = [path.resolve(__dirname, 'node_modules')];
 
 module.exports = config;

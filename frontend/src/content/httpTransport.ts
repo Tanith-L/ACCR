@@ -1,5 +1,3 @@
-// Real Supabase/PostgREST requests with plain fetch and the anon key.
-// RLS on the server guarantees only published content comes back.
 import { ContentError } from './ContentService';
 import type { Transport } from './api';
 

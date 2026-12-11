@@ -7,7 +7,6 @@ import { fonts, spacing, type } from '@/theme';
 
 import { InfoCard } from './Card';
 
-/** The notice's first paragraph, also shown on its own in About. */
 export const GENERAL_INFORMATION_NOTICE =
   'This app provides general health information only. It does not replace your doctor, does not create a doctor-patient relationship, and is not monitored by a healthcare provider.';
 

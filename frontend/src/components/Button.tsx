@@ -5,7 +5,6 @@ import { colors, fonts, radius, spacing } from '@/theme';
 interface Props {
   label: string;
   onPress: () => void;
-  /** primary: filled. outline: light with a colored border. link: colored text only. */
   variant?: 'primary' | 'outline' | 'link';
   disabled?: boolean;
   accessibilityHint?: string;

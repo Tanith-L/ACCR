@@ -1,6 +1,3 @@
-// A large "Enlarge image" button and a full-screen view, for posters whose small
-// print is hard to read in the page. Pinching zooms on iOS, but is never required.
-// ImageModal is the full-screen view on its own, for thumbnails that open it when tapped.
 import { useState } from 'react';
 import { Image, Modal, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions, type ImageSourcePropType } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -14,7 +11,6 @@ interface ModalProps {
   source: ImageSourcePropType;
   altText: string;
   ratio: number;
-  /** Shown under the image, e.g. the figure's citation. */
   credit?: string | null;
   open: boolean;
   onClose: () => void;
@@ -23,7 +19,6 @@ interface ModalProps {
 export function ImageModal({ source, altText, ratio, credit, open, onClose }: ModalProps) {
   const { width, height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
-  // Fit the whole image on screen, leaving room for the caption and the Close button.
   const maxH = height - insets.top - insets.bottom - 200;
   const w = Math.min(width, maxH * ratio);
   return (

@@ -3,7 +3,6 @@ import { StyleSheet, Text, View } from 'react-native';
 import { InfoCard } from '@/components/Card';
 import { colors, spacing, type } from '@/theme';
 
-/** The lesson's own key takeaways (from the content), as a recap after the text. */
 export function KeyTakeaways({ items }: { items: string[] }) {
   if (items.length === 0) return null;
   return (

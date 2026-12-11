@@ -1,6 +1,4 @@
-// Minimal renderer for lesson pages: paragraphs, "- " / "1. " lists, **bold**.
-// The contract allows "plain text or simple Markdown" per page. Swap for a
-// library if lessons ever need headings, links or tables.
+// Minimal renderer: paragraphs, "- " / "1. " lists, **bold**.
 import { Fragment } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 

@@ -1,6 +1,3 @@
-// How the knowledge map looks: a color family for each top-level branch, inherited by
-// everything under it, and a picture icon for each node. Kept apart from the content
-// in content/knowledgeMap.ts. A test checks every node has an icon that exists.
 import type MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import type { ComponentProps } from 'react';
 
@@ -71,7 +68,6 @@ export const NODE_ICONS: Record<string, MapIconName> = {
   'track-record': 'notebook-outline',
 };
 
-/** A tapered, gently curved branch from one point to another, as a filled shape. */
 export function branchPath(x1: number, y1: number, x2: number, y2: number, bend: 1 | -1, startWidth = 7, endWidth = 2.5): string {
   const dx = x2 - x1;
   const dy = y2 - y1;

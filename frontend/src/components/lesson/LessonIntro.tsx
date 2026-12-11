@@ -9,7 +9,6 @@ interface Props {
   estMinutes: number;
   videoMinutes?: number;
   finished: boolean;
-  /** Reports where the title ends, so the header can show it once it scrolls away. */
   onTitleLayout?: (bottom: number) => void;
 }
 
@@ -22,7 +21,6 @@ function Meta({ icon, label }: { icon: IconName; label: string }) {
   );
 }
 
-/** Topic, lesson title and what the lesson holds. No summary text is invented here. */
 export function LessonIntro({ title, topicName, estMinutes, videoMinutes, finished, onTitleLayout }: Props) {
   const onLayout = (e: LayoutChangeEvent) => onTitleLayout?.(e.nativeEvent.layout.y + e.nativeEvent.layout.height);
   return (

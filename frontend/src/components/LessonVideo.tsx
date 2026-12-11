@@ -12,19 +12,10 @@ import { Icon } from './Icon';
 interface Props {
   video: LessonVideoAsset;
   title: string;
-  /** In the media row next to images: no label above, a smaller Play button. */
   compact?: boolean;
 }
 
-/**
- * The lesson's whiteboard video. In the page it shows its cover (the title frame);
- * tapping it opens a large player that starts playing, with the usual controls
- * (rotate the phone or use the player's full-screen button for bigger still).
- * Closing pauses it. It never autoplays on its own.
- * Subtitles are drawn into the video picture itself, so they show on every platform and in
- * full screen with nothing to switch on. (The file's caption track is left off so they don't show twice.)
- * If the file can't load, the player says so and offers to try again.
- */
+/** Subtitles are drawn into the video picture, so the file's caption track is left off. */
 export function LessonVideo({ video, title, compact }: Props) {
   const [open, setOpen] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -34,8 +25,7 @@ export function LessonVideo({ video, title, compact }: Props) {
   });
   const { width, height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
-  // As wide as the screen, or as tall as the room left for it: the title bar and Close button
-  // (about 140 points).
+  // 140 points: the title bar and Close button.
   const playerW = Math.max(160, Math.min(width, (height - insets.top - insets.bottom - 140) * (16 / 9)));
 
   const playerH = (playerW * 9) / 16;
@@ -79,7 +69,6 @@ export function LessonVideo({ video, title, compact }: Props) {
 
       <Modal visible={open} animationType="fade" onRequestClose={close} supportedOrientations={['portrait', 'landscape']}>
         <View style={[styles.modalRoot, { paddingTop: insets.top + spacing.sm }]}>
-          {/* Title with a close button that is always on screen, whatever fits below. */}
           <View style={styles.topBar}>
             <Text style={styles.modalTitle} numberOfLines={2} accessibilityRole="header">
               {title}

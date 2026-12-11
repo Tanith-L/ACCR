@@ -1,7 +1,3 @@
-// Care Team tab: the After-Hours Notice and when to contact the care team.
-// Static guidance (not lesson content), so it lives in the app rather than the
-// database. Practice-neutral: a practice that enables messaging supplies its
-// own hours and response-time wording.
 import { router } from 'expo-router';
 import { Text } from 'react-native';
 
@@ -13,7 +9,6 @@ import { contentService } from '@/content';
 import { useAsync } from '@/hooks/useAsync';
 import { type } from '@/theme';
 
-/** The lessons on describing symptoms to the team, offered when that topic is published. */
 const LESSONS_TOPIC_ID = 'contact';
 
 export default function CareScreen() {

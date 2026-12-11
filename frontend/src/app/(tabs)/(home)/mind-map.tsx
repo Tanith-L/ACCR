@@ -1,4 +1,3 @@
-// Knowledge map: how PsA fits together, explored on one screen with no scrolling.
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';

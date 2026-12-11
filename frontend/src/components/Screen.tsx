@@ -14,17 +14,12 @@ import { colors, spacing } from '@/theme';
 
 interface Props {
   children: ReactNode;
-  /** An <AppHeader />, shown above the scrolling content. */
   header?: ReactNode;
-  /** Buttons that sit at the bottom of the screen when content is short, and after it when long. */
   actions?: ReactNode;
-  /** Pass for pull-to-refresh. */
   onRefresh?: () => void;
-  /** Scrolls back to the top whenever this changes (e.g. the lesson page). */
   scrollKey?: string | number;
   /** Screens outside the tab bar (Welcome) must clear the home indicator themselves. */
   standalone?: boolean;
-  /** For screens that track or restore their scroll position (the lesson). */
   onScroll?: (event: NativeSyntheticEvent<NativeScrollEvent>) => void;
   onContentSizeChange?: (width: number, height: number) => void;
   scrollRef?: RefObject<ScrollViewInstance | null>;
@@ -61,7 +56,6 @@ export function Screen({ children, header, actions, onRefresh, scrollKey, standa
         contentContainerStyle={[
           styles.content,
           { paddingTop: header ? spacing.md : spacing.xl },
-          // Extra room at the end so the last lines can scroll clear of the floating Rheumy button.
           { paddingBottom: (standalone ? insets.bottom : 0) + spacing.xl + RHEUMY_BUTTON_ROOM },
         ]}
         refreshControl={

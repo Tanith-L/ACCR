@@ -1,9 +1,5 @@
-// Where the body parts are on the figures in the two supplied posters, in each
-// poster's own pixels. The figures have no hotspots from the Data pipeline: their
-// dots are decorative and several of their lines point to the wrong place, so these
-// follow the anatomy instead. Each body part matches a hotspot of the topic's image
-// map by id, which supplies the lesson link and keeps unpublished lessons out. They
-// only fit the exact image they were measured on, hence the checksums.
+// Measured in each poster's own pixels, so they only fit the exact images below (hence the checksums).
+// Ids match the hotspots of the topic's image map.
 
 export type PixelBox = [x1: number, y1: number, x2: number, y2: number];
 
@@ -44,11 +40,7 @@ export const WOMAN_BODY_PARTS: Record<string, PixelBox[]> = {
   ],
 };
 
-/**
- * The man's poster (the GRAPPA domains poster the lessons also use). It isn't part
- * of the topic's image map, so its details live here and follow the export; a test
- * keeps them in step. It should become a second map from the pipeline.
- */
+/** Not in the topic's image map yet, so its details live here; a test keeps them in step with the export. */
 export const MAN_POSTER = {
   /** SHA-256 of data/psa/chapter/media/overview-grappa-domains.jpg. */
   sha256: 'b9a2917f7da29f60c824a2f44712218a5bfcf1ad722e5b71011f0764944f6137',
@@ -90,8 +82,7 @@ export const MAN_POSTER = {
       [582, 1480, 642, 1565],
     ],
   } as Record<string, PixelBox[]>,
-  // Links follow the lesson correspondence in data/psa/chapter/source-review.md. The
-  // Peripheral Arthritis card has no matching lesson, so it isn't a link.
+  // The Peripheral Arthritis card has no matching lesson, so it isn't a link.
   cards: [
     { hotspot: 'skin', label: 'Skin psoriasis', box: [35, 400, 370, 757] },
     { hotspot: 'hands', label: 'Nail psoriasis', box: [35, 825, 370, 1182] },

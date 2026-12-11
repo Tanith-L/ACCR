@@ -16,10 +16,8 @@ const TABS: Record<string, { label: string; icon: IconName }> = {
   settings: { label: 'Settings', icon: 'settings' },
 };
 
-/** Care Team · Home · Settings, with a soft pill behind the active tab. */
 export function TabBar({ state, navigateToTab }: TabBarProps) {
   const insets = useSafeAreaInsets();
-  // The floating Rheumy button sits just above the bar, so it needs the bar's height.
   const { setTabBarHeight } = useRheumy();
   useEffect(() => () => setTabBarHeight(0), [setTabBarHeight]);
   return (
@@ -34,7 +32,6 @@ export function TabBar({ state, navigateToTab }: TabBarProps) {
         const focused = state.index === index;
         const onPress = () => {
           if (!focused) navigateToTab(route.key);
-          // Tapping the active tab again goes back to its first screen.
           else if (router.canDismiss()) router.dismissAll();
         };
         const tint = focused ? colors.primary : colors.textMuted;

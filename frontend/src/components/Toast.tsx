@@ -1,5 +1,3 @@
-// A short, gentle message under the header, clear of the buttons, e.g. after finishing a lesson.
-// It is also announced to screen readers.
 import { createContext, useCallback, useContext, useRef, useState, type ReactNode } from 'react';
 import { AccessibilityInfo, Animated, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';

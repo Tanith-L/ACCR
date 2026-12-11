@@ -4,7 +4,6 @@ import { Animated, Easing, StyleSheet, View } from 'react-native';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { colors, radius } from '@/theme';
 
-/** Rounded bar that eases to its new value, or jumps there when motion is reduced. */
 export function ProgressBar({
   value,
   label,
@@ -14,7 +13,6 @@ export function ProgressBar({
   value: number;
   label: string;
   trackColor?: string;
-  /** Defaults to 10; the lesson's reading bar is thinner. */
   height?: number;
 }) {
   const ratio = Math.max(0, Math.min(1, value));
