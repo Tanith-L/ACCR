@@ -124,7 +124,7 @@ function LessonView({ lesson, path, quizNext, params, positionLabel, backLabel, 
   const pendingPage = useRef(params.page ? Number(params.page) : null);
   const pendingY = useRef(params.page ? 0 : readingPosition.get(positionKey));
 
-  const video = resolveVideo(lesson.id);
+  const video = resolveVideo(lesson.id, lesson.version);
   // Images whose file is missing are left out rather than shown as empty boxes.
   const images = lesson.images.filter((im) => resolveImage(im.path) !== null);
   // With a video, the images sit beside it at the top; without one, after their page's text.

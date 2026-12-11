@@ -9,7 +9,7 @@ import { getCourse, hasQuiz } from '@/content/course';
 import { createHttpTransport } from '@/content/httpTransport';
 import { buildKnowledgeMap, KNOWLEDGE_MAP, type KnowledgeNodeSource } from '@/content/knowledgeMap';
 import { toTopicImageMap } from '@/content/mappers';
-import { LOCAL_MEDIA, LOCAL_VIDEOS, storageUrl } from '@/content/media';
+import { LOCAL_MEDIA, LOCAL_VIDEOS, resolveVideo, storageUrl, VIDEO_LESSON_VERSION } from '@/content/media';
 import { createMockTransport } from '@/content/mockTransport';
 import { createPreviewTransport, EXPORTS } from '@/content/previewTransport';
 import { branchColors, colors } from '@/theme';
@@ -194,6 +194,12 @@ describe('body map, mind map and course helpers', () => {
       expect(LOCAL_VIDEOS[id]?.minutes).toBeGreaterThan(0);
       expect(LOCAL_VIDEOS[id]?.cover).toBeTruthy();
     }
+  });
+
+  it('plays a bundled video only for the lesson version it was made from', () => {
+    expect(resolveVideo('psa-dx-01', VIDEO_LESSON_VERSION)).toBe(LOCAL_VIDEOS['psa-dx-01']);
+    expect(resolveVideo('psa-dx-01', VIDEO_LESSON_VERSION + 1)).toBeNull();
+    expect(resolveVideo('psa-no-such-lesson', VIDEO_LESSON_VERSION)).toBeNull();
   });
 
   it('keeps every radial mind map node inside the canvas with no overlaps, even with 12 lessons on a small phone', () => {

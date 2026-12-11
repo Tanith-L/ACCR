@@ -22,11 +22,11 @@ The real settings files (`.env`, `.env.local`) are **never in git**, so each per
    ```
 2. Open `frontend/.env.local` and set:
    ```
-   EXPO_PUBLIC_CONTENT_SOURCE=preview
+   EXPO_PUBLIC_CONTENT_SOURCE=supabase
    EXPO_PUBLIC_SUPABASE_URL=https://alpetpnxseatkdudqpue.supabase.co
-   EXPO_PUBLIC_SUPABASE_ANON_KEY=<publishable key: ask in the team channel>
+   EXPO_PUBLIC_SUPABASE_ANON_KEY=<publishable key: Supabase dashboard → Project Settings → API Keys>
    ```
-   - `preview` shows the 24 draft lessons (team review only, not clinically reviewed). `mock` shows the backend's two sample lessons with a working quiz.
+   - `supabase` shows the live, published lessons. `preview` shows the content files in this repository, published or not (team use only). `mock`, the default, shows two sample lessons.
    - The publishable key starts with `sb_publishable_`. It is public by design (it ships inside every app build), so it's fine to share in the team channel. **Never** put a key starting with `sb_secret_` here.
 3. Start the app:
    ```bash
@@ -66,7 +66,7 @@ The real settings files (`.env`, `.env.local`) are **never in git**, so each per
    | `SUPABASE_ACCESS_TOKEN` | Only for deploying functions or setting secrets: create your own at <https://supabase.com/dashboard/account/tokens> (Resource access: **Project** → our project; it expires, which is good) |
 
    You need to be a member of the team's Supabase organization to see these pages. Ask the Backend Lead for an invite.
-3. Check: `backend/.venv/bin/python backend/scripts/rheumy_smoke.py` should end with "all checks passed".
+3. Check: `backend/.venv/bin/python backend/scripts/rheumy_smoke.py` (on Windows, `backend\.venv\Scripts\python.exe`) should end with "all checks passed".
 
 ---
 
